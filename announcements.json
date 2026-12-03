@@ -1,0 +1,16 @@
+{
+  "active": true,
+  "date": "",
+  "title": {
+    "ja": "最新のお知らせ",
+    "zh": "最新通知",
+    "en": "Latest News"
+  },
+  "message": {
+    "ja": "キャンペーン・季節限定メニュー・営業時間変更など、最新情報はこちらでご案内します。",
+    "zh": "优惠活动、季节限定菜单、营业时间变更等最新信息将在这里发布。",
+    "en": "Find our latest campaigns, seasonal menus and opening-hour updates here."
+  },
+  "linkText": {"ja": "", "zh": "", "en": ""},
+  "linkUrl": ""
+}
