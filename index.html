@@ -1224,4 +1224,27 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
   <a href="https://r.gnavi.co.jp/8wj22w2u0000/" target="_blank" rel="noopener noreferrer"><strong>ぐるなび</strong><span data-ja="予約する →" data-zh="立即预约 →" data-en="Book now →">予約する →</span></a>
  </div>
 </details>
+
+<style>
+/* 店主編集機能は独立管理画面へ移行 */
+#fixedLunchEditor, #lunch details.owner-panel { display:none !important; }
+</style>
+<script>
+(async function(){
+ try{
+  const r=await fetch('/lunch-data.json?v='+Date.now(),{cache:'no-store'}); if(!r.ok)return;
+  const d=await r.json();
+  (d.fixedImages||[]).forEach((src,i)=>{const el=document.getElementById('fixedLunchDisplay'+(i+1));if(el&&src)el.src='/'+src.replace(/^\//,'');});
+  const box=document.getElementById('rotationCards'); if(!box)return; box.innerHTML='';
+  (d.items||[]).filter(x=>x.visible!==false).sort((a,b)=>(a.sort||0)-(b.sort||0)).forEach((x,i)=>{
+   const card=document.createElement('article');card.className='rotation-card';
+   if(x.image){const im=document.createElement('img');im.src='/'+x.image.replace(/^\//,'');im.alt=x.nameJa||'おすすめ料理';card.appendChild(im);}
+   const h=document.createElement('h4');h.textContent=(window.currentLang==='zh'&&x.nameZh)?x.nameZh:(window.currentLang==='en'&&x.nameEn)?x.nameEn:(x.nameJa||'おすすめ料理');card.appendChild(h);
+   if(x.price){const p=document.createElement('div');p.className='rotation-price';p.textContent=x.price+'円';card.appendChild(p);}
+   box.appendChild(card);
+  });
+ }catch(e){console.warn('Lunch menu data could not be loaded.',e);}
+})();
+</script>
+
 </body></html>

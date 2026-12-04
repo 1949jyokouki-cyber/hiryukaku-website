@@ -1,0 +1,63 @@
+{
+  "fixedImages": [
+    "assets/lunch-fixed-set-meals.webp",
+    "assets/lunch-fixed-noodles-friedrice.webp"
+  ],
+  "items": [
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": true,
+      "sort": 1
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": true,
+      "sort": 2
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": true,
+      "sort": 3
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": true,
+      "sort": 4
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": true,
+      "sort": 5
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": true,
+      "sort": 6
+    }
+  ],
+  "updatedAt": ""
+}
