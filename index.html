@@ -1230,23 +1230,7 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
 /* 店主編集機能は独立管理画面へ移行 */
 #fixedLunchEditor, #lunch details.owner-panel { display:none !important; }
 </style>
-<script>
-(async function(){
- try{
-  const r=await fetch('/lunch-data.json?v='+Date.now(),{cache:'no-store'}); if(!r.ok)return;
-  const d=await r.json();
-  (d.fixedImages||[]).forEach((src,i)=>{const el=document.getElementById('fixedLunchDisplay'+(i+1));if(el&&src)el.src='/'+src.replace(/^\//,'');});
-  const box=document.getElementById('rotationCards'); if(!box)return; box.innerHTML='';
-  (d.items||[]).filter(x=>x.visible!==false).sort((a,b)=>(a.sort||0)-(b.sort||0)).forEach((x,i)=>{
-   const card=document.createElement('article');card.className='rotation-card';
-   if(x.image){const im=document.createElement('img');im.src='/'+x.image.replace(/^\//,'');im.alt=x.nameJa||'おすすめ料理';card.appendChild(im);}
-   const h=document.createElement('h4');h.textContent=(window.currentLang==='zh'&&x.nameZh)?x.nameZh:(window.currentLang==='en'&&x.nameEn)?x.nameEn:(x.nameJa||'おすすめ料理');card.appendChild(h);
-   if(x.price){const p=document.createElement('div');p.className='rotation-price';p.textContent=x.price+'円';card.appendChild(p);}
-   box.appendChild(card);
-  });
- }catch(e){console.warn('Lunch menu data could not be loaded.',e);}
-})();
-</script>
+
 
 
 <script>
@@ -1257,7 +1241,7 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
   const lunch=await fetch('/lunch-data.json?v='+Date.now()).then(r=>r.json());
   const fixed=lunch.fixedImages||[];
   fixed.forEach((src,i)=>{const im=document.getElementById('fixedLunchDisplay'+(i+1));if(im&&typeof src==='string')im.src='/'+src.replace(/^\/+/,'')});
-  const renderLunch=(id,items)=>{const root=document.getElementById(id);if(!root)return;root.innerHTML='';(items||[]).filter(x=>x.visible!==false).sort((a,b)=>(a.sort||0)-(b.sort||0)).forEach((x,i)=>{const c=document.createElement('article');c.className='rotation-card';if(x.image){const im=document.createElement('img');im.src='/'+String(x.image).replace(/^\/+/,'');im.alt=text(x,'nameJa');c.appendChild(im)}else{const ph=document.createElement('div');ph.className='rotation-placeholder';ph.textContent='おすすめ料理';c.appendChild(ph)}const h=document.createElement('h4');h.textContent=text(x,'name'+({ja:'Ja',zh:'Zh',en:'En'}[getLang()]));c.appendChild(h);if(x.price){const p=document.createElement('div');p.className='rotation-price';p.textContent=x.price+'円';c.appendChild(p)}root.appendChild(c)})};
+  const renderLunch=(id,items)=>{const root=document.getElementById(id);if(!root)return;root.innerHTML='';(items||[]).filter(x=>x&&x.visible!==false&&String(x.nameJa||'').trim()&&typeof x.image==='string'&&x.image.trim()).sort((a,b)=>(a.sort||0)-(b.sort||0)).forEach((x,i)=>{const c=document.createElement('article');c.className='rotation-card';if(x.image){const im=document.createElement('img');im.src='/'+String(x.image).replace(/^\/+/,'');im.alt=text(x,'nameJa');c.appendChild(im)}else{const ph=document.createElement('div');ph.className='rotation-placeholder';ph.textContent='おすすめ料理';c.appendChild(ph)}const h=document.createElement('h4');h.textContent=text(x,'name'+({ja:'Ja',zh:'Zh',en:'En'}[getLang()]));c.appendChild(h);if(x.price){const p=document.createElement('div');p.className='rotation-price';p.textContent=x.price+'円';c.appendChild(p)}root.appendChild(c)})};
   renderLunch('rotationCards',lunch.recommended);renderLunch('dailyCards',lunch.daily);document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{renderLunch('rotationCards',lunch.recommended);renderLunch('dailyCards',lunch.daily)},0)));
  }catch(e){console.warn('Lunch JSON could not be loaded',e)}
  try{
