@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "id": "main",
+      "visible": true,
+      "nameJa": "飲み放題付き 中華コース",
+      "nameZh": "含畅饮中华套餐",
+      "nameEn": "Chinese Course with Free-Flow Drinks",
+      "descriptionJa": "お料理は同じ内容。飲み放題の時間でお選びいただけます。",
+      "descriptionZh": "两种方案的料理内容相同，可按畅饮时间选择。",
+      "descriptionEn": "The food menu is the same; choose your drink package duration.",
+      "plans": [
+        {
+          "labelJa": "120分飲み放題",
+          "labelZh": "畅饮120分钟",
+          "labelEn": "120-minute free-flow",
+          "price": "2,980円（税込）"
+        },
+        {
+          "labelJa": "150分飲み放題",
+          "labelZh": "畅饮150分钟",
+          "labelEn": "150-minute free-flow",
+          "price": "3,380円（税込）"
+        }
+      ],
+      "noteJa": "ラストオーダー：各コース終了30分前 ／ 3名様より承ります",
+      "noteZh": "最后点单：套餐结束前30分钟／3人起接受预约",
+      "noteEn": "Last order 30 minutes before the end / minimum 3 guests",
+      "detailImage": "assets/course-details-2980-3380.webp"
+    },
+    {
+      "id": "choinomi",
+      "visible": true,
+      "nameJa": "ちょい飲みセット",
+      "nameZh": "小酌套餐",
+      "nameEn": "Quick Drink Set",
+      "descriptionJa": "お飲み物1杯 ＋ 料理1品",
+      "descriptionZh": "饮品1杯＋料理1道",
+      "descriptionEn": "One drink + one dish",
+      "price": "880円（税抜）",
+      "noteJa": "料理は全64品からお選びいただけます｜ハーフサイズ",
+      "noteZh": "料理可从64种中选择｜半份",
+      "noteEn": "Choose from 64 dishes | Half-size",
+      "detailImages": [
+        "assets/choinomi-food-menu.webp",
+        "assets/choinomi-drink-menu.webp"
+      ]
+    },
+    {
+      "id": "tabe",
+      "visible": true,
+      "nameJa": "人気の食べ飲み放題コース",
+      "nameZh": "人气吃喝畅享套餐",
+      "nameEn": "All-you-can-eat & Drink",
+      "descriptionJa": "料理80品以上 ＋ ドリンク50種類以上",
+      "descriptionZh": "80种以上料理＋50种以上饮品",
+      "descriptionEn": "80+ dishes + 50+ drinks",
+      "price": "3,880円（税込）",
+      "noteJa": "2時間制｜ラストオーダーは終了30分前",
+      "noteZh": "限时2小时｜结束前30分钟最后点单",
+      "noteEn": "2-hour seating | Last order 30 minutes before the end",
+      "detailImages": [
+        "assets/tabe-nomihodai-main.webp",
+        "assets/tabe-nomihodai-drinks.webp",
+        "assets/tabe-nomihodai-food.webp"
+      ]
+    }
+  ],
+  "updatedAt": ""
+}

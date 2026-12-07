@@ -3,7 +3,36 @@
     "assets/lunch-fixed-set-meals.webp",
     "assets/lunch-fixed-noodles-friedrice.webp"
   ],
-  "items": [
+  "recommended": [
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": true,
+      "sort": 1
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": true,
+      "sort": 2
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": true,
+      "sort": 3
+    }
+  ],
+  "daily": [
     {
       "nameJa": "",
       "nameZh": "",
