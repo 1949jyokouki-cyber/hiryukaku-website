@@ -66,9 +66,25 @@ function renderLunchPreview(){
 }
 function sanitizeLunchForPublish(source){const data=JSON.parse(JSON.stringify(source));['recommended','daily'].forEach(key=>{(data[key]||[]).forEach(x=>{const complete=!!(String(x.nameJa||'').trim()&&typeof x.image==='string'&&x.image.trim());if(!complete)x.visible=false;})});return data}
 function drawMenuSelect(){const s=$('categorySelect');const old=s.value;s.innerHTML='';Object.entries(cache.menu).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=(v.title||k)+'（'+k+'）';s.append(o)});if(old&&cache.menu[old])s.value=old;s.onchange=drawCategory;drawCategory()}
-function drawCategory(){const key=$('categorySelect').value,d=cache.menu[key];if(!d)return;const root=$('categoryEditor');root.innerHTML='';const top=card('分类设置');const g=document.createElement('div');g.className='fieldgrid';g.append(field('日文分类名称',d.title,v=>d.title=v),field('中文分类名称',d.titleZh||'',v=>d.titleZh=v),field('英文分类名称',d.titleEn||'',v=>d.titleEn=v),field('封面图片路径',d.cover||'',v=>d.cover=v));g.append(checkbox('在官网显示',d.visible,v=>d.visible=v));top.append(g);root.append(top);
- if(d.sections){d.sections.forEach((sec,si)=>{const c=card('饮料分组：'+sec.title);c.append(field('分组名称（日文）',sec.title,v=>sec.title=v),field('分组英文名称',sec.en||'',v=>sec.en=v),field('分组图片路径',sec.image||'',v=>sec.image=v));sec.items.forEach((it,ii)=>{const r=document.createElement('div');r.className='fieldgrid';r.append(field('日文名称',it[0],v=>it[0]=v),field('价格',it[1],v=>it[1]=v),field('中文名称',it[3]||'',v=>it[3]=v),field('英文名称',it[4]||'',v=>it[4]=v));const del=document.createElement('button');del.className='danger';del.textContent='删除';del.onclick=()=>{sec.items.splice(ii,1);drawCategory()};r.append(del);c.append(r)});const add=document.createElement('button');add.textContent='添加饮品';add.onclick=()=>{sec.items.push(['新饮品','','','','']);drawCategory()};c.append(add);root.append(c)});return}
- const items=d.items||[];items.forEach((it,i)=>{const c=card('菜品 '+(i+1));const row=document.createElement('div');row.className='fieldgrid';row.append(field('日文名称',it[0],v=>it[0]=v),field('图片路径',it[1]||'',v=>it[1]=v),field('价格',it[2]||'',v=>it[2]=v),field('中文名称',it[3]||'',v=>it[3]=v),field('英文名称',it[4]||'',v=>it[4]=v));c.append(imageInput('上传/替换菜品照片',it[1],v=>it[1]=v));const del=document.createElement('button');del.className='danger';del.textContent='删除此菜品';del.onclick=()=>{items.splice(i,1);drawCategory()};c.append(row,del);root.append(c)});const add=document.createElement('button');add.textContent='添加菜品';add.onclick=()=>{items.push(['新菜品','','','','']);drawCategory()};root.append(add)}
+function drawCategory(){
+ const key=$('categorySelect').value,d=cache.menu[key];if(!d)return;const root=$('categoryEditor');root.innerHTML='';
+ const top=card('分类设置');const g=document.createElement('div');g.className='fieldgrid';
+ g.append(field('日文分类名称',d.title,v=>d.title=v),field('中文分类名称',d.titleZh||'',v=>d.titleZh=v),field('英文分类名称',d.titleEn||'',v=>d.titleEn=v),field('显示顺序',d.sort??Object.keys(cache.menu).indexOf(key)+1,v=>d.sort=Number(v)||1,'number'));
+ g.append(imageInput('分类封面图片（可直接上传/替换）',d.cover||'',v=>d.cover=v));g.append(checkbox('在官网显示',d.visible,v=>d.visible=v));top.append(g);root.append(top);
+ if(d.sections){
+  d.sections.forEach((sec,si)=>{const c=card('饮料分组 '+(si+1)+'：'+sec.title);const sg=document.createElement('div');sg.className='fieldgrid';
+   sg.append(field('分组名称（日文）',sec.title,v=>sec.title=v),field('分组英文名称',sec.en||'',v=>sec.en=v),field('显示顺序',sec.sort??si+1,v=>sec.sort=Number(v)||si+1,'number'),imageInput('分组图片（可直接上传/替换）',sec.image||'',v=>sec.image=v),checkbox('在官网显示此分组',sec.visible,v=>sec.visible=v));c.append(sg);
+   (sec.items||[]).forEach((it,ii)=>{if(!Array.isArray(it))return;const r=card('饮品 '+(ii+1));const f=document.createElement('div');f.className='fieldgrid';
+    f.append(field('日文名称',it[0]||'',v=>it[0]=v),field('价格（顾客端沿用原显示规则）',it[1]||'',v=>it[1]=v),field('附加价格/规格',it[2]||'',v=>it[2]=v),field('中文名称',it[3]||'',v=>it[3]=v),field('英文名称',it[4]||'',v=>it[4]=v),field('显示顺序',it[6]??ii+1,v=>it[6]=Number(v)||ii+1,'number'),checkbox('在官网显示',it[5]!==false,v=>it[5]=v));
+    const del=document.createElement('button');del.className='danger';del.textContent='删除此饮品';del.onclick=()=>{sec.items.splice(ii,1);drawCategory()};r.append(f,del);c.append(r);
+   });const add=document.createElement('button');add.textContent='添加饮品';add.onclick=()=>{sec.items.push(['新饮品','','','','',true,sec.items.length+1]);drawCategory()};c.append(add);root.append(c);
+  });return;
+ }
+ const items=d.items||[];items.forEach((it,i)=>{const c=card('菜品 '+(i+1));const row=document.createElement('div');row.className='fieldgrid';
+  row.append(field('日文名称',it[0]||'',v=>it[0]=v),field('图片路径',it[1]||'',v=>it[1]=v),field('价格',it[2]||'',v=>it[2]=v),field('中文名称',it[3]||'',v=>it[3]=v),field('英文名称',it[4]||'',v=>it[4]=v),field('显示顺序',it[6]??i+1,v=>it[6]=Number(v)||i+1,'number'),checkbox('在官网显示',it[5]!==false,v=>it[5]=v));
+  c.append(imageInput('上传/替换菜品照片',it[1],v=>it[1]=v),row);const del=document.createElement('button');del.className='danger';del.textContent='删除此菜品';del.onclick=()=>{items.splice(i,1);drawCategory()};c.append(del);root.append(c);
+ });const add=document.createElement('button');add.textContent='添加菜品';add.onclick=()=>{items.push(['新菜品','','','','',true,items.length+1]);drawCategory()};root.append(add)
+}
 function drawHome(){
  const root=$('homeItems');root.innerHTML='';
  const items=cache.home.items||[];
