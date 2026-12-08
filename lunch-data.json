@@ -5,12 +5,12 @@
   ],
   "recommended": [
     {
-      "nameJa": "",
-      "nameZh": "",
-      "nameEn": "",
-      "price": "",
-      "image": "",
-      "visible": true,
+      "nameJa": "テスト料理",
+      "nameZh": "测试菜品",
+      "nameEn": "Test Dish",
+      "price": "100",
+      "image": "assets/admin-managed/lunch/1796731549753-1.jpg",
+      "visible": false,
       "sort": 1
     },
     {
@@ -19,7 +19,7 @@
       "nameEn": "",
       "price": "",
       "image": "",
-      "visible": true,
+      "visible": false,
       "sort": 2
     },
     {
@@ -28,7 +28,7 @@
       "nameEn": "",
       "price": "",
       "image": "",
-      "visible": true,
+      "visible": false,
       "sort": 3
     }
   ],
@@ -39,7 +39,7 @@
       "nameEn": "",
       "price": "",
       "image": "",
-      "visible": true,
+      "visible": false,
       "sort": 1
     },
     {
@@ -48,7 +48,7 @@
       "nameEn": "",
       "price": "",
       "image": "",
-      "visible": true,
+      "visible": false,
       "sort": 2
     },
     {
@@ -57,7 +57,7 @@
       "nameEn": "",
       "price": "",
       "image": "",
-      "visible": true,
+      "visible": false,
       "sort": 3
     },
     {
@@ -66,7 +66,7 @@
       "nameEn": "",
       "price": "",
       "image": "",
-      "visible": true,
+      "visible": false,
       "sort": 4
     },
     {
@@ -75,7 +75,7 @@
       "nameEn": "",
       "price": "",
       "image": "",
-      "visible": true,
+      "visible": false,
       "sort": 5
     },
     {
@@ -84,9 +84,9 @@
       "nameEn": "",
       "price": "",
       "image": "",
-      "visible": true,
+      "visible": false,
       "sort": 6
     }
   ],
-  "updatedAt": ""
+  "updatedAt": "2026-12-08T12:05:49.753Z"
 }
