@@ -73,7 +73,7 @@ function drawCategory(){
  g.append(imageInput('分类封面图片（可直接上传/替换）',d.cover||'',v=>d.cover=v));g.append(checkbox('在官网显示',d.visible,v=>d.visible=v));top.append(g);root.append(top);
  if(d.sections){
   d.sections.forEach((sec,si)=>{const c=card('饮料分组 '+(si+1)+'：'+sec.title);const sg=document.createElement('div');sg.className='fieldgrid';
-   sg.append(field('分组名称（日文）',sec.title,v=>sec.title=v),field('分组英文名称',sec.en||'',v=>sec.en=v),field('显示顺序',sec.sort??si+1,v=>sec.sort=Number(v)||si+1,'number'),imageInput('分组图片（可直接上传/替换）',sec.image||'',v=>sec.image=v),checkbox('在官网显示此分组',sec.visible,v=>sec.visible=v));c.append(sg);
+   sg.append(field('分组名称（日文）',sec.title,v=>sec.title=v),field('分组名称（中文）',sec.titleZh||'',v=>sec.titleZh=v),field('分组名称（英文）',sec.titleEn||sec.en||'',v=>{sec.titleEn=v;sec.en=v}),field('显示顺序',sec.sort??si+1,v=>sec.sort=Number(v)||si+1,'number'),imageInput('分组图片（可直接上传/替换）',sec.image||'',v=>sec.image=v),checkbox('在官网显示此分组',sec.visible,v=>sec.visible=v));c.append(sg);
    (sec.items||[]).forEach((it,ii)=>{if(!Array.isArray(it))return;const r=card('饮品 '+(ii+1));const f=document.createElement('div');f.className='fieldgrid';
     f.append(field('日文名称',it[0]||'',v=>it[0]=v),field('价格（顾客端沿用原显示规则）',it[1]||'',v=>it[1]=v),field('附加价格/规格',it[2]||'',v=>it[2]=v),field('中文名称',it[3]||'',v=>it[3]=v),field('英文名称',it[4]||'',v=>it[4]=v),field('显示顺序',it[6]??ii+1,v=>it[6]=Number(v)||ii+1,'number'),checkbox('在官网显示',it[5]!==false,v=>it[5]=v));
     const del=document.createElement('button');del.className='danger';del.textContent='删除此饮品';del.onclick=()=>{sec.items.splice(ii,1);drawCategory()};r.append(f,del);c.append(r);
