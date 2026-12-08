@@ -1255,4 +1255,29 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
 })();
 </script>
 
+
+<script>
+/* Homepage highlights are independently managed through home-data.json. */
+(function(){
+ const grid=document.querySelector('.home-popular-grid');if(!grid)return;
+ const lang=()=>document.querySelector('.lang button.active')?.id==='zhBtn'?'zh':document.querySelector('.lang button.active')?.id==='enBtn'?'en':'ja';
+ let data=null;
+ function render(){
+  if(!data)return;
+  grid.querySelectorAll('.featured:not(.featured-gyoza)').forEach(el=>el.remove());
+  (data.items||[]).filter(x=>x&&x.visible!==false&&x.nameJa&&x.image).slice().sort((a,b)=>(Number(a.sort)||0)-(Number(b.sort)||0)).forEach(x=>{
+   const a=document.createElement('a');a.className='featured';a.href='#menu';
+   const im=document.createElement('img');im.src='/'+String(x.image).replace(/^\/+/,'');im.alt=x.nameJa;a.append(im);
+   const body=document.createElement('div'),badge=document.createElement('span');badge.textContent='HIGHLIGHT';body.append(badge);
+   const suffix={ja:'Ja',zh:'Zh',en:'En'}[lang()];
+   const h=document.createElement('h3');h.textContent=x['name'+suffix]||x.nameJa;body.append(h);
+   const p=document.createElement('p');p.textContent=x['description'+suffix]||x.descriptionJa||'';body.append(p);
+   a.append(body);grid.append(a);
+  });
+ }
+ fetch('/home-data.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('not found');return r.json()}).then(v=>{data=v;render()}).catch(e=>console.warn('Homepage highlights use built-in fallback',e));
+ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(render,0)));
+})();
+</script>
+
 </body></html>

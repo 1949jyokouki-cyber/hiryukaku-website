@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "nameJa": "青椒肉絲",
+      "nameZh": "青椒肉丝",
+      "nameEn": "Pepper Steak",
+      "descriptionJa": "野菜の食感と香ばしい味わい。",
+      "descriptionZh": "蔬菜爽脆，香气浓郁。",
+      "descriptionEn": "Crisp vegetables with a savory stir-fry flavor.",
+      "image": "assets/chinjao-rosu.jpg",
+      "visible": true,
+      "sort": 1
+    },
+    {
+      "nameJa": "よだれ鶏",
+      "nameZh": "口水鸡",
+      "nameEn": "Sichuan Spicy Chicken",
+      "descriptionJa": "香り豊かな特製だれで楽しむ一品。",
+      "descriptionZh": "搭配香气浓郁特制酱汁的经典菜品。",
+      "descriptionEn": "A classic dish with our fragrant house sauce.",
+      "image": "assets/yodare-chicken.jpg",
+      "visible": true,
+      "sort": 2
+    },
+    {
+      "nameJa": "エビチリ",
+      "nameZh": "干烧虾仁",
+      "nameEn": "Chili Shrimp",
+      "descriptionJa": "ぷりぷりの海老を甘辛ソースで。",
+      "descriptionZh": "弹嫩虾仁搭配酸甜微辣酱汁。",
+      "descriptionEn": "Juicy shrimp in a sweet and spicy sauce.",
+      "image": "assets/ebi-chili.jpg",
+      "visible": true,
+      "sort": 3
+    }
+  ],
+  "updatedAt": null
+}

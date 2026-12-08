@@ -16,7 +16,7 @@ button{border:1px solid var(--gold);background:#fffaf0;color:var(--ink);padding:
 <section id="login" class="panel login"><h2>管理员登录</h2><p class="muted">此页面仅供店主管理官网内容。请勿向他人透露管理员密码。</p><label>管理员密码</label><input id="password" type="password" autocomplete="current-password" placeholder="请输入后台密码"><div class="actions"><button class="primary" id="loginBtn">登录后台</button></div><div id="loginStatus" class="status"></div></section>
 <section id="app" class="hidden">
 <div class="panel top"><div><h2 style="margin:0">内容管理中心</h2><div class="muted">选择模块 → 编辑 → 预览数据 → 发布该模块。各模块独立保存，不会互相覆盖。</div></div><div class="actions"><button id="diagnoseBtn">检查连接</button><button id="logoutBtn">退出登录</button></div></div>
-<nav class="tabs" id="tabs"><button data-tab="lunch" class="active">① 午餐菜单</button><button data-tab="menu">② お品書き</button><button data-tab="course">③ コース</button></nav>
+<nav class="tabs" id="tabs"><button data-tab="lunch" class="active">① 午餐菜单</button><button data-tab="menu">② お品書き</button><button data-tab="course">③ コース</button><button data-tab="home">④ 首页推荐菜</button></nav>
 <section id="lunchPane" class="pane">
 <div class="panel"><h2>固定午餐菜单图片</h2><div class="muted">两张固定菜单图片，可随时替换。</div><div class="grid" id="fixedImages"></div></div>
 <div class="panel"><div class="section-head"><div><h2>每周推荐菜品（固定3道）</h2><div class="muted">推荐菜与日替菜独立管理。</div></div></div><div id="recommended"></div></div>
@@ -28,6 +28,10 @@ button{border:1px solid var(--gold);background:#fffaf0;color:var(--ink);padding:
 <label>选择分类</label><select id="categorySelect"></select><div id="categoryEditor"></div></div>
 </section>
 <section id="coursePane" class="pane hidden"><div class="panel"><h2>コース・套餐管理</h2><div class="muted">管理官网现有的三个套餐展示：中华畅饮套餐、ちょい飲みセット、食べ飲み放題。每项独立编辑、可隐藏。</div><div id="courses"></div></div></section>
+<section id="homePane" class="pane hidden">
+<div class="panel"><div class="section-head"><div><h2>首页推荐菜（固定3道）</h2><div class="muted">管理首页 GUEST FAVORITES 区域的三道推荐菜。与午餐推荐菜完全独立。</div></div></div><div id="homeItems"></div></div>
+<div class="panel" id="homePreview"><h2>首页推荐菜预览</h2><div id="homePreviewGrid" class="lunch-preview-grid"></div></div>
+</section>
 <div class="panel"><div class="actions"><button class="primary" id="publishBtn">发布当前模块到官网</button><button id="reloadBtn">重新读取服务器数据</button><button id="previewBtn">检查当前数据</button></div><div id="status" class="status" aria-live="polite"></div><div class="small">安全提示：发布前会再次确认。每次只提交当前选中的模块数据文件及该模块新上传的图片，不会覆盖其他模块；提交后会触发 Netlify 自动部署。建议先在 admin-test 测试。</div></div>
 </section></main>
 <script>
@@ -36,19 +40,19 @@ async function call(method,body,query=''){const r=await fetch(API+query,{method,
 $('loginBtn').onclick=async()=>{try{await call('POST',{action:'login',password:$('password').value});$('login').classList.add('hidden');$('app').classList.remove('hidden');await loadAll();}catch(e){$('loginStatus').textContent=e.message}};
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
 $('logoutBtn').onclick=async()=>{try{await call('POST',{action:'logout'})}finally{location.reload()}};
-$('diagnoseBtn').onclick=async()=>{try{const d=await call('POST',{action:'diagnose'});$('status').textContent='连接检查：分支 '+d.branch+'；Token '+(d.tokenConfigured?'已配置':'未配置')+'；仓库访问 '+(d.checks.branch.ok?'正常':'失败：'+d.checks.branch.message)+'；三个数据文件 '+Object.values(d.checks.files||{}).filter(x=>x.ok).length+'/3 可读取。'}catch(e){$('status').textContent='检查失败：'+e.message}};
+$('diagnoseBtn').onclick=async()=>{try{const d=await call('POST',{action:'diagnose'});$('status').textContent='连接检查：分支 '+d.branch+'；Token '+(d.tokenConfigured?'已配置':'未配置')+'；仓库访问 '+(d.checks.branch.ok?'正常':'失败：'+d.checks.branch.message)+'；四个数据模块文件 '+Object.values(d.checks.files||{}).filter(x=>x.ok).length+'/4 可读取。'}catch(e){$('status').textContent='检查失败：'+e.message}};
 $('tabs').onclick=e=>{const b=e.target.closest('button[data-tab]');if(!b)return;active=b.dataset.tab;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.pane').forEach(x=>x.classList.add('hidden'));$(active+'Pane').classList.remove('hidden');};
 $('reloadBtn').onclick=()=>loadModule(active);
 $('publishBtn').onclick=publish;
-$('previewBtn').onclick=()=>{if(active==='lunch'){renderLunchPreview();$('status').textContent='午餐预览已更新。空白或资料不完整的菜品不会显示在顾客官网。'}else{$('status').textContent='当前模块数据结构检查：'+JSON.stringify(cache[active]).slice(0,700)+'…'}};
-async function loadAll(){for(const m of ['lunch','menu','course'])await loadModule(m);draw();}
+$('previewBtn').onclick=()=>{if(active==='lunch'){renderLunchPreview();$('status').textContent='午餐预览已更新。空白或资料不完整的菜品不会显示在顾客官网。'}else if(active==='home'){renderHomePreview();$('status').textContent='首页推荐菜预览已更新。'}else{$('status').textContent='当前模块数据结构检查：'+JSON.stringify(cache[active]).slice(0,700)+'…'}};
+async function loadAll(){for(const m of ['lunch','menu','course','home'])await loadModule(m);draw();}
 async function loadModule(m){try{cache[m]=await call('GET',null,'?module='+m);draw();$('status').textContent='已重新读取 '+m+' 模块数据。'}catch(e){$('status').textContent='读取 '+m+' 失败：'+e.message}}
 function imageInput(label,value,onchange){const wrap=document.createElement('div');wrap.className='card';const frame=document.createElement('div');frame.className='preview-frame';const img=document.createElement('img');img.className='preview';img.alt='';const empty=document.createElement('span');empty.className='preview-empty';empty.textContent='尚未设置图片';function showEmpty(){img.hidden=true}function showImage(src){img.onload=()=>{img.hidden=false};img.onerror=showEmpty;img.src=src}if(typeof value==='string'&&value.trim())showImage('/'+value);else showEmpty();const l=document.createElement('label');l.textContent=label;const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=async()=>{try{const d=await encodeImage(inp.files[0]);onchange(d);showImage('data:image/jpeg;base64,'+d.base64)}catch(e){$('status').textContent=e.message}};frame.append(img,empty);wrap.append(frame,l,inp);return wrap}
 function encodeImage(file){return new Promise((resolve,reject)=>{if(!file||!file.type.startsWith('image/'))return reject(Error('请选择图片文件'));const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const scale=Math.min(1,1500/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const base64=c.toDataURL('image/jpeg',.78).split(',')[1];if(base64.length>4_000_000)return reject(Error('图片仍然过大，请选择较小图片'));resolve({base64,ext:'jpg'})};im.onerror=reject;im.src=rd.result};rd.onerror=reject;rd.readAsDataURL(file)})}
 function field(label,value,cb,type='text'){const box=document.createElement('div');const l=document.createElement('label');l.textContent=label;const i=document.createElement(type==='textarea'?'textarea':'input');if(type!=='textarea')i.type=type;i.value=value??'';i.oninput=()=>cb(i.value);box.append(l,i);return box}
 function checkbox(label,value,cb){const l=document.createElement('label');l.className='check';const i=document.createElement('input');i.type='checkbox';i.checked=value!==false;i.onchange=()=>cb(i.checked);l.append(i,document.createTextNode(label));return l}
 function card(title){const c=document.createElement('div');c.className='card';const h=document.createElement('h3');h.textContent=title;c.append(h);return c}
-function draw(){if(!cache.lunch||!cache.menu||!cache.course)return;drawLunch();drawMenuSelect();drawCourse()}
+function draw(){if(!cache.lunch||!cache.menu||!cache.course||!cache.home)return;drawLunch();drawMenuSelect();drawCourse();drawHome()}
 function drawLunch(){const d=cache.lunch;const fixed=$('fixedImages');fixed.innerHTML='';d.fixedImages.forEach((v,i)=>fixed.append(imageInput(i===0?'① 午餐定食':'② 炒饭・面类',v,x=>d.fixedImages[i]=x)));
  drawLunchItems('recommended',d.recommended,3);drawLunchItems('daily',d.daily,6);renderLunchPreview()}
 function drawLunchItems(id,arr,count){const root=$(id);root.innerHTML='';(arr||[]).forEach((x,i)=>{const c=card('第 '+(i+1)+' 道');const row=document.createElement('div');row.className='row';row.append(imageInput('菜品照片',x.image,y=>{x.image=y;renderLunchPreview()}));const fields=document.createElement('div');fields.className='fieldgrid';fields.append(field('日文名称',x.nameJa,v=>x.nameJa=v),field('中文名称',x.nameZh,v=>x.nameZh=v),field('英文名称',x.nameEn,v=>x.nameEn=v),field('价格（日元）',x.price,v=>x.price=v,'number'),field('显示顺序',x.sort,v=>x.sort=Number(v)||i+1,'number'),checkbox('在官网显示',x.visible,v=>x.visible=v));row.append(fields);c.append(row);root.append(c)})}
@@ -65,9 +69,33 @@ function drawMenuSelect(){const s=$('categorySelect');const old=s.value;s.innerH
 function drawCategory(){const key=$('categorySelect').value,d=cache.menu[key];if(!d)return;const root=$('categoryEditor');root.innerHTML='';const top=card('分类设置');const g=document.createElement('div');g.className='fieldgrid';g.append(field('日文分类名称',d.title,v=>d.title=v),field('中文分类名称',d.titleZh||'',v=>d.titleZh=v),field('英文分类名称',d.titleEn||'',v=>d.titleEn=v),field('封面图片路径',d.cover||'',v=>d.cover=v));g.append(checkbox('在官网显示',d.visible,v=>d.visible=v));top.append(g);root.append(top);
  if(d.sections){d.sections.forEach((sec,si)=>{const c=card('饮料分组：'+sec.title);c.append(field('分组名称（日文）',sec.title,v=>sec.title=v),field('分组英文名称',sec.en||'',v=>sec.en=v),field('分组图片路径',sec.image||'',v=>sec.image=v));sec.items.forEach((it,ii)=>{const r=document.createElement('div');r.className='fieldgrid';r.append(field('日文名称',it[0],v=>it[0]=v),field('价格',it[1],v=>it[1]=v),field('中文名称',it[3]||'',v=>it[3]=v),field('英文名称',it[4]||'',v=>it[4]=v));const del=document.createElement('button');del.className='danger';del.textContent='删除';del.onclick=()=>{sec.items.splice(ii,1);drawCategory()};r.append(del);c.append(r)});const add=document.createElement('button');add.textContent='添加饮品';add.onclick=()=>{sec.items.push(['新饮品','','','','']);drawCategory()};c.append(add);root.append(c)});return}
  const items=d.items||[];items.forEach((it,i)=>{const c=card('菜品 '+(i+1));const row=document.createElement('div');row.className='fieldgrid';row.append(field('日文名称',it[0],v=>it[0]=v),field('图片路径',it[1]||'',v=>it[1]=v),field('价格',it[2]||'',v=>it[2]=v),field('中文名称',it[3]||'',v=>it[3]=v),field('英文名称',it[4]||'',v=>it[4]=v));c.append(imageInput('上传/替换菜品照片',it[1],v=>it[1]=v));const del=document.createElement('button');del.className='danger';del.textContent='删除此菜品';del.onclick=()=>{items.splice(i,1);drawCategory()};c.append(row,del);root.append(c)});const add=document.createElement('button');add.textContent='添加菜品';add.onclick=()=>{items.push(['新菜品','','','','']);drawCategory()};root.append(add)}
+function drawHome(){
+ const root=$('homeItems');root.innerHTML='';
+ const items=cache.home.items||[];
+ items.forEach((x,i)=>{
+  const c=card('首页推荐菜 '+(i+1));
+  const row=document.createElement('div');row.className='row';
+  row.append(imageInput('菜品照片',x.image,v=>{x.image=v;renderHomePreview()}));
+  const g=document.createElement('div');g.className='fieldgrid';
+  g.append(field('日文名称',x.nameJa,v=>x.nameJa=v),field('中文名称',x.nameZh,v=>x.nameZh=v),field('英文名称',x.nameEn,v=>x.nameEn=v),
+   field('日文介绍',x.descriptionJa||'',v=>x.descriptionJa=v,'textarea'),field('中文介绍',x.descriptionZh||'',v=>x.descriptionZh=v,'textarea'),field('英文介绍',x.descriptionEn||'',v=>x.descriptionEn=v,'textarea'),
+   field('显示顺序',x.sort,v=>{x.sort=Number(v)||i+1;renderHomePreview()},'number'),checkbox('在首页显示',x.visible,v=>{x.visible=v;renderHomePreview()}));
+  row.append(g);c.append(row);root.append(c);
+ });
+ renderHomePreview();
+}
+function renderHomePreview(){
+ const root=$('homePreviewGrid');if(!root)return;root.innerHTML='';
+ (cache.home?.items||[]).filter(x=>x.visible!==false&&x.nameJa&&x.image).slice().sort((a,b)=>(a.sort||0)-(b.sort||0)).forEach(x=>{
+  const c=document.createElement('article');c.className='lunch-preview-card';const im=document.createElement('img');
+  im.src=typeof x.image==='string'?('/'+x.image.replace(/^\/+/,'')):(x.image?.base64?'data:image/jpeg;base64,'+x.image.base64:'');
+  im.alt=x.nameJa;c.append(im);const h=document.createElement('h4');h.textContent=x.nameJa;c.append(h);
+  const p=document.createElement('div');p.textContent=x.nameZh||'';c.append(p);root.append(c);
+ });
+}
 function drawCourse(){const root=$('courses');root.innerHTML='';cache.course.items.forEach((x,i)=>{const c=card(x.nameJa||'套餐 '+(i+1));c.append(checkbox('在官网显示',x.visible,v=>x.visible=v));const g=document.createElement('div');g.className='fieldgrid';g.append(field('日文名称',x.nameJa,v=>x.nameJa=v),field('中文名称',x.nameZh,v=>x.nameZh=v),field('英文名称',x.nameEn,v=>x.nameEn=v),field('日文介绍',x.descriptionJa||'',v=>x.descriptionJa=v),field('中文介绍',x.descriptionZh||'',v=>x.descriptionZh=v),field('英文介绍',x.descriptionEn||'',v=>x.descriptionEn=v));if(x.price)g.append(field('价格',x.price,v=>x.price=v));if(x.plans)x.plans.forEach((p,j)=>{g.append(field('方案'+(j+1)+'名称',p.labelJa,v=>p.labelJa=v),field('方案'+(j+1)+'价格',p.price,v=>p.price=v))});if(x.noteJa)g.append(field('备注（日文）',x.noteJa,v=>x.noteJa=v));c.append(g);if(x.detailImage)c.append(imageInput('套餐详情图片',x.detailImage,v=>x.detailImage=v));if(x.detailImages)x.detailImages.forEach((im,j)=>c.append(imageInput('套餐图片 '+(j+1),im,v=>x.detailImages[j]=v)));root.append(c)})}
 async function publish(){
- const names={lunch:'午餐菜单',menu:'お品書き',course:'コース'};
+ const names={lunch:'午餐菜单',menu:'お品書き',course:'コース',home:'首页推荐菜'};
  const data=active==='lunch'?sanitizeLunchForPublish(cache[active]):cache[active];
  if(!data){$('status').textContent='当前模块尚未加载，不能发布。';return}
  const bytes=new Blob([JSON.stringify({action:'publish',module:active,data})]).size;
