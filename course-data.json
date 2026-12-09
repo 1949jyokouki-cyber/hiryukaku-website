@@ -64,27 +64,7 @@
         "assets/tabe-nomihodai-drinks.webp",
         "assets/tabe-nomihodai-food.webp"
       ]
-    },
-    {
-      "id": "limited-1796822340709",
-      "type": "limited",
-      "visible": true,
-      "nameJa": "期間限定コース",
-      "nameZh": "期间限定套餐",
-      "nameEn": "Limited-time Course",
-      "descriptionJa": "あsdふぁsダダsd",
-      "descriptionZh": "萨达阿达阿达阿达是的",
-      "descriptionEn": "sadasdasfasfasfesdgfdsgfsdfgdsgsd",
-      "price": "2980",
-      "periodStart": "2026-12-09",
-      "periodEnd": "2026-12-10",
-      "drinkIncluded": true,
-      "noteJa": "",
-      "noteZh": "",
-      "noteEn": "",
-      "detailImage": "assets/admin-managed/course/1796822516666-1.jpg",
-      "sort": 1
     }
   ],
-  "updatedAt": "2026-12-09T13:21:56.666Z"
+  "updatedAt": "2026-12-09T13:30:26.293Z"
 }
