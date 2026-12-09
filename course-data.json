@@ -64,7 +64,27 @@
         "assets/tabe-nomihodai-drinks.webp",
         "assets/tabe-nomihodai-food.webp"
       ]
+    },
+    {
+      "id": "limited-1796823441903",
+      "type": "limited",
+      "visible": true,
+      "nameJa": "期間限定コース",
+      "nameZh": "期间限定套餐",
+      "nameEn": "Limited-time Course",
+      "descriptionJa": "海老マヨネーズ",
+      "descriptionZh": "确认确认",
+      "descriptionEn": "ewrwerwerwer",
+      "price": "3180",
+      "periodStart": "2026-12-09",
+      "periodEnd": "2026-12-10",
+      "drinkIncluded": false,
+      "noteJa": "",
+      "noteZh": "",
+      "noteEn": "",
+      "detailImage": "assets/admin-managed/course/1796824839275-1.jpg",
+      "sort": 1
     }
   ],
-  "updatedAt": "2026-12-09T13:30:26.293Z"
+  "updatedAt": "2026-12-09T14:00:39.275Z"
 }
