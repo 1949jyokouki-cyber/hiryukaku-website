@@ -546,7 +546,18 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
  .featured-gyoza p{font-size:13px;margin-bottom:13px}
 }
 
-.owner-panel{display:none!important}\n</style>
+.owner-panel{display:none!important}\n
+.limited-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1000px;margin:0 auto 34px}
+.limited-course-heading{grid-column:1/-1;text-align:center;color:#842820;font-family:serif;font-size:25px;letter-spacing:.12em;margin:4px 0 2px}
+.limited-course-card{background:rgba(255,253,248,.96);border:1px solid #d8bd8c;box-shadow:0 10px 28px rgba(77,56,35,.07);padding:18px;display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:17px;align-items:center;min-width:0}
+.limited-course-card img{width:100%;height:180px;object-fit:cover;border:1px solid #eadcc4;background:#f4eee3}
+.limited-course-card .limited-tag{display:inline-block;background:#842820;color:#fff8eb;padding:4px 10px;font-size:11px;letter-spacing:.12em;margin-bottom:8px}
+.limited-course-card h3{font-family:serif;color:#70251e;font-size:21px;margin:0 0 8px}
+.limited-course-card p{font-size:13px;color:#6f5a46;line-height:1.8;margin:5px 0}
+.limited-course-card .limited-price{font-size:27px;color:#a52d23;font-weight:700;margin:8px 0}
+.limited-course-card .limited-period{font-size:12px;color:#8a765e;border-top:1px solid #eadcc4;padding-top:8px;margin-top:8px}
+@media(max-width:650px){.limited-course-grid{grid-template-columns:1fr;gap:12px}.limited-course-heading{font-size:22px}.limited-course-card{grid-template-columns:1fr;padding:14px}.limited-course-card img{height:190px}}
+</style>
 </head>
 <body>
 <div class="topline"></div>
@@ -675,6 +686,7 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
   <h2 data-ja="飲み放題付き 中華コース" data-zh="含畅饮中华套餐">飲み放題付き 中華コース</h2>
   <p data-ja="お料理は同じ内容。飲み放題の時間でお選びいただけます。" data-zh="两种方案的料理内容完全相同，只需根据畅饮时间选择。">お料理は同じ内容。飲み放題の時間でお選びいただけます。</p>
  </div>
+ <div id="limitedCourses" class="limited-course-grid" aria-live="polite"></div>
 
  <button type="button" class="course-feature" id="openCourseDetails" aria-haspopup="dialog">
   <span class="course-feature-kicker">飛龍閣 おすすめコース</span>
@@ -1253,6 +1265,29 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
  }catch(e){}
  let courses;
  async function applyCourses(){if(!courses)return;const lang=getLang(),field=(x,base)=>x[base+({ja:'Ja',zh:'Zh',en:'En'}[lang])]||x[base+'Ja']||'';const main=courses.items.find(x=>x.id==='main'),cho=courses.items.find(x=>x.id==='choinomi'),tabe=courses.items.find(x=>x.id==='tabe');
+  const limitedRoot=document.getElementById('limitedCourses');
+  if(limitedRoot){
+   limitedRoot.innerHTML='';
+   const now=new Date();
+   const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+   const active=(courses.items||[]).filter(x=>(x.type==='limited'||String(x.id||'').startsWith('limited-'))&&x.visible!==false&&x.periodStart&&x.periodEnd&&x.periodStart<=today&&today<=x.periodEnd).sort((a,b)=>(Number(a.sort)||0)-(Number(b.sort)||0));
+   if(active.length){
+    const heading=document.createElement('h3');heading.className='limited-course-heading';heading.textContent=lang==='zh'?'期间限定套餐':lang==='en'?'LIMITED-TIME COURSES':'期間限定コース';limitedRoot.append(heading);
+    active.forEach(x=>{
+     const card=document.createElement('article');card.className='limited-course-card';
+     if(x.detailImage){const im=document.createElement('img');im.src='/'+String(x.detailImage).replace(/^\/+/, '');im.alt=field(x,'name');card.append(im)}
+     const body=document.createElement('div');const tag=document.createElement('span');tag.className='limited-tag';tag.textContent=lang==='zh'?'期间限定':lang==='en'?'LIMITED TIME':'期間限定';body.append(tag);
+     const h=document.createElement('h3');h.textContent=field(x,'name');body.append(h);
+     const desc=document.createElement('p');desc.textContent=field(x,'description');if(desc.textContent)body.append(desc);
+     if(x.price){const price=document.createElement('div');price.className='limited-price';price.textContent=x.price;body.append(price)}
+     if(x.drinkIncluded){const drink=document.createElement('p');drink.textContent=lang==='zh'?'包含饮料／畅饮':lang==='en'?'Drinks included':'ドリンク付き';body.append(drink)}
+     const note=field(x,'note');if(note){const n=document.createElement('p');n.textContent=note;body.append(n)}
+     const period=document.createElement('div');period.className='limited-period';period.textContent=(lang==='zh'?'活动期间：':lang==='en'?'Available: ':'開催期間：')+x.periodStart+' ～ '+x.periodEnd;body.append(period);
+     card.append(body);limitedRoot.append(card);
+    });
+   }
+  }
+
   if(main){const b=document.getElementById('openCourseDetails'),m=document.getElementById('courseDetailsModal');if(b){b.hidden=main.visible===false;b.querySelector('.course-feature-title').textContent=field(main,'name');b.querySelector('.course-feature-sub').textContent=field(main,'description');const plans=b.querySelectorAll('.course-plan');main.plans?.forEach((p,i)=>{if(plans[i]){plans[i].querySelector('.course-duration').textContent=field(p,'label');plans[i].querySelector('strong').innerHTML=(p.price||'').replace('円','<small>円</small>')}});const modalPlans=document.querySelectorAll('#courseDetailsModal .course-modal-plans>div');main.plans?.forEach((p,i)=>{if(modalPlans[i]){modalPlans[i].querySelector('b').textContent=field(p,'label');modalPlans[i].querySelector('strong').textContent=p.price||''}})}if(m){const h=m.querySelector('#courseModalTitle');if(h)h.textContent=field(main,'name');const im=m.querySelector('.course-detail-poster');if(im&&main.detailImage)im.src='/'+main.detailImage.replace(/^\/+/,'');const note=m.querySelector('.course-last-order');if(note)note.textContent=field(main,'note')}}
   if(cho){const b=document.getElementById('openChoinomiDetails'),m=document.getElementById('choinomiDetailsModal');if(b){b.hidden=cho.visible===false;b.querySelector('strong').textContent=field(cho,'name');b.querySelector('.choinomi-description').textContent=field(cho,'description');b.querySelector('.choinomi-price').textContent=cho.price||'';const n=b.querySelector('.choinomi-note');if(n)n.textContent=field(cho,'note')}if(m){const h=m.querySelector('#choinomiModalTitle');if(h)h.textContent=field(cho,'name');m.querySelectorAll('.choinomi-posters img').forEach((im,i)=>{if(cho.detailImages?.[i])im.src='/'+cho.detailImages[i].replace(/^\/+/,'')})}}
   if(tabe){const b=document.getElementById('openTabeNomihodaiDetails'),m=document.getElementById('tabeNomihodaiDetailsModal');if(b){b.hidden=tabe.visible===false;b.querySelector('strong').textContent=field(tabe,'name');b.querySelector('.all-you-can-stats').textContent=field(tabe,'description');b.querySelector('.all-you-can-price').textContent=tabe.price||'';const n=b.querySelector('.all-you-can-sub');if(n)n.textContent=field(tabe,'note')}if(m){const h=m.querySelector('#tabeNomihodaiModalTitle');if(h)h.textContent=field(tabe,'name');m.querySelectorAll('.tabe-nomihodai-posters img').forEach((im,i)=>{if(tabe.detailImages?.[i])im.src='/'+tabe.detailImages[i].replace(/^\/+/,'')})}}
