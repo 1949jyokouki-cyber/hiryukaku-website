@@ -561,6 +561,14 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 .limited-course-card .limited-period{font-size:12px;color:#765f48;background:#f2e8d8;border-left:2px solid #b68b53;padding:8px 10px;margin-top:11px;line-height:1.6}
 @media(max-width:760px){.limited-course-grid{grid-template-columns:1fr;gap:14px;max-width:560px}.limited-course-heading{font-size:22px}.limited-course-card{grid-template-columns:minmax(110px,36%) 1fr;padding:13px;gap:13px}.limited-course-card img{height:170px}}
 @media(max-width:480px){.limited-course-card{grid-template-columns:1fr;padding:12px}.limited-course-card img{height:clamp(170px,54vw,230px)}.limited-course-card h3{font-size:21px}.limited-course-card .limited-price{font-size:26px}}
+/* Limited-time course image viewer */
+.limited-course-card img{cursor:zoom-in}
+.limited-course-image-modal{display:none;position:fixed;inset:0;z-index:1500;background:rgba(15,10,8,.92);padding:22px;align-items:center;justify-content:center}
+.limited-course-image-modal.open{display:flex}
+.limited-course-image-modal .limited-image-panel{position:relative;width:min(96vw,1200px);height:94vh;display:flex;align-items:center;justify-content:center}
+.limited-course-image-modal img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;box-shadow:0 12px 45px rgba(0,0,0,.35)}
+.limited-course-image-modal button{position:absolute;top:0;right:0;background:#842820;color:#fff8eb;border:1px solid #c8a15c;padding:11px 16px;font:inherit;cursor:pointer;z-index:1;min-height:44px}
+@media(max-width:650px){.limited-course-image-modal{padding:8px}.limited-course-image-modal .limited-image-panel{width:100%;height:96vh}.limited-course-image-modal button{top:6px;right:6px}}
 </style>
 </head>
 <body>
@@ -1271,6 +1279,27 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
  async function applyCourses(){if(!courses)return;const lang=getLang(),field=(x,base)=>x[base+({ja:'Ja',zh:'Zh',en:'En'}[lang])]||x[base+'Ja']||'';const main=courses.items.find(x=>x.id==='main'),cho=courses.items.find(x=>x.id==='choinomi'),tabe=courses.items.find(x=>x.id==='tabe');
   const limitedRoot=document.getElementById('limitedCourses');
   if(limitedRoot){
+   // 期間限定コースの画像も、通常コースと同様にクリックで拡大表示する。
+   if(!limitedRoot.dataset.imageViewerBound){
+    limitedRoot.dataset.imageViewerBound='1';
+    limitedRoot.addEventListener('click',e=>{
+     const thumb=e.target.closest('.limited-course-card img');
+     if(!thumb)return;
+     let viewer=document.getElementById('limitedCourseImageModal');
+     if(!viewer){
+      viewer=document.createElement('div');viewer.id='limitedCourseImageModal';viewer.className='limited-course-image-modal';viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','期間限定コース画像');
+      const panel=document.createElement('div');panel.className='limited-image-panel';
+      const full=document.createElement('img');full.alt='';
+      const close=document.createElement('button');close.type='button';close.textContent='閉じる ✕';close.setAttribute('aria-label','画像を閉じる');
+      close.addEventListener('click',()=>{viewer.classList.remove('open');document.body.style.overflow='';});
+      panel.append(full,close);viewer.append(panel);document.body.append(viewer);
+      viewer.addEventListener('click',ev=>{if(ev.target===viewer){viewer.classList.remove('open');document.body.style.overflow='';}});
+      document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&viewer.classList.contains('open')){viewer.classList.remove('open');document.body.style.overflow='';}});
+     }
+     const full=viewer.querySelector('img');full.src=thumb.currentSrc||thumb.src;full.alt=thumb.alt||'期間限定コース画像';
+     viewer.classList.add('open');document.body.style.overflow='hidden';
+    });
+   }
    limitedRoot.innerHTML='';
    const now=new Date();
    const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
