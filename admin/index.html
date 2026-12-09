@@ -111,9 +111,16 @@ function renderHomePreview(){
 }
 function drawCourse(){
  const root=$('courses');root.innerHTML='';
- cache.course.items.forEach((x,i)=>{
+ // 管理画面では期間限定コースを先頭に表示する。元データ配列の順序は変更しない。
+ const ordered=cache.course.items.map((x,originalIndex)=>({x,originalIndex}))
+  .sort((a,b)=>{
+   const aLimited=a.x.type==='limited'||String(a.x.id||'').startsWith('limited-');
+   const bLimited=b.x.type==='limited'||String(b.x.id||'').startsWith('limited-');
+   return Number(bLimited)-Number(aLimited)||a.originalIndex-b.originalIndex;
+  });
+ ordered.forEach(({x,originalIndex:i},displayIndex)=>{
   const isLimited=x.type==='limited'||String(x.id||'').startsWith('limited-');
-  const c=card((isLimited?'期間限定コース：':'')+(x.nameJa||'套餐 '+(i+1)));
+  const c=card((isLimited?'期間限定コース：':'')+(x.nameJa||'套餐 '+(displayIndex+1)));
   c.append(checkbox('在官网显示',x.visible,v=>x.visible=v));
   const g=document.createElement('div');g.className='fieldgrid';
   g.append(field('日文名称',x.nameJa||'',v=>x.nameJa=v),field('中文名称',x.nameZh||'',v=>x.nameZh=v),field('英文名称',x.nameEn||'',v=>x.nameEn=v),field('日文介绍',x.descriptionJa||'',v=>x.descriptionJa=v,'textarea'),field('中文介绍',x.descriptionZh||'',v=>x.descriptionZh=v,'textarea'),field('英文介绍',x.descriptionEn||'',v=>x.descriptionEn=v,'textarea'));
