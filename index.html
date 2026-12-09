@@ -546,6 +546,24 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
  .featured-gyoza p{font-size:13px;margin-bottom:13px}
 }
 
+.limited-course-card{cursor:pointer}
+.limited-course-card:focus-visible{outline:3px solid #b78a45;outline-offset:3px}
+.limited-course-card:after{content:'内容を見る　＋';position:absolute;right:15px;bottom:12px;color:#842820;font-size:12px;letter-spacing:.08em}
+.limited-course-modal{display:none;position:fixed;inset:0;z-index:1400;background:rgba(20,13,10,.82);padding:22px 14px;overflow-y:auto;align-items:flex-start;justify-content:center}
+.limited-course-modal.open{display:flex}
+.limited-course-modal-panel{width:min(96vw,900px);background:#fffaf1;border:1px solid #c8a15c;box-shadow:0 18px 60px rgba(0,0,0,.35);padding:22px;margin:auto}
+.limited-course-modal-head{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #e5d4b4;padding-bottom:12px}
+.limited-course-modal-head h3{margin:4px 0 0;color:#70251e;font-family:serif;font-size:24px}
+.limited-course-modal-close{background:#842820;color:#fff8eb;border:1px solid #c8a15c;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.limited-course-modal-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start;padding-top:18px}
+.limited-course-modal-copy{color:#60483a;line-height:1.9}
+.limited-course-modal-description{white-space:pre-wrap}
+.limited-course-modal-price{display:block;color:#a52d23;font-family:Georgia,serif;font-size:30px;margin:12px 0}
+.limited-course-modal-drink,.limited-course-modal-note,.limited-course-modal-period{white-space:pre-wrap}
+.limited-course-modal-period{background:#f5ead6;border-left:3px solid #c7a46b;padding:10px 12px;font-size:13px}
+.limited-course-modal-image{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;border:1px solid #e4d3b4}
+@media(max-width:700px){.limited-course-modal-panel{padding:16px}.limited-course-modal-body{grid-template-columns:1fr}.limited-course-modal-image{max-height:none}.limited-course-modal-head h3{font-size:20px}.limited-course-card:after{position:static;grid-column:1/-1;text-align:right;margin-top:8px}}
+
 .owner-panel{display:none!important}\n
 .limited-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1060px;margin:0 auto 38px}
 .limited-course-heading{grid-column:1/-1;text-align:center;color:#842820;font-family:serif;font-size:25px;letter-spacing:.14em;margin:5px 0 3px;display:flex;align-items:center;justify-content:center;gap:16px}
@@ -561,14 +579,6 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 .limited-course-card .limited-period{font-size:12px;color:#765f48;background:#f2e8d8;border-left:2px solid #b68b53;padding:8px 10px;margin-top:11px;line-height:1.6}
 @media(max-width:760px){.limited-course-grid{grid-template-columns:1fr;gap:14px;max-width:560px}.limited-course-heading{font-size:22px}.limited-course-card{grid-template-columns:minmax(110px,36%) 1fr;padding:13px;gap:13px}.limited-course-card img{height:170px}}
 @media(max-width:480px){.limited-course-card{grid-template-columns:1fr;padding:12px}.limited-course-card img{height:clamp(170px,54vw,230px)}.limited-course-card h3{font-size:21px}.limited-course-card .limited-price{font-size:26px}}
-/* Limited-time course image viewer */
-.limited-course-card img{cursor:zoom-in}
-.limited-course-image-modal{display:none;position:fixed;inset:0;z-index:1500;background:rgba(15,10,8,.92);padding:22px;align-items:center;justify-content:center}
-.limited-course-image-modal.open{display:flex}
-.limited-course-image-modal .limited-image-panel{position:relative;width:min(96vw,1200px);height:94vh;display:flex;align-items:center;justify-content:center}
-.limited-course-image-modal img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;box-shadow:0 12px 45px rgba(0,0,0,.35)}
-.limited-course-image-modal button{position:absolute;top:0;right:0;background:#842820;color:#fff8eb;border:1px solid #c8a15c;padding:11px 16px;font:inherit;cursor:pointer;z-index:1;min-height:44px}
-@media(max-width:650px){.limited-course-image-modal{padding:8px}.limited-course-image-modal .limited-image-panel{width:100%;height:96vh}.limited-course-image-modal button{top:6px;right:6px}}
 </style>
 </head>
 <body>
@@ -1279,27 +1289,6 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
  async function applyCourses(){if(!courses)return;const lang=getLang(),field=(x,base)=>x[base+({ja:'Ja',zh:'Zh',en:'En'}[lang])]||x[base+'Ja']||'';const main=courses.items.find(x=>x.id==='main'),cho=courses.items.find(x=>x.id==='choinomi'),tabe=courses.items.find(x=>x.id==='tabe');
   const limitedRoot=document.getElementById('limitedCourses');
   if(limitedRoot){
-   // 期間限定コースの画像も、通常コースと同様にクリックで拡大表示する。
-   if(!limitedRoot.dataset.imageViewerBound){
-    limitedRoot.dataset.imageViewerBound='1';
-    limitedRoot.addEventListener('click',e=>{
-     const thumb=e.target.closest('.limited-course-card img');
-     if(!thumb)return;
-     let viewer=document.getElementById('limitedCourseImageModal');
-     if(!viewer){
-      viewer=document.createElement('div');viewer.id='limitedCourseImageModal';viewer.className='limited-course-image-modal';viewer.setAttribute('role','dialog');viewer.setAttribute('aria-modal','true');viewer.setAttribute('aria-label','期間限定コース画像');
-      const panel=document.createElement('div');panel.className='limited-image-panel';
-      const full=document.createElement('img');full.alt='';
-      const close=document.createElement('button');close.type='button';close.textContent='閉じる ✕';close.setAttribute('aria-label','画像を閉じる');
-      close.addEventListener('click',()=>{viewer.classList.remove('open');document.body.style.overflow='';});
-      panel.append(full,close);viewer.append(panel);document.body.append(viewer);
-      viewer.addEventListener('click',ev=>{if(ev.target===viewer){viewer.classList.remove('open');document.body.style.overflow='';}});
-      document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&viewer.classList.contains('open')){viewer.classList.remove('open');document.body.style.overflow='';}});
-     }
-     const full=viewer.querySelector('img');full.src=thumb.currentSrc||thumb.src;full.alt=thumb.alt||'期間限定コース画像';
-     viewer.classList.add('open');document.body.style.overflow='hidden';
-    });
-   }
    limitedRoot.innerHTML='';
    const now=new Date();
    const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
@@ -1307,7 +1296,7 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
    if(active.length){
     const heading=document.createElement('h3');heading.className='limited-course-heading';heading.textContent=lang==='zh'?'期间限定套餐':lang==='en'?'LIMITED-TIME COURSES':'期間限定コース';limitedRoot.append(heading);
     active.forEach(x=>{
-     const card=document.createElement('article');card.className='limited-course-card';
+     const card=document.createElement('article');card.className='limited-course-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-haspopup','dialog');card.dataset.limitedCourseId=String(x.id||'');
      if(x.detailImage){const im=document.createElement('img');im.src='/'+String(x.detailImage).replace(/^\/+/, '');im.alt=field(x,'name');im.loading='lazy';im.onerror=()=>{im.remove()};card.append(im)}
      const body=document.createElement('div');const tag=document.createElement('span');tag.className='limited-tag';tag.textContent=lang==='zh'?'期间限定':lang==='en'?'LIMITED TIME':'期間限定';body.append(tag);
      const h=document.createElement('h3');h.textContent=field(x,'name');body.append(h);
@@ -1320,6 +1309,33 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
      card.append(body);limitedRoot.append(card);
     });
    }
+   // 期间限定套餐卡片可点击进入详情，交互方式与其他宴会套餐一致。
+   let limitedModal=document.getElementById('limitedCourseDetailsModal');
+   if(!limitedModal){
+    limitedModal=document.createElement('div');limitedModal.id='limitedCourseDetailsModal';limitedModal.className='limited-course-modal';limitedModal.setAttribute('role','dialog');limitedModal.setAttribute('aria-modal','true');limitedModal.setAttribute('aria-labelledby','limitedCourseModalTitle');
+    limitedModal.innerHTML='<div class="limited-course-modal-panel"><div class="limited-course-modal-head"><div><span class="kicker">LIMITED-TIME COURSE</span><h3 id="limitedCourseModalTitle"></h3></div><button type="button" class="limited-course-modal-close" aria-label="Close">閉じる ✕</button></div><div class="limited-course-modal-body"><div class="limited-course-modal-copy"><p class="limited-course-modal-description"></p><strong class="limited-course-modal-price"></strong><p class="limited-course-modal-drink"></p><p class="limited-course-modal-note"></p><p class="limited-course-modal-period"></p></div><img class="limited-course-modal-image" alt=""></div></div>';
+    document.body.append(limitedModal);
+   }
+   const closeLimitedModal=()=>{limitedModal.classList.remove('open');document.body.style.overflow='';};
+   const openLimitedModal=(x)=>{
+    const title=field(x,'name'),description=field(x,'description'),note=field(x,'note');
+    limitedModal.querySelector('#limitedCourseModalTitle').textContent=title;
+    limitedModal.querySelector('.limited-course-modal-description').textContent=description;
+    limitedModal.querySelector('.limited-course-modal-price').textContent=x.price||'';
+    limitedModal.querySelector('.limited-course-modal-drink').textContent=x.drinkIncluded?(lang==='zh'?'包含饮料／畅饮':lang==='en'?'Drinks included':'ドリンク付き'):'';
+    limitedModal.querySelector('.limited-course-modal-note').textContent=note;
+    const fmt=(v)=>{const a=String(v||'').split('-').map(Number);if(a.length!==3||a.some(n=>!Number.isFinite(n)))return v||'';if(lang==='en')return new Date(a[0],a[1]-1,a[2]).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});return lang==='zh'?`${a[0]}年${a[1]}月${a[2]}日`:`${a[0]}年${a[1]}月${a[2]}日`};
+    limitedModal.querySelector('.limited-course-modal-period').textContent=(lang==='zh'?'活动期间：':lang==='en'?'Available: ':'開催期間：')+fmt(x.periodStart)+' ～ '+fmt(x.periodEnd);
+    const detailImg=limitedModal.querySelector('.limited-course-modal-image');const imagePath=x.contentImage||x.detailImage||'';
+    if(imagePath){detailImg.src='/'+String(imagePath).replace(/^\/+/, '');detailImg.hidden=false;detailImg.alt=title;}else{detailImg.removeAttribute('src');detailImg.hidden=true;}
+    limitedModal.classList.add('open');document.body.style.overflow='hidden';
+   };
+   limitedRoot.onclick=(event)=>{const card=event.target.closest('.limited-course-card');if(!card)return;const x=active.find(item=>String(item.id||'')===card.dataset.limitedCourseId);if(x)openLimitedModal(x);};
+   limitedRoot.onkeydown=(event)=>{if((event.key==='Enter'||event.key===' ')&&event.target.closest('.limited-course-card')){event.preventDefault();const card=event.target.closest('.limited-course-card');const x=active.find(item=>String(item.id||'')===card.dataset.limitedCourseId);if(x)openLimitedModal(x);}};
+   limitedModal.querySelector('.limited-course-modal-close').onclick=closeLimitedModal;
+   limitedModal.onclick=(event)=>{if(event.target===limitedModal)closeLimitedModal();};
+   limitedModal.onkeydown=(event)=>{if(event.key==='Escape')closeLimitedModal();};
+   if(!window.__limitedCourseEscBound){document.addEventListener('keydown',(event)=>{const modal=document.getElementById('limitedCourseDetailsModal');if(event.key==='Escape'&&modal?.classList.contains('open')){modal.classList.remove('open');document.body.style.overflow='';}});window.__limitedCourseEscBound=true;}
   }
 
   if(main){const b=document.getElementById('openCourseDetails'),m=document.getElementById('courseDetailsModal');if(b){b.hidden=main.visible===false;b.querySelector('.course-feature-title').textContent=field(main,'name');b.querySelector('.course-feature-sub').textContent=field(main,'description');const plans=b.querySelectorAll('.course-plan');main.plans?.forEach((p,i)=>{if(plans[i]){plans[i].querySelector('.course-duration').textContent=field(p,'label');plans[i].querySelector('strong').innerHTML=(p.price||'').replace('円','<small>円</small>')}});const modalPlans=document.querySelectorAll('#courseDetailsModal .course-modal-plans>div');main.plans?.forEach((p,i)=>{if(modalPlans[i]){modalPlans[i].querySelector('b').textContent=field(p,'label');modalPlans[i].querySelector('strong').textContent=p.price||''}})}if(m){const h=m.querySelector('#courseModalTitle');if(h)h.textContent=field(main,'name');const im=m.querySelector('.course-detail-poster');if(im&&main.detailImage)im.src='/'+main.detailImage.replace(/^\/+/,'');const note=m.querySelector('.course-last-order');if(note)note.textContent=field(main,'note')}}

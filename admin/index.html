@@ -127,7 +127,7 @@ function drawCourse(){
   if(isLimited){
    g.append(field('活动开始日期',x.periodStart||'',v=>x.periodStart=v,'date'),field('活动结束日期',x.periodEnd||'',v=>x.periodEnd=v,'date'),field('价格（日文显示内容）',x.price||'',v=>x.price=v),field('备注（日文）',x.noteJa||'',v=>x.noteJa=v,'textarea'),field('备注（中文）',x.noteZh||'',v=>x.noteZh=v,'textarea'),field('备注（英文）',x.noteEn||'',v=>x.noteEn=v,'textarea'),field('显示顺序',x.sort??i+1,v=>x.sort=Number(v)||i+1,'number'));
    g.append(checkbox('包含饮料／畅饮',!!x.drinkIncluded,v=>x.drinkIncluded=v));
-   c.append(g,imageInput('套餐主图片（可直接上传/替换）',x.detailImage||'',v=>x.detailImage=v));
+   c.append(g,imageInput('套餐主图片（列表显示）',x.detailImage||'',v=>x.detailImage=v),imageInput('套餐内容详情图片（点击进入后显示，可选）',x.contentImage||'',v=>x.contentImage=v));
    const del=document.createElement('button');del.className='danger';del.textContent='删除此期间限定套餐';del.onclick=()=>{if(confirm('确定删除这个期间限定套餐吗？')){cache.course.items.splice(i,1);drawCourse()}};c.append(del);
   }else{
    if(x.price)g.append(field('价格',x.price,v=>x.price=v));
@@ -140,7 +140,7 @@ function drawCourse(){
   root.append(c);
  });
 }
-$('addLimitedCourse').onclick=()=>{cache.course.items.push({id:'limited-'+Date.now(),type:'limited',visible:true,nameJa:'期間限定コース',nameZh:'期间限定套餐',nameEn:'Limited-time Course',descriptionJa:'',descriptionZh:'',descriptionEn:'',price:'',periodStart:'',periodEnd:'',drinkIncluded:false,noteJa:'',noteZh:'',noteEn:'',detailImage:'',sort:cache.course.items.filter(x=>x.type==='limited').length+1});drawCourse();$('status').textContent='已新增期间限定套餐。请填写活动开始日期和结束日期、套餐内容及图片，再发布「コース」模块。'};
+$('addLimitedCourse').onclick=()=>{cache.course.items.push({id:'limited-'+Date.now(),type:'limited',visible:true,nameJa:'期間限定コース',nameZh:'期间限定套餐',nameEn:'Limited-time Course',descriptionJa:'',descriptionZh:'',descriptionEn:'',price:'',periodStart:'',periodEnd:'',drinkIncluded:false,noteJa:'',noteZh:'',noteEn:'',detailImage:'',contentImage:'',sort:cache.course.items.filter(x=>x.type==='limited').length+1});drawCourse();$('status').textContent='已新增期间限定套餐。请填写活动开始日期和结束日期、套餐内容及图片，再发布「コース」模块。'};
 async function publish(){
  const names={lunch:'午餐菜单',menu:'お品書き',course:'コース',home:'首页推荐菜'};
  const data=active==='lunch'?sanitizeLunchForPublish(cache[active]):cache[active];
