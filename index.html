@@ -607,24 +607,20 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
     background-attachment:local;
   }
 }
-</style>
 
-<style id="hiryukaku-home-menu-separation">
-/* Home / menu separation: category directory appears only when お品書き is opened. */
-#menu:not(:target) {
-  display: none !important;
-}
-#menu:target {
-  display: block !important;
-  scroll-margin-top: 105px;
-}
+/* HOME PAGE: brand visual + restaurant introduction only. */
+body.home-page main > :not(#home):not(#concept){display:none !important;}
+body.home-page #home .btn{display:none !important;}
+body.home-page footer{display:none !important;}
+body.home-page .mobile-quick-actions{display:none !important;}
+body.home-page .reservation-float{display:none !important;}
 </style>
 </head>
-<body>
+<body class="home-page">
 <div class="topline"></div>
 <header><div class="wrap head">
 <a class="brand" href="#home" aria-label="餃子の市 飛龍閣 ホーム"><img class="seal-logo" src="assets/hiryukaku-seal-logo.png" alt="餃子の市 飛龍閣の印章ロゴ"><span>餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></span></a>
-<nav class="nav" aria-label="Main navigation"><a href="#home" data-ja="ホーム" data-zh="首页">ホーム</a><a href="#concept" data-ja="お店のご紹介" data-zh="店铺介绍">お店のご紹介</a><a href="#lunch-entry" data-ja="ランチメニュー" data-zh="午餐菜单">ランチメニュー</a><a href="#menu" data-ja="お品書き" data-zh="菜单">お品書き</a><a href="#course" data-ja="コース・宴会" data-zh="套餐・宴会">コース・宴会</a><a href="#access" data-ja="店舗情報" data-zh="店铺信息" data-en="Access">店舗情報</a><a href="#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="#lunch-entry" data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="tel:+81351553638" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
 <div class="lang" role="group" aria-label="Language selection"><button class="active" id="jaBtn" type="button" aria-label="日本語" aria-pressed="true">日本語</button><button id="zhBtn" type="button" aria-label="中文" aria-pressed="false">中文</button><button id="enBtn" type="button" aria-label="English" aria-pressed="false">EN</button></div>
 </div></header>
 <main>
@@ -632,7 +628,7 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 <div class="hero-copy"><div class="kicker" data-ja="中華料理 · 東新宿・新大久保エリア" data-zh="中华料理 · 东新宿・新大久保地区">中華料理 · 東新宿・新大久保エリア</div>
 <h1><span>飛龍閣</span><br><span data-ja="本格中華を、" data-zh="地道中华料理，">本格中華を、</span><br><span data-ja="もっと身近に。" data-zh="就在身边。">もっと身近に。</span></h1>
 <p data-ja="香り立つ一皿、心ほどけるひととき。餃子や点心、麺料理から本格中華の一品まで、皆さまで楽しめる味わいをご用意しています。" data-zh="一道佳肴，一段惬意时光。从饺子、点心、面食到经典中华料理，为您和亲友准备丰富美味。">香り立つ一皿、心ほどけるひととき。餃子や点心、麺料理から本格中華の一品まで、皆さまで楽しめる味わいをご用意しています。</p>
-<a class="btn" href="#menu"><span data-ja="お料理を見る" data-zh="浏览菜品">お料理を見る</span>　→</a></div>
+</div>
 <div class="hero-dragon"><img src="assets/golden-dragon.jpg" alt="金色の龍と中国伝統の雲をモチーフにした装飾"><div class="hero-stamp">中華の味わい</div></div>
 </div>
 <section class="announcement-section" id="announcements" aria-label="お知らせ"><div class="wrap"><div class="announcement-box" id="announcementBox">
@@ -643,9 +639,9 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 <section class="home-highlights" aria-label="おすすめ情報">
  <div class="wrap">
   <div class="home-highlight-block popular-highlight">
-   <div class="home-highlight-heading"><div><span class="kicker">GUEST FAVORITES</span><h2 data-ja="人気メニュー" data-zh="人气菜品" data-en="Popular Dishes">人気メニュー</h2><p data-ja="飛龍閣のおすすめ料理をピックアップしました。" data-zh="为您精选飞龙阁推荐料理。" data-en="A selection of dishes to try at Hiryukaku.">飛龍閣のおすすめ料理をピックアップしました。</p></div><a class="highlight-more" href="#menu" data-ja="お品書きを見る →" data-zh="查看完整菜单 →" data-en="View full menu →">お品書きを見る →</a></div>
+   <div class="home-highlight-heading"><div><span class="kicker">GUEST FAVORITES</span><h2 data-ja="人気メニュー" data-zh="人气菜品" data-en="Popular Dishes">人気メニュー</h2><p data-ja="飛龍閣のおすすめ料理をピックアップしました。" data-zh="为您精选飞龙阁推荐料理。" data-en="A selection of dishes to try at Hiryukaku.">飛龍閣のおすすめ料理をピックアップしました。</p></div><a class="highlight-more" href="menu.html" data-ja="お品書きを見る →" data-zh="查看完整菜单 →" data-en="View full menu →">お品書きを見る →</a></div>
    <div class="featured-grid home-popular-grid">
-    <a class="featured featured-gyoza" href="#menu" aria-label="焼き餃子 六個入り・お品書きを見る">
+    <a class="featured featured-gyoza" href="menu.html" aria-label="焼き餃子 六個入り・お品書きを見る">
      <img src="assets/popular-yaki-gyoza.jpg" alt="香ばしい焼き目と手作りのひだが特徴の焼き餃子6個を一皿に盛り付けた写真">
      <div class="featured-gyoza-copy"><span class="gyoza-special-label" data-ja="HOUSE SPECIAL · 6 PIECES" data-zh="招牌推荐 · 一盘六只" data-en="HOUSE SPECIAL · 6 PIECES">HOUSE SPECIAL · 6 PIECES</span>
       <h3 data-ja="飛龍閣自慢の焼き餃子" data-zh="飞龙阁招牌煎饺" data-en="Hiryukaku Signature Gyoza">飛龍閣自慢の焼き餃子</h3>
@@ -653,9 +649,9 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
       <strong class="gyoza-cta" data-ja="餃子のこだわりを味わう →" data-zh="品尝招牌煎饺 →" data-en="Discover our signature gyoza →">餃子のこだわりを味わう →</strong>
      </div>
     </a>
-    <a class="featured" href="#menu"><img src="assets/chinjao-rosu.jpg" alt="青椒肉絲"><div><span>HIGHLIGHT</span><h3 data-ja="青椒肉絲" data-zh="青椒肉丝" data-en="Pepper Steak">青椒肉絲</h3><p data-ja="野菜の食感と香ばしい味わい。" data-zh="蔬菜爽脆，香气浓郁。" data-en="Crisp vegetables with a savory stir-fry flavor.">野菜の食感と香ばしい味わい。</p></div></a>
-    <a class="featured" href="#menu"><img src="assets/yodare-chicken.jpg" alt="よだれ鶏"><div><span>HIGHLIGHT</span><h3 data-ja="よだれ鶏" data-zh="口水鸡" data-en="Sichuan Spicy Chicken">よだれ鶏</h3><p data-ja="香り豊かな特製だれで楽しむ一品。" data-zh="搭配香气浓郁特制酱汁的经典菜品。" data-en="A classic dish with our fragrant house sauce.">香り豊かな特製だれで楽しむ一品。</p></div></a>
-    <a class="featured" href="#menu"><img src="assets/ebi-chili.jpg" alt="エビチリ"><div><span>HIGHLIGHT</span><h3 data-ja="エビチリ" data-zh="干烧虾仁" data-en="Chili Shrimp">エビチリ</h3><p data-ja="ぷりぷりの海老を甘辛ソースで。" data-zh="弹嫩虾仁搭配酸甜微辣酱汁。" data-en="Juicy shrimp in a sweet and spicy sauce.">ぷりぷりの海老を甘辛ソースで。</p></div></a>
+    <a class="featured" href="menu.html"><img src="assets/chinjao-rosu.jpg" alt="青椒肉絲"><div><span>HIGHLIGHT</span><h3 data-ja="青椒肉絲" data-zh="青椒肉丝" data-en="Pepper Steak">青椒肉絲</h3><p data-ja="野菜の食感と香ばしい味わい。" data-zh="蔬菜爽脆，香气浓郁。" data-en="Crisp vegetables with a savory stir-fry flavor.">野菜の食感と香ばしい味わい。</p></div></a>
+    <a class="featured" href="menu.html"><img src="assets/yodare-chicken.jpg" alt="よだれ鶏"><div><span>HIGHLIGHT</span><h3 data-ja="よだれ鶏" data-zh="口水鸡" data-en="Sichuan Spicy Chicken">よだれ鶏</h3><p data-ja="香り豊かな特製だれで楽しむ一品。" data-zh="搭配香气浓郁特制酱汁的经典菜品。" data-en="A classic dish with our fragrant house sauce.">香り豊かな特製だれで楽しむ一品。</p></div></a>
+    <a class="featured" href="menu.html"><img src="assets/ebi-chili.jpg" alt="エビチリ"><div><span>HIGHLIGHT</span><h3 data-ja="エビチリ" data-zh="干烧虾仁" data-en="Chili Shrimp">エビチリ</h3><p data-ja="ぷりぷりの海老を甘辛ソースで。" data-zh="弹嫩虾仁搭配酸甜微辣酱汁。" data-en="Juicy shrimp in a sweet and spicy sauce.">ぷりぷりの海老を甘辛ソースで。</p></div></a>
    </div>
   </div>
  </div>
@@ -838,7 +834,7 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 <section class="section" id="access"><div class="wrap"><div class="section-head"><div class="kicker">ACCESS & INFORMATION</div><h2 data-ja="店舗情報" data-zh="店铺信息">店舗情報</h2><p data-ja="皆さまのご来店を心よりお待ちしております。" data-zh="诚挚期待您的光临。">皆さまのご来店を心よりお待ちしております。</p></div>
 <div class="info-grid"><dl class="info-list"><div class="info-row"><dt data-ja="店名" data-zh="店名" data-en="Restaurant">店名</dt><dd>餃子の市 飛龍閣</dd></div><div class="info-row"><dt data-ja="住所" data-zh="地址" data-en="Address">住所</dt><dd><a class="address-link" href="https://www.google.com/maps/search/?api=1&query=餃子の市%20飛龍閣&query_place_id=ChIJo4OkYUeNGGARudIsrESWzqc" target="_blank" rel="noopener">〒169-0072 東京都新宿区大久保2丁目2-11<br>ペリエ東新宿 1階</a></dd></div><div class="info-row"><dt data-ja="電話番号" data-zh="电话" data-en="Phone">電話番号</dt><dd><a class="phone-link" href="tel:+81351553638">03-5155-3638</a></dd></div><div class="info-row"><dt data-ja="営業時間" data-zh="营业时间" data-en="Opening Hours">営業時間</dt><dd>11:00～15:00<br>17:00～23:00</dd></div><div class="info-row"><dt data-ja="定休日" data-zh="休息日" data-en="Closed">定休日</dt><dd data-ja="店舗へお問い合わせください" data-zh="请向店铺确认" data-en="Please contact the restaurant.">店舗へお問い合わせください</dd></div><div class="info-row"><dt data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</dt><dd><a class="phone-link" href="tel:+81351553638">03-5155-3638</a></dd></div></dl><div class="map-panel"><iframe title="餃子の市 飛龍閣 Google Maps" src="https://www.google.com/maps?q=place_id:ChIJo4OkYUeNGGARudIsrESWzqc&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><h3 class="reservation-actions-title" data-ja="ご予約・お問い合わせ" data-zh="预约与咨询" data-en="Reservations &amp; Inquiries">ご予約・お問い合わせ</h3><div class="map-actions" id="reservation-actions" aria-label="予約・お問い合わせ"><a href="https://www.google.com/maps/dir/?api=1&destination=餃子の市%20飛龍閣&destination_place_id=ChIJo4OkYUeNGGARudIsrESWzqc" target="_blank" rel="noopener noreferrer" data-ja="Googleマップで道順を見る" data-zh="在 Google 地图查看路线" data-en="Get directions on Google Maps">Googleマップで道順を見る</a><a href="tel:+81351553638" data-ja="電話で予約する" data-zh="电话预约" data-en="Book by phone">電話で予約する</a><a href="https://tabelog.com/tokyo/A1304/A130401/13287086/" target="_blank" rel="noopener noreferrer" data-ja="食べログから予約" data-zh="通过食べログ预约" data-en="Book via Tabelog">食べログから予約</a><a href="https://r.gnavi.co.jp/8wj22w2u0000/" target="_blank" rel="noopener noreferrer" data-ja="ぐるなびから予約" data-zh="通过 Gurunavi 预约" data-en="Book via Gurunavi">ぐるなびから予約</a></div></div></div></div></section>
 </main>
-<footer><div class="wrap"><div class="footbrand">餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></div><nav class="footnav"><a href="#concept" data-ja="お店のご紹介" data-zh="店铺介绍">お店のご紹介</a><a href="#menu" data-ja="お品書き" data-zh="菜单">お品書き</a><a href="#course" data-ja="コース・宴会" data-zh="套餐・宴会">コース・宴会</a><a href="#access" data-ja="店舗情報" data-zh="店铺信息" data-en="Access">店舗情報</a><a href="#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav><div class="copyright">© 餃子の市 飛龍閣. All Rights Reserved.</div></div></footer>
+<footer><div class="wrap"><div class="footbrand">餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></div><nav class="footnav"><a href="#concept" data-ja="お店のご紹介" data-zh="店铺介绍">お店のご紹介</a><a href="menu.html" data-ja="お品書き" data-zh="菜单">お品書き</a><a href="#course" data-ja="コース・宴会" data-zh="套餐・宴会">コース・宴会</a><a href="#access" data-ja="店舗情報" data-zh="店铺信息" data-en="Access">店舗情報</a><a href="#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav><div class="copyright">© 餃子の市 飛龍閣. All Rights Reserved.</div></div></footer>
 <script>
 const langButtons={ja:document.getElementById('jaBtn'),zh:document.getElementById('zhBtn'),en:document.getElementById('enBtn')};
 let currentLang='ja';
@@ -880,6 +876,7 @@ const extra={
 const originalTextNodes=new WeakMap();
 function setLang(lang){
  currentLang=lang;window.currentLang=lang;
+ try{localStorage.setItem('hiryukaku_site_language',lang);}catch(e){}
  document.documentElement.lang=({ja:'ja',zh:'zh-CN',en:'en'})[lang];
  document.querySelectorAll('[data-ja]').forEach(el=>{const ja=el.dataset.ja; if(lang==='ja')el.innerHTML=ja;else if(lang==='zh')el.innerHTML=el.dataset.zh||ja;else if(el.dataset.en)el.innerHTML=el.dataset.en;else {const v=extra[ja];if(v)el.innerHTML=v[0];}});
  const replacements={'前菜':lang==='en'?'Appetizers':'前菜','一品料理':lang==='en'?'Main Dishes':'单点料理','冷菜':lang==='en'?'Cold Dishes':'凉菜','肉類':lang==='en'?'Meat':'肉类','海鮮類':lang==='en'?'Seafood':'海鲜类','おこげ':lang==='en'?'Crispy Rice':'锅巴','揚げ物':lang==='en'?'Fried Dishes':'炸物','ご飯類':lang==='en'?'Rice Dishes':'米饭类','麵類':lang==='en'?'Noodles':'面类','スープ・お粥':lang==='en'?'Soups & Congee':'汤・粥','点心・デザート':lang==='en'?'Dim Sum & Desserts':'点心・甜品','ドリンクメニュー':lang==='en'?'Drinks Menu':'饮品菜单','メニュー一覧を見る →':lang==='en'?'View Menu →':'查看菜单 →','閉じる ✕':lang==='en'?'Close ✕':'关闭 ✕','閉じる':lang==='en'?'Close':'关闭','料理内容を見る　＋':lang==='en'?'View Course Menu +':'查看套餐内容 +'};
@@ -889,6 +886,7 @@ function setLang(lang){
  if(window.refreshDrinkMenuLanguage)window.refreshDrinkMenuLanguage();
 }
 Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setLang(k)));
+try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh','en'].includes(savedLang))setLang(savedLang);}catch(e){}
 </script>
 
 <script>
