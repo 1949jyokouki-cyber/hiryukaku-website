@@ -585,6 +585,28 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 .limited-course-card .limited-period{font-size:12px;color:#765f48;background:#f2e8d8;border-left:2px solid #b68b53;padding:8px 10px;margin-top:11px;line-height:1.6}
 @media(max-width:760px){.limited-course-grid{grid-template-columns:1fr;gap:14px;max-width:560px}.limited-course-heading{font-size:22px}.limited-course-card{grid-template-columns:minmax(110px,36%) 1fr;padding:13px;gap:13px}.limited-course-card img{height:170px}}
 @media(max-width:480px){.limited-course-card{grid-template-columns:1fr;padding:12px}.limited-course-card img{height:clamp(170px,54vw,230px)}.limited-course-card h3{font-size:21px}.limited-course-card .limited-price{font-size:26px}}
+
+/* PC visual refinement: subtle Chinese-inspired texture, keeping mobile unchanged */
+@media (min-width:851px){
+  body{
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 4% 12%, rgba(183,138,69,.075) 0, rgba(183,138,69,0) 23%),
+      radial-gradient(ellipse at 96% 38%, rgba(82,108,91,.045) 0, rgba(82,108,91,0) 22%),
+      radial-gradient(circle at 12px 12px, rgba(167,47,39,.025) 1px, transparent 1.7px),
+      radial-gradient(circle at 36px 36px, rgba(183,138,69,.028) 1px, transparent 1.7px);
+    background-size:auto,auto,48px 48px,48px 48px;
+    background-attachment:fixed;
+  }
+  .menu-list-inner{
+    background-color:#fffaf1;
+    background-image:
+      radial-gradient(ellipse at 0% 0%, rgba(183,138,69,.11) 0, rgba(183,138,69,0) 26%),
+      radial-gradient(ellipse at 100% 100%, rgba(82,108,91,.065) 0, rgba(82,108,91,0) 24%),
+      linear-gradient(135deg, rgba(255,255,255,.55), rgba(247,239,224,.22));
+    background-attachment:local;
+  }
+}
 </style>
 </head>
 <body>
