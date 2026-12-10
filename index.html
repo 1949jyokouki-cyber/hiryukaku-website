@@ -608,6 +608,17 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
   }
 }
 </style>
+
+<style id="hiryukaku-home-menu-separation">
+/* Home / menu separation: category directory appears only when お品書き is opened. */
+#menu:not(:target) {
+  display: none !important;
+}
+#menu:target {
+  display: block !important;
+  scroll-margin-top: 105px;
+}
+</style>
 </head>
 <body>
 <div class="topline"></div>
