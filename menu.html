@@ -609,14 +609,14 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 }
 
 /* HOME PAGE: brand visual + restaurant introduction only. */
-body.home-page main > :not(#home):not(#concept){display:none !important;}
+body.home-page main > :not(#home):not(#concept):not(#access){display:none !important;}
 body.home-page #home .btn{display:none !important;}
-body.home-page footer{display:none !important;}
+body.home-page footer{display:block !important;}
 body.home-page .mobile-quick-actions{display:none !important;}
 body.home-page .reservation-float{display:none !important;}
 
 /* Dedicated menu page: show the category catalogue only; retain existing menu dialog and data logic. */
-body.menu-page main > :not(#menu){display:none !important;}
+body.menu-page main > :not(#menu):not(#access){display:none !important;}
 body.menu-page #menu{display:block !important;padding-top:44px;}
 body.menu-page footer{display:block;}
 body.menu-page .mobile-quick-actions{display:none !important;}
@@ -628,7 +628,7 @@ body.menu-page .footnav a[href^="#"]{display:none;}
 <div class="topline"></div>
 <header><div class="wrap head">
 <a class="brand" href="index.html" aria-label="餃子の市 飛龍閣 ホーム"><img class="seal-logo" src="assets/hiryukaku-seal-logo.png" alt="餃子の市 飛龍閣の印章ロゴ"><span>餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></span></a>
-<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="index.html#lunch-entry" data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="tel:+81351553638" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="course.html" data-ja="宴会・コース" data-zh="宴会・套餐" data-en="Courses &amp; Parties">宴会・コース</a><a href="index.html#lunch-entry" data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="tel:+81351553638" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
 <div class="lang" role="group" aria-label="Language selection"><button class="active" id="jaBtn" type="button" aria-label="日本語" aria-pressed="true">日本語</button><button id="zhBtn" type="button" aria-label="中文" aria-pressed="false">中文</button><button id="enBtn" type="button" aria-label="English" aria-pressed="false">EN</button></div>
 </div></header>
 <main>
