@@ -509,7 +509,7 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 /* V66: OUR STORY visual refresh */
 .concept-art{
   height:330px;
-  background:linear-gradient(0deg,rgba(39,25,17,.46) 0%,rgba(39,25,17,.08) 30%,rgba(251,246,236,.02) 70%),url("assets/chinjao-rosu.jpg") center 54%/cover no-repeat !important;
+  background:linear-gradient(0deg,rgba(39,25,17,.46) 0%,rgba(39,25,17,.08) 30%,rgba(251,246,236,.02) 70%),url("assets/concept-chinese-dining.jpg") center 54%/cover no-repeat !important;
   border:1px solid rgba(183,138,69,.62) !important;
   border-radius:3px 54px 3px 54px;
   box-shadow:0 18px 42px rgba(65,43,25,.16),inset 0 0 0 5px rgba(255,253,248,.18) !important;
@@ -632,8 +632,8 @@ body.home-page .reservation-float{display:none !important;}
 </style>
 
 
-<style id="hiryukaku-steamer-hero-v2">
-/* Quiet brand motion: clearly visible, slow steam rising from the bamboo steamer. */
+<style id="hiryukaku-steamer-hero-v1">
+/* Brand hero refresh: bamboo steamer, dim sum and a restrained motion treatment. */
 body.home-page .hero{
   grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
   gap:clamp(24px,4vw,58px);
@@ -644,46 +644,43 @@ body.home-page .hero{
 body.home-page .hero-copy{max-width:560px}
 body.home-page .hero h1{letter-spacing:.11em;line-height:1.42}
 body.home-page .hero-dragon{
-  position:relative;height:clamp(330px,39vw,500px);
-  border-radius:4px 42px 4px 4px;overflow:hidden;isolation:isolate;
-  background:#eee2cf;box-shadow:0 24px 60px rgba(73,52,32,.14);
+  height:clamp(330px,39vw,500px);
+  border-radius:4px 42px 4px 4px;
+  overflow:hidden;
+  isolation:isolate;
+  background:#eee2cf;
+  box-shadow:0 24px 60px rgba(73,52,32,.14);
+}
+body.home-page .hero-dragon:before{
+  content:"";display:block;position:absolute;z-index:1;pointer-events:none;
+  top:3%;right:22%;width:36%;height:58%;border:0;border-radius:50%;
+  background:
+    radial-gradient(ellipse at 45% 78%,rgba(255,255,255,.36) 0,rgba(255,255,255,.16) 24%,transparent 62%),
+    radial-gradient(ellipse at 62% 48%,rgba(255,255,255,.24) 0,transparent 58%),
+    radial-gradient(ellipse at 30% 22%,rgba(255,255,255,.18) 0,transparent 60%);
+  filter:blur(11px);box-shadow:none;
+  animation:hiryukakuSteamDrift 7.5s ease-in-out infinite alternate;
 }
 body.home-page .hero-dragon:after{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 38%,rgba(54,34,19,.08));
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 32%,rgba(54,34,19,.08));
+  pointer-events:none;z-index:1;
 }
 body.home-page .hero-dragon img{
-  width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;filter:none;
-  animation:hiryukakuHeroBreath 28s ease-in-out infinite alternate;
+  width:100%;height:100%;object-fit:cover;
+  mix-blend-mode:normal;filter:none;
+  animation:hiryukakuHeroBreath 22s ease-in-out infinite alternate;
   transform-origin:58% 48%;
 }
-body.home-page .hero-steam{
-  position:absolute;z-index:2;left:48%;top:5%;width:43%;height:64%;
-  pointer-events:none;overflow:visible;
-}
-body.home-page .hero-steam i{
-  position:absolute;bottom:0;width:25%;height:82%;display:block;
-  border-radius:50%;
-  background:
-    radial-gradient(ellipse at 48% 78%,rgba(255,255,255,.68) 0,rgba(255,255,255,.34) 18%,transparent 55%),
-    radial-gradient(ellipse at 58% 44%,rgba(255,255,255,.52) 0,rgba(255,255,255,.18) 30%,transparent 66%),
-    radial-gradient(ellipse at 38% 18%,rgba(255,255,255,.32) 0,transparent 58%);
-  filter:blur(9px);mix-blend-mode:screen;opacity:0;
-  animation:hiryukakuSteamRise 5.8s ease-in-out infinite;
-}
-body.home-page .hero-steam i:nth-child(1){left:14%;animation-delay:0s;transform:scale(.9)}
-body.home-page .hero-steam i:nth-child(2){left:43%;height:100%;animation-delay:1.9s;transform:scale(1.12)}
-body.home-page .hero-steam i:nth-child(3){left:68%;height:76%;animation-delay:3.7s;transform:scale(.82)}
-body.home-page .hero-stamp{z-index:3;right:5%;bottom:5%;background:rgba(251,246,236,.88)}
-@keyframes hiryukakuSteamRise{
-  0%{opacity:0;transform:translate3d(0,18px,0) scale(.72) rotate(-5deg)}
-  18%{opacity:.62}
-  55%{opacity:.38;transform:translate3d(13px,-48px,0) scale(1.08) rotate(5deg)}
-  100%{opacity:0;transform:translate3d(-9px,-105px,0) scale(1.28) rotate(-7deg)}
+body.home-page .hero-stamp{z-index:2;right:5%;bottom:5%;background:rgba(251,246,236,.88)}
+@keyframes hiryukakuSteamDrift{
+  from{transform:translate3d(-4px,8px,0) scale(.96);opacity:.48}
+  to{transform:translate3d(7px,-13px,0) scale(1.06);opacity:.82}
 }
 @keyframes hiryukakuHeroBreath{
-  from{transform:scale(1.015)}
-  to{transform:scale(1.055) translate3d(-.5%,.2%,0)}
+  from{transform:scale(1.015) translate3d(0,0,0)}
+  to{transform:scale(1.075) translate3d(-1.1%,.4%,0)}
 }
 @media(max-width:850px){
   body.home-page .hero{min-height:500px;gap:22px}
@@ -695,15 +692,68 @@ body.home-page .hero-stamp{z-index:3;right:5%;bottom:5%;background:rgba(251,246,
   body.home-page .hero-copy{padding:16px 0 0}
   body.home-page .hero h1{font-size:clamp(34px,8vw,42px)}
   body.home-page .hero-stamp{font-size:13px}
-  body.home-page .hero-steam{left:47%;top:4%;height:67%}
-  body.home-page .hero-steam i{filter:blur(7px)}
 }
 @media(prefers-reduced-motion:reduce){
-  body.home-page .hero-dragon img,body.home-page .hero-steam i{animation:none}
-  body.home-page .hero-steam i{opacity:.18}
+  body.home-page .hero-dragon img{animation:none}\n  body.home-page .hero-dragon:before{animation:none;opacity:.5}
 }
 </style>
 
+
+<style id="hiryukaku-cinematic-chef-hero-v2">
+/* Full-width cinematic chef scene: muted, looping, and text-readable. */
+body.home-page .hero{
+  display:block;position:relative;width:100%;max-width:none;
+  min-height:clamp(560px,52vw,700px);padding:0;
+  overflow:hidden;isolation:isolate;background:#2c211a;
+}
+body.home-page .hero:before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,
+    rgba(251,246,236,.96) 0%,rgba(251,246,236,.91) 24%,
+    rgba(251,246,236,.68) 43%,rgba(251,246,236,.22) 68%,
+    rgba(35,24,17,.12) 100%);
+}
+body.home-page .hero:after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(0deg,rgba(28,19,13,.18),transparent 30%,rgba(255,250,241,.08));
+  opacity:1;
+}
+body.home-page .hero-copy{
+  position:relative;z-index:3;width:min(1160px,91%);max-width:1160px;
+  min-height:inherit;margin:0 auto;padding:clamp(65px,8vw,112px) 0;
+  display:flex;flex-direction:column;justify-content:center;
+}
+body.home-page .hero h1{max-width:620px;text-shadow:0 1px 14px rgba(255,250,241,.28)}
+body.home-page .hero p{max-width:510px}
+body.home-page .hero-dragon{
+  position:absolute;z-index:0;inset:0;width:100%;height:100%;
+  border-radius:0;overflow:hidden;background:#2c211a;box-shadow:none;
+}
+body.home-page .hero-dragon:before{display:none}
+body.home-page .hero-dragon img{display:none}
+body.home-page .hero-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 54%;display:block;
+}
+body.home-page .hero-stamp{z-index:3;right:5%;bottom:8%;color:#fffaf1;
+  border-color:rgba(255,250,241,.78);background:rgba(55,37,25,.32);
+  text-shadow:0 1px 8px rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+@media(max-width:850px){
+  body.home-page .hero{min-height:570px}
+  body.home-page .hero-copy{padding:74px 0}
+  body.home-page .hero-video{object-position:58% center}
+}
+@media(max-width:650px){
+  body.home-page .hero{display:block;min-height:560px;padding:0}
+  body.home-page .hero-copy{width:88%;min-height:560px;padding:64px 0 90px;text-align:left}
+  body.home-page .hero h1{font-size:clamp(34px,8vw,42px);line-height:1.48}
+  body.home-page .hero p{font-size:13px;line-height:2.05}
+  body.home-page .hero-video{object-position:61% center}
+  body.home-page .hero:before{background:linear-gradient(90deg,rgba(251,246,236,.94),rgba(251,246,236,.78) 47%,rgba(251,246,236,.30) 100%)}
+  body.home-page .hero-stamp{right:5%;bottom:5%;font-size:12px;padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){body.home-page .hero-video{visibility:hidden}}
+</style>
 </head>
 <body class="home-page">
 <div class="topline"></div>
@@ -718,11 +768,7 @@ body.home-page .hero-stamp{z-index:3;right:5%;bottom:5%;background:rgba(251,246,
 <h1><span>飛龍閣</span><br><span data-ja="本格中華を、" data-zh="地道中华料理，">本格中華を、</span><br><span data-ja="もっと身近に。" data-zh="就在身边。">もっと身近に。</span></h1>
 <p data-ja="香り立つ一皿、心ほどけるひととき。餃子や点心、麺料理から本格中華の一品まで、皆さまで楽しめる味わいをご用意しています。" data-zh="一道佳肴，一段惬意时光。从饺子、点心、面食到经典中华料理，为您和亲友准备丰富美味。">香り立つ一皿、心ほどけるひととき。餃子や点心、麺料理から本格中華の一品まで、皆さまで楽しめる味わいをご用意しています。</p>
 </div>
-<div class="hero-dragon">
-  <img src="assets/concept-chinese-dining.jpg" alt="竹蒸籠に入った小籠包と焼き餃子、点心を並べた料理写真" loading="eager" fetchpriority="high">
-  <div class="hero-steam" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="hero-stamp">中華の味わい</div>
- </div>
+<div class="hero-dragon" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/chef-service-poster.jpg"><source src="assets/chef-service-hero.mp4" type="video/mp4"></video><div class="hero-stamp">中華の味わい</div></div>
 </div>
 <section class="announcement-section" id="announcements" aria-label="お知らせ"><div class="wrap"><div class="announcement-box" id="announcementBox">
  <div class="announcement-label"><span data-ja="NEWS & EVENTS" data-zh="活动与通知" data-en="NEWS & EVENTS">NEWS & EVENTS</span><strong data-ja="お知らせ" data-zh="最新通知" data-en="News & Events">お知らせ</strong></div>
