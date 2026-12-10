@@ -176,10 +176,35 @@ function drawCategory(){
   });
   const sectionActions=document.createElement('div');sectionActions.className='section-actions';const addSection=document.createElement('button');addSection.textContent='＋ 新增饮料分组';addSection.onclick=()=>{if(!Array.isArray(d.sections))d.sections=[];const fresh={title:'新分组',titleZh:'新分组',titleEn:'New Group',en:'NEW GROUP',image:'',visible:true,sort:d.sections.length+1,items:[]};newlyAddedDrinkSections.add(fresh);d.sections.push(fresh);drawCategory()};sectionActions.append(addSection);root.append(sectionActions);renderMenuPreview();return;
  }
- const items=d.items||[];items.forEach((it,i)=>{const c=card('菜品 '+(i+1));makeSortable(c,items,i,drawCategory,'菜品顺序');const row=document.createElement('div');row.className='fieldgrid';
-  row.append(field('日文名称',it[0]||'',v=>it[0]=v),field('图片路径',it[1]||'',v=>it[1]=v),field('价格',it[2]||'',v=>it[2]=v),field('中文名称',it[3]||'',v=>it[3]=v),field('英文名称',it[4]||'',v=>it[4]=v),field('显示顺序',it[6]??i+1,v=>it[6]=Number(v)||i+1,'number'),checkbox('在官网显示',it[5]!==false,v=>it[5]=v));
-  c.append(imageInput('上传/替换菜品照片',it[1],v=>{it[1]=v;renderMenuPreview()}),row);const del=document.createElement('button');del.className='danger';del.textContent='删除此菜品';del.onclick=()=>{if(confirm('确定删除这道菜品吗？')){items.splice(i,1);drawCategory()}};c.append(del);root.append(c);
- });const add=document.createElement('button');add.textContent='添加菜品';add.onclick=()=>{items.push(['新菜品','','','','',true,items.length+1]);drawCategory()};root.append(add);renderMenuPreview()
+ const items=d.items||[];items.forEach((it,i)=>{if(!Array.isArray(it))return;
+  const r=document.createElement('div');r.className='drink-sort-row';
+  const head=document.createElement('div');head.className='drink-sort-head';
+  const grip=document.createElement('button');grip.type='button';grip.className='drink-grip';grip.textContent='⠿';grip.title='拖动此手柄调整菜品顺序';grip.draggable=true;
+  const summary=document.createElement('div');summary.className='drink-summary';
+  const nm=document.createElement('strong');nm.textContent=String(it[0]||'未命名菜品');
+  const meta=document.createElement('span');meta.textContent=String(it[2]||'未设置价格');
+  summary.append(nm,meta);
+  const controls=document.createElement('div');controls.className='drink-controls';
+  const up=document.createElement('button');up.type='button';up.textContent='↑';up.title='上移';up.disabled=i===0;up.onclick=()=>{if(i>0){const v=items.splice(i,1)[0];items.splice(i-1,0,v);items.forEach((x,n)=>x[6]=n+1);drawCategory()}};
+  const down=document.createElement('button');down.type='button';down.textContent='↓';down.title='下移';down.disabled=i===items.length-1;down.onclick=()=>{if(i<items.length-1){const v=items.splice(i,1)[0];items.splice(i+1,0,v);items.forEach((x,n)=>x[6]=n+1);drawCategory()}};
+  const edit=document.createElement('button');edit.type='button';edit.textContent='编辑';edit.title='展开此菜品的详细编辑；同时只展开一项';edit.setAttribute('aria-expanded','false');
+  controls.append(up,down,edit);head.append(grip,summary,controls);r.append(head);
+  const details=document.createElement('div');details.className='drink-edit-details hidden';const f=document.createElement('div');f.className='fieldgrid';
+  f.append(field('日文名称',it[0]||'',v=>{it[0]=v;nm.textContent=v||'未命名菜品'}),field('价格',it[2]||'',v=>{it[2]=v;meta.textContent=v||'未设置价格'}),field('中文名称',it[3]||'',v=>it[3]=v),field('英文名称',it[4]||'',v=>it[4]=v),field('显示顺序',it[6]??i+1,v=>it[6]=Number(v)||i+1,'number'),checkbox('在官网显示',it[5]!==false,v=>it[5]=v));
+  details.append(imageInput('上传/替换菜品照片',it[1]||'',v=>{it[1]=v;renderMenuPreview()}),f);
+  const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='删除此菜品';del.onclick=()=>{if(confirm('确定删除这道菜品吗？')){items.splice(i,1);items.forEach((x,n)=>x[6]=n+1);drawCategory()}};
+  details.append(del);r.append(details);edit.onclick=()=>{const opening=details.classList.contains('hidden');
+   // 所有普通菜品统一使用酒水项目的折叠编辑模式，一次只展开一项。
+   root.querySelectorAll('.drink-edit-details').forEach(panel=>panel.classList.add('hidden'));
+   root.querySelectorAll('.drink-controls button[aria-expanded="true"]').forEach(btn=>{btn.setAttribute('aria-expanded','false');btn.textContent='编辑'});
+   if(opening){details.classList.remove('hidden');edit.textContent='收起';edit.setAttribute('aria-expanded','true')}else{edit.textContent='编辑';edit.setAttribute('aria-expanded','false')}
+  };
+  grip.addEventListener('dragstart',e=>{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(i));r.classList.add('dragging')});
+  grip.addEventListener('dragend',()=>r.classList.remove('dragging'));
+  r.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move'});
+  r.addEventListener('drop',e=>{e.preventDefault();const from=Number(e.dataTransfer.getData('text/plain'));if(!Number.isInteger(from)||from<0||from>=items.length||from===i)return;const moved=items.splice(from,1)[0];items.splice(i,0,moved);items.forEach((x,n)=>x[6]=n+1);drawCategory()});
+  root.append(r);
+ });const add=document.createElement('button');add.textContent='添加菜品';add.onclick=()=>{items.push(['新菜品','','','','',true,items.length+1]);drawCategory();const rows=root.querySelectorAll('.drink-sort-row');const last=rows[rows.length-1];const editButton=last?.querySelector('.drink-controls button[aria-expanded]');editButton?.click()};root.append(add);renderMenuPreview()
 }
 $('menuPreviewLang').onchange=renderMenuPreview;
 $('categoryEditor').addEventListener('input',()=>renderMenuPreview());$('categoryEditor').addEventListener('change',()=>renderMenuPreview());
