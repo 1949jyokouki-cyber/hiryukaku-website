@@ -490,6 +490,12 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 .drink-item-prices{display:none}
 @media(max-width:650px){.drink-menu-sections{grid-template-columns:1fr;gap:10px}.drink-menu-section{padding:12px}.drink-section-head h3{font-size:17px}.drink-section-thumb{width:68px;height:54px}}
 
+/* Lunch visibility fix: author nav display rules must not override the hidden attribute. */
+.nav a[hidden],
+#lunch-entry[hidden] {
+  display: none !important;
+}
+
 /* V64: mobile navigation usability and keyboard focus */
 @media(max-width:650px){
  .nav{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:8px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:8px 0 7px;overscroll-behavior-x:contain}
