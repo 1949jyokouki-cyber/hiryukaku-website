@@ -100,12 +100,17 @@ function drawCategory(){
     const controls=document.createElement('div');controls.className='drink-controls';
     const up=document.createElement('button');up.type='button';up.textContent='↑';up.title='上移';up.disabled=ii===0;up.onclick=()=>{if(ii>0){const v=sec.items.splice(ii,1)[0];sec.items.splice(ii-1,0,v);sec.items.forEach((x,n)=>x[6]=n+1);drawCategory()}};
     const down=document.createElement('button');down.type='button';down.textContent='↓';down.title='下移';down.disabled=ii===sec.items.length-1;down.onclick=()=>{if(ii<sec.items.length-1){const v=sec.items.splice(ii,1)[0];sec.items.splice(ii+1,0,v);sec.items.forEach((x,n)=>x[6]=n+1);drawCategory()}};
-    const edit=document.createElement('button');edit.type='button';edit.textContent='编辑';edit.setAttribute('aria-expanded','false');
+    const edit=document.createElement('button');edit.type='button';edit.textContent='编辑';edit.title='展开此饮品的详细编辑；同时只展开一项';edit.setAttribute('aria-expanded','false');
     controls.append(up,down,edit);head.append(grip,summary,controls);r.append(head);
     const details=document.createElement('div');details.className='drink-edit-details hidden';const f=document.createElement('div');f.className='fieldgrid';
     f.append(field('日文名称',it[0]||'',v=>{it[0]=v;nm.textContent=v||'未命名饮品'}),field('价格（顾客端沿用原显示规则）',it[1]||'',v=>{it[1]=v;meta.textContent=[it[1],it[2]].filter(Boolean).join(' · ')||'未设置价格/规格'}),field('附加价格/规格',it[2]||'',v=>{it[2]=v;meta.textContent=[it[1],it[2]].filter(Boolean).join(' · ')||'未设置价格/规格'}),field('中文名称',it[3]||'',v=>it[3]=v),field('英文名称',it[4]||'',v=>it[4]=v),field('显示顺序',it[6]??ii+1,v=>it[6]=Number(v)||ii+1,'number'),checkbox('在官网显示',it[5]!==false,v=>it[5]=v));
     const del=document.createElement('button');del.type='button';del.className='danger';del.textContent='删除此饮品';del.onclick=()=>{if(confirm('确定删除这项饮品吗？')){sec.items.splice(ii,1);sec.items.forEach((x,n)=>x[6]=n+1);drawCategory()}};
-    details.append(f,del);r.append(details);edit.onclick=()=>{const opening=details.classList.contains('hidden');details.classList.toggle('hidden');edit.textContent=opening?'收起':'编辑';edit.setAttribute('aria-expanded',String(opening))};
+    details.append(f,del);r.append(details);edit.onclick=()=>{const opening=details.classList.contains('hidden');
+     // 同一时间只展开一项饮品，避免多个大编辑表单同时占据页面。
+     root.querySelectorAll('.drink-edit-details').forEach(panel=>panel.classList.add('hidden'));
+     root.querySelectorAll('.drink-controls button[aria-expanded="true"]').forEach(btn=>{btn.setAttribute('aria-expanded','false');btn.textContent='编辑'});
+     if(opening){details.classList.remove('hidden');edit.textContent='收起';edit.setAttribute('aria-expanded','true')}else{edit.textContent='编辑';edit.setAttribute('aria-expanded','false')}
+    };
     grip.addEventListener('dragstart',e=>{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(ii));r.classList.add('dragging')});
     grip.addEventListener('dragend',()=>r.classList.remove('dragging'));
     r.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move'});
