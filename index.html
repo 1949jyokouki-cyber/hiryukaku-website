@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fbf6ec">
+<meta name="theme-color" content="#e5e7e4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="餃子の市 飛龍閣">
 <meta property="og:title" content="餃子の市 飛龍閣｜本格中華料理">
@@ -826,6 +826,66 @@ body.home-page footer .footbrand{color:#36413b}
 @media(max-width:760px){body.home-page #access.compact-access{padding:22px 0 25px}body.home-page #access.compact-access .compact-access-grid{grid-template-columns:1fr;gap:17px}body.home-page .home-reservation{padding:14px}body.home-page .home-reservation-links{gap:6px}body.home-page .home-reservation-links a{padding:11px 8px}body.home-page .home-reservation-links strong{font-size:12px}}
 @media(max-width:430px){body.home-page .home-reservation-links{grid-template-columns:1fr}body.home-page .home-reservation-links a{min-height:54px}body.home-page .home-reservation-links small{font-size:8px}}
 </style>
+
+<style id="hiryukaku-sazenka-inspired-v5">
+/* Editorial, cinematic direction inspired by Sazenka's restraint; original Hiryukaku identity retained. */
+:root{--h5-stone:#e5e7e4;--h5-stone-deep:#d9ddda;--h5-ink:#303936;--h5-muted:#68716c;--h5-line:#c8cfca;--h5-red:#8e3934;--h5-gold:#a58a61}
+body.home-page{background:var(--h5-stone);color:var(--h5-ink);letter-spacing:.045em}
+body.home-page header{background:rgba(232,235,232,.94);border-bottom:1px solid rgba(105,117,109,.22);box-shadow:0 3px 18px rgba(27,36,31,.055);backdrop-filter:blur(16px)}
+body.home-page .topline{height:2px;background:linear-gradient(90deg,#813c37 0 12%,#b5a17e 12% 13%,#d7ddd8 13% 87%,#b5a17e 87% 88%,#813c37 88%)}
+body.home-page .head{height:78px}
+body.home-page .brand{color:#303936;font-size:22px;letter-spacing:.08em}
+body.home-page .brand small{color:#78817b;letter-spacing:.24em}
+body.home-page .nav{gap:clamp(15px,2.1vw,28px);font-size:12px;letter-spacing:.09em}
+body.home-page .nav a{color:#46504a;transition:color .2s}
+body.home-page .nav a:hover{color:var(--h5-red)}
+body.home-page .lang{border-color:#aeb8b1}
+body.home-page .lang button{color:#4a544e}
+body.home-page .lang button.active{background:#46534c;color:#f4f5f2}
+body.home-page .hero{
+  width:100%;max-width:none;min-height:clamp(620px,calc(100svh - 80px),900px);height:calc(100svh - 80px);
+  padding:0;display:block;position:relative;overflow:hidden;isolation:isolate;background:#303a35;
+}
+body.home-page .hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(18,27,23,.68) 0%,rgba(24,33,29,.46) 31%,rgba(27,34,30,.12) 65%,rgba(22,29,25,.08) 100%)}
+body.home-page .hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(15,22,19,.52) 0%,rgba(15,22,19,.10) 27%,transparent 62%),linear-gradient(180deg,rgba(12,18,16,.16),transparent 22%)}
+body.home-page .hero-copy{width:min(1240px,88%);max-width:1240px;min-height:100%;margin:0 auto;padding:clamp(80px,11vh,132px) 0 clamp(76px,10vh,118px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+body.home-page .hero-copy .kicker{color:rgba(238,239,233,.82);font:10px/1.8 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-bottom:15px}
+body.home-page .hero h1{max-width:720px;margin:0 0 18px;color:#f2f1e9;font-size:clamp(40px,5.3vw,72px);font-weight:500;line-height:1.32;letter-spacing:.13em;text-shadow:0 2px 22px rgba(0,0,0,.24)}
+body.home-page .hero h1 span{color:inherit}
+body.home-page .hero h1 span:first-child{color:#fff}
+body.home-page .hero p{max-width:530px;margin:0;color:rgba(244,244,237,.82);font-size:13px;line-height:2.25;letter-spacing:.08em;text-shadow:0 1px 12px rgba(0,0,0,.2)}
+body.home-page .hero-dragon{position:absolute;inset:0;z-index:0;width:100%;height:100%;border-radius:0;background:#303a35;box-shadow:none;overflow:hidden}
+body.home-page .hero-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:brightness(.91) saturate(.88) contrast(1.04);transform:scale(1.015)}
+body.home-page .hero-stamp{display:none}
+body.home-page .home-story{display:block;padding:clamp(76px,10vw,132px) 24px clamp(78px,10vw,138px);background:#e5e7e4;border-top:1px solid #d3d8d4;border-bottom:1px solid #d3d8d4;text-align:center}
+body.home-page .home-story:before{display:none}
+body.home-page .home-story-inner{max-width:760px;margin:0 auto}
+body.home-page .home-story-eyebrow{display:block;margin-bottom:25px;color:#8a7760;font:10px/1.5 Arial,sans-serif;letter-spacing:.32em}
+body.home-page .home-story h2{margin:0 0 24px;color:#343d38;font-size:clamp(25px,3vw,37px);font-weight:400;line-height:1.9;letter-spacing:.13em}
+body.home-page .home-story p{max-width:680px;margin:0 auto;color:#68716c;font-size:13px;line-height:2.5;letter-spacing:.06em}
+body.home-page .home-story-rule{display:block;width:42px;height:1px;margin:31px auto 18px;background:#a58a61}
+body.home-page .home-story-signature{color:#6e7771;font-size:12px;letter-spacing:.22em}
+body.home-page #access.compact-access{padding:30px 0 34px;background:#d9ddda;border-top:0}
+body.home-page #access.compact-access .compact-access-grid{max-width:1080px;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:clamp(24px,4vw,54px)}
+body.home-page #access.compact-access .compact-access-details{border-top:1px solid #bfc7c1}
+body.home-page #access.compact-access .compact-access-row{border-bottom:1px solid #bfc7c1;color:#424c46;font-size:12px;padding:12px 2px}
+body.home-page #access.compact-access .compact-access-row>span:first-child{color:#7a847d}
+body.home-page #access.compact-access .compact-access-row a{color:#82443e}
+body.home-page .home-reservation{background:rgba(235,238,235,.78);border:1px solid #c0c9c2;box-shadow:0 8px 24px rgba(37,47,41,.045);padding:16px 17px}
+body.home-page .home-reservation-heading h2{color:#354039;font-size:15px;letter-spacing:.1em}
+body.home-page .home-reservation-heading>span{color:#8b7962}
+body.home-page .home-reservation-links a{background:rgba(248,249,247,.7);border-color:#c3ccc5;color:#39443d}
+body.home-page .home-reservation-links a:hover{background:#e7ebe7;border-color:#9eaaa1}
+body.home-page .home-reservation-links .home-reserve-phone{background:#46534c;border-color:#46534c;color:#f3f4ef}
+body.home-page .home-reservation-links .home-reserve-phone small{color:#d2d9d3}
+body.home-page footer{background:#cbd2cd;border-top:1px solid #b9c3bc;color:#56615a}
+body.home-page footer .footbrand{color:#364139}
+@media(max-width:850px){body.home-page .hero{min-height:650px;height:78svh}body.home-page .hero-copy{width:88%;padding-bottom:80px}body.home-page .hero h1{font-size:clamp(38px,6.8vw,58px)}}
+@media(max-width:700px){body.home-page .head{height:auto;min-height:72px;gap:12px}body.home-page .brand{font-size:17px}body.home-page .seal-logo{width:54px;height:54px;flex-basis:54px}body.home-page .nav{gap:11px;font-size:10px}body.home-page .lang button{padding:7px 8px;font-size:10px}body.home-page .hero{height:76svh;min-height:560px}body.home-page .hero-copy{width:86%;padding:70px 0 68px}body.home-page .hero h1{font-size:clamp(34px,8.5vw,46px);line-height:1.48;letter-spacing:.09em}body.home-page .hero p{font-size:12px;line-height:2.15;max-width:92%}body.home-page .hero:before{background:linear-gradient(90deg,rgba(18,27,23,.62),rgba(24,33,29,.30) 62%,rgba(27,34,30,.12))}body.home-page #access.compact-access{padding:22px 0 25px}body.home-page #access.compact-access .compact-access-grid{grid-template-columns:1fr;gap:16px}body.home-page .home-story{padding:65px 22px 72px}body.home-page .home-story h2{font-size:25px}body.home-page .home-story p{font-size:12px;line-height:2.35}}
+@media(max-width:430px){body.home-page .nav{gap:8px;font-size:9px}body.home-page .brand small{font-size:8px}body.home-page .lang button{padding:6px 6px}body.home-page .home-reservation-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}body.home-page .home-reservation-links a{padding:10px 6px}body.home-page .home-reservation-links strong{font-size:10px;white-space:normal}body.home-page .home-reservation-links small{font-size:7px;white-space:normal}}
+@media(prefers-reduced-motion:reduce){body.home-page .hero-video{transform:none}}
+</style>
+
 </head>
 <body class="home-page">
 <div class="topline"></div>
@@ -842,6 +902,15 @@ body.home-page footer .footbrand{color:#36413b}
 </div>
 <div class="hero-dragon" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/chef-service-poster.jpg"><source src="assets/chef-service-hero.mp4" type="video/mp4"></video><div class="hero-stamp">中華の味わい</div></div>
 </div>
+<section class="section home-story" id="concept" aria-label="お店のご紹介">
+  <div class="home-story-inner">
+    <span class="home-story-eyebrow" data-ja="OUR PHILOSOPHY" data-zh="OUR PHILOSOPHY" data-en="OUR PHILOSOPHY">OUR PHILOSOPHY</span>
+    <h2 data-ja="中国の食文化を、<br>気軽に楽しめる一軒へ。" data-zh="让中华饮食文化，<br>成为日常中愉悦的一餐。" data-en="A welcoming place to<br>experience Chinese cuisine.">中国の食文化を、<br>気軽に楽しめる一軒へ。</h2>
+    <p data-ja="餃子の市 飛龍閣は、親しみやすい定番料理から本格的な中華の味わいまで、幅広いお料理をお届けします。素材と手仕事を大切に、一皿ずつ丁寧に。ご家族とのお食事にも、お仕事帰りのお集まりにも、心地よいひとときをお過ごしください。" data-zh="餃子の市 飛龍閣从亲切熟悉的经典料理到地道中华风味，为您准备丰富选择。珍视食材与手工，每一道菜都用心呈现。无论家庭聚餐，还是下班后的相聚，都欢迎您来享受轻松愉快的时光。" data-en="From familiar favorites to authentic Chinese flavors, Gyoza no Ichi Hiryukaku offers a generous selection prepared with care. We value good ingredients and thoughtful craftsmanship, one dish at a time. Join us for a family meal or a relaxed gathering after work.">餃子の市 飛龍閣は、親しみやすい定番料理から本格的な中華の味わいまで、幅広いお料理をお届けします。素材と手仕事を大切に、一皿ずつ丁寧に。ご家族とのお食事にも、お仕事帰りのお集まりにも、心地よいひとときをお過ごしください。</p>
+    <span class="home-story-rule" aria-hidden="true"></span>
+    <span class="home-story-signature">餃子の市　飛龍閣</span>
+  </div>
+</section>
 <section class="announcement-section" id="announcements" aria-label="お知らせ"><div class="wrap"><div class="announcement-box" id="announcementBox">
  <div class="announcement-label"><span data-ja="NEWS & EVENTS" data-zh="活动与通知" data-en="NEWS & EVENTS">NEWS & EVENTS</span><strong data-ja="お知らせ" data-zh="最新通知" data-en="News & Events">お知らせ</strong></div>
  <div class="announcement-content"><div class="announcement-date" id="announcementDate"></div><h2 class="announcement-title" id="announcementTitle">最新のお知らせ</h2><p class="announcement-message" id="announcementMessage">キャンペーン・季節限定メニュー・営業時間変更など、最新情報はこちらでご案内します。</p><a class="announcement-link" id="announcementLink" href="#" hidden></a></div>
