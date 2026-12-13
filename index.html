@@ -754,6 +754,44 @@ body.home-page .hero-stamp{z-index:3;right:5%;bottom:8%;color:#fffaf1;
 }
 @media(prefers-reduced-motion:reduce){body.home-page .hero-video{visibility:hidden}}
 </style>
+
+<style id="hiryukaku-cool-neutral-home-v1">
+/* Cooler, quieter home palette: pearl grey, soft stone and restrained vermilion. */
+body.home-page{background:#f3f5f4;color:#343a39}
+body.home-page header{background:rgba(249,250,248,.96);border-bottom:1px solid #dfe4e1}
+body.home-page .hero{background:#dfe4e2}
+body.home-page .hero-video{filter:saturate(.72) contrast(.96) brightness(.94)}
+body.home-page .hero:before{
+  background:linear-gradient(90deg,
+    rgba(242,245,243,.94) 0%,rgba(242,245,243,.87) 24%,
+    rgba(242,245,243,.60) 43%,rgba(242,245,243,.15) 68%,
+    rgba(25,34,32,.16) 100%);
+}
+body.home-page .hero:after{
+  background:linear-gradient(0deg,rgba(20,29,27,.16),transparent 34%,rgba(235,240,237,.10));
+}
+body.home-page .hero h1{color:#873b35;text-shadow:0 1px 12px rgba(245,247,245,.25)}
+body.home-page .hero p{color:#686f6c}
+body.home-page #access.compact-access{padding:34px 0 38px;background:#eef1ef;border-top:1px solid #dce2df}
+body.home-page #access.compact-access .compact-access-grid{grid-template-columns:minmax(0,1fr) minmax(260px,.58fr);gap:clamp(24px,4vw,48px);max-width:1040px}
+body.home-page #access.compact-access .compact-access-details{border-top-color:#d6ddda}
+body.home-page #access.compact-access .compact-access-row{border-bottom-color:#d6ddda;color:#4e5653}
+body.home-page #access.compact-access .compact-access-row>span:first-child{color:#7d8782}
+body.home-page #access.compact-access .compact-access-row a{color:#8a4540}
+body.home-page #access.compact-access .compact-map-panel{max-width:370px;margin-left:auto;background:#f5f7f6;border:1px solid #d8dfdc;padding:5px}
+body.home-page #access.compact-access .compact-map-panel iframe{height:118px;filter:grayscale(.82) saturate(.48) contrast(.92) brightness(.92)}
+body.home-page #access.compact-access .compact-map-actions{gap:6px;padding:8px 2px 2px}
+body.home-page #access.compact-access .compact-map-actions a{padding:6px 8px;border-color:#cbd4d0;color:#7e4641;background:#f7f8f7;font-size:10px}
+body.home-page #access.compact-access .compact-map-actions a:hover{background:#7e4641;color:#fff}
+body.home-page footer{background:#e8edeb;border-top:1px solid #d6ddda;color:#59615e}
+body.home-page footer .footbrand{color:#4b5350}
+@media(max-width:700px){
+  body.home-page #access.compact-access{padding:26px 0 30px}
+  body.home-page #access.compact-access .compact-access-grid{grid-template-columns:1fr;gap:16px}
+  body.home-page #access.compact-access .compact-map-panel{max-width:100%;margin:0}
+  body.home-page #access.compact-access .compact-map-panel iframe{height:112px}
+}
+</style>
 </head>
 <body class="home-page">
 <div class="topline"></div>
@@ -977,7 +1015,7 @@ body.home-page .hero-stamp{z-index:3;right:5%;bottom:8%;color:#fffaf1;
 <div class="compact-access-row"><span data-ja="営業時間" data-zh="营业时间" data-en="Hours">営業時間</span><span>11:00～15:00　/　17:00～23:00</span></div>
 <div class="compact-access-row"><span data-ja="電話" data-zh="电话" data-en="Phone">電話</span><a class="phone-link" href="tel:+81351553638">03-5155-3638</a></div>
 </div>
-<div class="compact-map-panel"><iframe title="Google Maps" src="https://www.google.com/maps?q=place_id:ChIJo4OkYUeNGGARudIsrESWzqc&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+<div class="compact-map-panel"><iframe title="Google Maps" src="https://www.google.com/maps?q=%E9%A4%83%E5%AD%90%E3%81%AE%E5%B8%82%20%E9%A3%9B%E9%BE%8D%E9%96%A3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E5%A4%A7%E4%B9%85%E4%BF%9D2%E4%B8%81%E7%9B%AE2-11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 <div class="compact-map-actions" id="reservation-actions"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=餃子の市%20飛龍閣&amp;destination_place_id=ChIJo4OkYUeNGGARudIsrESWzqc" target="_blank" rel="noopener noreferrer" data-ja="地図・道順" data-zh="地图・路线" data-en="Map &amp; Directions">地図・道順</a><a href="tel:+81351553638" data-ja="電話で予約" data-zh="电话预约" data-en="Call to book">電話で予約</a><a href="https://tabelog.com/tokyo/A1304/A130401/13287086/" target="_blank" rel="noopener noreferrer">食べログ</a><a href="https://r.gnavi.co.jp/8wj22w2u0000/" target="_blank" rel="noopener noreferrer">ぐるなび</a></div></div>
 </div></div></section>
 </main>
