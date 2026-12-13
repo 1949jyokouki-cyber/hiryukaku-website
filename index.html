@@ -953,6 +953,70 @@ body.home-page footer .copyright{color:#87928a}
 @media(prefers-reduced-motion:reduce){body.home-page header{transition:none}body.home-page .home-reservation-links a{transition:none}}
 </style>
 
+
+<style id="hiryukaku-shared-jade-navigation">
+/* Shared jade navigation and lunch-panel identity.
+   The cinematic homepage hero is intentionally untouched. */
+body.course-page header{
+  background:rgba(39,51,46,.97);
+  border-bottom:1px solid rgba(205,190,151,.30);
+  box-shadow:0 6px 24px rgba(13,22,18,.18);
+  backdrop-filter:blur(16px);
+}
+body.course-page .brand{color:#f1eee5;letter-spacing:.045em;}
+body.course-page .brand small{color:#b8c2bb;}
+body.course-page .seal-logo{filter:drop-shadow(0 2px 3px rgba(0,0,0,.22));}
+body.course-page .nav{color:#e8ece8;gap:clamp(15px,2vw,26px);}
+body.course-page .nav a{color:#e8ece8;transition:color .2s ease;}
+body.course-page .nav a[href="course.html"]{color:#e2c99b;position:relative;}
+body.course-page .nav a[href="course.html"]:after{
+  content:"";position:absolute;left:12%;right:12%;bottom:2px;height:1px;background:#c8ad7b;
+}
+body.course-page .nav a:hover{color:#e2c99b;}
+body.course-page .lang{border-color:rgba(220,224,217,.55);background:rgba(255,255,255,.07);}
+body.course-page .lang button{color:#e9eee9;}
+body.course-page .lang button.active{background:#65796d;color:#fff;}
+@media(max-width:850px){body.course-page .head{height:auto;min-height:76px;}body.course-page .nav{gap:14px;}}
+@media(max-width:650px){body.course-page .nav a[href="course.html"]:after{bottom:-5px;}}
+
+/* The normally hidden lunch detail panel uses the same deep-jade palette
+   whenever it is opened, without changing its visibility schedule. */
+#lunch.lunch-overlay.open{background:rgba(10,17,14,.86);}
+#lunch.lunch-overlay>.wrap{
+  background:linear-gradient(155deg,#35443c 0%,#2d3b34 100%);
+  border:1px solid #9e8d68;
+  box-shadow:0 22px 70px rgba(0,0,0,.42);
+  color:#f1eee5;
+}
+#lunch .section-head .kicker,#lunch .kicker{color:#d2b987;}
+#lunch .section-head h2,#lunch .rotation-heading h3{color:#f1eee5;}
+#lunch .section-head p,#lunch .rotation-heading p{color:#c1cbc4;}
+#lunch .lunch-overlay-close{
+  background:#65796d;color:#fff;border:1px solid #c8ad7b;
+}
+#lunch .lunch-banner{
+  background:linear-gradient(135deg,#45564c,#35443c);
+  border:1px solid rgba(200,173,123,.65);color:#f4efe4;
+}
+#lunch .lunch-banner strong,#lunch .lunch-hours{color:#e5c994;}
+#lunch .lunch-banner p{color:#d0d8d1;}
+#lunch .lunch-fixed-card,#lunch .rotation-card,#lunch .lunch-category-card{
+  background:#405249;border:1px solid #718278;color:#f1eee5;
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+#lunch .lunch-fixed-card h3,#lunch .rotation-card h3,
+#lunch .lunch-category-card h3{color:#f1eee5;}
+#lunch .lunch-fixed-card p,#lunch .rotation-card p,
+#lunch .lunch-category-card p{color:#c1cbc4;}
+#lunch .owner-panel{background:#34433b;border:1px solid #718278;color:#e9eee9;}
+#lunch .owner-panel summary,#lunch .owner-panel .owner-help{color:#e2c99b;}
+#lunch input,#lunch select,#lunch textarea{background:#f0f3f1;color:#26342e;}
+@media(max-width:600px){
+  #lunch.lunch-overlay.open{background:rgba(10,17,14,.92);}
+  #lunch.lunch-overlay>.wrap{border-radius:3px;}
+}
+</style>
+
 </head>
 <body class="home-page">
 <div class="topline"></div>
