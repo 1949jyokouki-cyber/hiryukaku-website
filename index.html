@@ -886,6 +886,73 @@ body.home-page footer .footbrand{color:#364139}
 @media(prefers-reduced-motion:reduce){body.home-page .hero-video{transform:none}}
 </style>
 
+
+<style id="hiryukaku-seamless-cinematic-home-v6">
+/* V6 / Scheme C: one continuous cinematic composition from hero to story and access. */
+body.home-page{background:#252d2a;color:#e8ece8;overflow-x:hidden}
+body.home-page .topline{display:none!important}
+body.home-page header{position:fixed;inset:0 0 auto;z-index:1200;height:auto;background:linear-gradient(180deg,rgba(13,20,17,.58),rgba(13,20,17,.20) 72%,transparent);border:0;box-shadow:none;backdrop-filter:none;transition:background .35s ease,backdrop-filter .35s ease,box-shadow .35s ease}
+body.home-page header .head{height:88px;max-width:var(--wrap,1160px);margin:0 auto}
+body.home-page header .brand{color:#f3f2eb;text-shadow:0 1px 12px rgba(0,0,0,.36)}
+body.home-page header .brand small{color:rgba(242,242,234,.76)}
+body.home-page header .seal-logo{filter:drop-shadow(0 2px 8px rgba(0,0,0,.32))}
+body.home-page header .nav a{color:rgba(247,247,240,.94);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+body.home-page header .nav a:hover{color:#e0c99e}
+body.home-page header .nav a:after{background:#d2bd91}
+body.home-page header .lang{border-color:rgba(237,235,222,.62);background:rgba(18,27,23,.20)}
+body.home-page header .lang button{color:#f1f1e9}
+body.home-page header .lang button.active{background:rgba(218,222,215,.22);color:#fff;border-radius:20px}
+body.home-page header.is-scrolled{background:rgba(34,43,39,.91);border-bottom:1px solid rgba(208,194,158,.18);box-shadow:0 8px 26px rgba(0,0,0,.16);backdrop-filter:blur(16px)}
+body.home-page header.is-scrolled .head{height:72px}
+body.home-page .hero{width:100%;max-width:none;min-height:100svh;height:100svh;padding:0;margin:0;display:block;position:relative;overflow:hidden;background:#28312d;isolation:isolate}
+body.home-page .hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(17,25,21,.66) 0%,rgba(17,25,21,.42) 34%,rgba(17,25,21,.12) 68%,rgba(17,25,21,.20) 100%)}
+body.home-page .hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,16,13,.30) 0%,transparent 24%,transparent 58%,rgba(25,33,29,.28) 78%,#252d2a 100%)}
+body.home-page .hero-copy{position:relative;z-index:3;width:min(1160px,88%);max-width:1160px;min-height:100svh;margin:0 auto;padding:clamp(120px,16vh,180px) 0 clamp(110px,14vh,150px);display:flex;flex-direction:column;justify-content:center}
+body.home-page .hero .kicker{color:#d8c6a1;text-shadow:0 1px 10px rgba(0,0,0,.5);letter-spacing:.24em}
+body.home-page .hero h1{color:#f4f1e8;max-width:640px;font-size:clamp(44px,6.1vw,82px);line-height:1.32;letter-spacing:.12em;text-shadow:0 3px 24px rgba(0,0,0,.48)}
+body.home-page .hero h1 span{color:inherit}
+body.home-page .hero p{color:rgba(244,242,233,.88);max-width:510px;font-size:clamp(13px,1.15vw,16px);line-height:2.2;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+body.home-page .hero-dragon{position:absolute;z-index:0;inset:0;width:100%;height:100%;border-radius:0;overflow:hidden;background:#28312d;box-shadow:none}
+body.home-page .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:saturate(.82) contrast(1.05) brightness(.88)}
+body.home-page .hero-stamp{z-index:3;right:5.5%;bottom:15%;color:#f4f0e5;border-color:rgba(238,229,205,.72);background:rgba(22,31,26,.24);backdrop-filter:blur(5px);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+/* Story emerges from the final shadow of the hero, without a hard section break. */
+body.home-page #concept.home-story{position:relative;margin:0;padding:clamp(90px,12vw,160px) 24px clamp(90px,10vw,130px);background:linear-gradient(180deg,#252d2a 0%,#2b3430 45%,#303a35 100%);border:0;color:#e9ece6;overflow:hidden}
+body.home-page #concept.home-story:before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(180deg,#252d2a 0%,rgba(37,45,42,.72) 36%,transparent 100%);pointer-events:none}
+body.home-page #concept .home-story-inner{position:relative;z-index:1;max-width:780px;margin:0 auto;text-align:center}
+body.home-page #concept .home-story-eyebrow{color:#c4ad82;letter-spacing:.30em;font-size:10px}
+body.home-page #concept h2{color:#f0eee6;font-size:clamp(27px,3.3vw,42px);line-height:1.7;letter-spacing:.10em;font-weight:400;margin:24px 0}
+body.home-page #concept p{max-width:720px;margin:0 auto;color:#c4ccc6;font-size:14px;line-height:2.35;letter-spacing:.045em}
+body.home-page #concept .home-story-rule{display:block;width:52px;height:1px;margin:36px auto 20px;background:#b9a47d}
+body.home-page #concept .home-story-signature{color:#ded6c4;font-size:13px;letter-spacing:.25em}
+/* Practical information stays readable, but shares the same continuous stone palette. */
+body.home-page #access.compact-access{margin:0;padding:30px 24px 58px;background:linear-gradient(180deg,#303a35 0%,#303a35 60%,#28312d 100%);border:0;color:#e5e9e3}
+body.home-page #access.compact-access .compact-access-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.95fr);gap:clamp(28px,5vw,72px);max-width:1060px;margin:0 auto;align-items:center}
+body.home-page #access.compact-access .compact-access-details{border-top:1px solid rgba(205,196,171,.24)}
+body.home-page #access.compact-access .compact-access-row{grid-template-columns:86px minmax(0,1fr);gap:14px;padding:14px 2px;border-bottom:1px solid rgba(205,196,171,.20);color:#e1e6df;font-size:12px;line-height:1.9}
+body.home-page #access.compact-access .compact-access-row>span:first-child{color:#aeb9b1;letter-spacing:.12em}
+body.home-page #access.compact-access .compact-access-row a{color:#e0cba3;text-decoration-color:rgba(224,203,163,.45)}
+body.home-page .home-reservation{padding:20px 20px 21px;background:rgba(18,27,23,.25);border:1px solid rgba(202,187,151,.34);box-shadow:none}
+body.home-page .home-reservation-heading{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+body.home-page .home-reservation-heading>span{font-size:9px;letter-spacing:.24em;color:#c4ad82}
+body.home-page .home-reservation-heading h2{margin:0;color:#f0eee6;font-size:16px;font-weight:400;letter-spacing:.10em}
+body.home-page .home-reservation-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.home-page .home-reservation-links a{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:13px 10px;border:1px solid rgba(203,192,164,.34);background:rgba(236,238,229,.045);color:#f0eee6;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+body.home-page .home-reservation-links a:hover{background:rgba(224,203,163,.12);border-color:#c4ad82;transform:translateY(-2px)}
+body.home-page .home-reservation-links small{font-size:8px;letter-spacing:.10em;color:#b9c1ba;white-space:nowrap}
+body.home-page .home-reservation-links strong{font-size:13px;font-weight:500;letter-spacing:.03em;white-space:nowrap}
+body.home-page .home-reservation-links strong span{float:right;color:#d4bd91}
+body.home-page .home-reservation-links .home-reserve-phone{background:rgba(205,188,150,.13);border-color:rgba(205,188,150,.52);color:#f6f1e6}
+body.home-page .home-reservation-links .home-reserve-phone small{color:#d5c7a8}
+body.home-page footer{background:#222a26;border:0;border-top:1px solid rgba(205,190,154,.20);color:#9fa9a2;padding:38px 0 24px}
+body.home-page footer .footbrand{color:#e4e6df;font-size:21px}
+body.home-page footer .footbrand small{color:#aeb8b0}
+body.home-page footer .footnav a{color:#c2c9c3}
+body.home-page footer .copyright{color:#87928a}
+@media(max-width:850px){body.home-page header .head{height:78px}body.home-page .hero-copy{width:88%}body.home-page #access.compact-access .compact-access-grid{grid-template-columns:1fr;gap:22px;max-width:680px}}
+@media(max-width:650px){body.home-page header{background:linear-gradient(180deg,rgba(13,20,17,.76),rgba(13,20,17,.30) 78%,transparent)}body.home-page header .head{min-height:108px;height:auto;padding:8px 0 10px;align-content:center;row-gap:2px}body.home-page header .brand{font-size:17px}body.home-page header .seal-logo{width:48px;height:48px;flex-basis:48px}body.home-page header .nav{order:3;width:100%;padding:3px 0 0;gap:8px;overflow-x:auto;justify-content:flex-start}body.home-page header .nav a{min-height:30px;padding:5px 7px;border:0;background:transparent;color:#f2f1e9;font-size:10px}body.home-page header .lang button{padding:6px 8px;font-size:10px}body.home-page .hero,body.home-page .hero-copy{min-height:100svh;height:100svh}body.home-page .hero-copy{padding:160px 0 112px;width:86%}body.home-page .hero h1{font-size:clamp(34px,9vw,46px);line-height:1.42}body.home-page .hero p{max-width:340px;font-size:12px;line-height:2.05}body.home-page .hero-video{object-position:58% center}body.home-page .hero:before{background:linear-gradient(90deg,rgba(17,25,21,.68),rgba(17,25,21,.35) 58%,rgba(17,25,21,.12))}body.home-page .hero-stamp{right:5%;bottom:8%;font-size:11px;padding:7px 8px}body.home-page #concept.home-story{padding:78px 22px 76px}body.home-page #concept h2{font-size:25px}body.home-page #concept p{font-size:12px;line-height:2.2;text-align:left}body.home-page #access.compact-access{padding:22px 20px 38px}body.home-page #access.compact-access .compact-access-row{grid-template-columns:68px minmax(0,1fr);gap:10px;padding:12px 0;font-size:11px}body.home-page .home-reservation{padding:15px}body.home-page .home-reservation-links{grid-template-columns:1fr;gap:7px}body.home-page .home-reservation-links a{min-height:52px;padding:10px 12px}body.home-page .home-reservation-links strong{font-size:12px}body.home-page footer{padding:30px 0 20px}}
+@media(prefers-reduced-motion:reduce){body.home-page header{transition:none}body.home-page .home-reservation-links a{transition:none}}
+</style>
+
 </head>
 <body class="home-page">
 <div class="topline"></div>
@@ -1702,4 +1769,8 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
 })();
 </script>
 
+
+<script id="hiryukaku-header-scroll-state-v6">
+(()=>{const header=document.querySelector('body.home-page header');if(!header)return;const update=()=>header.classList.toggle('is-scrolled',window.scrollY>48);update();window.addEventListener('scroll',update,{passive:true});})();
+</script>
 </body></html>
