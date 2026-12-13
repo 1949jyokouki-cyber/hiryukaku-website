@@ -1383,6 +1383,47 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
 <style>
 /* 店主編集機能は独立管理画面へ移行 */
 #fixedLunchEditor, #lunch details.owner-panel { display:none !important; }
+
+/* V56 — restore clear category photography while retaining the deep-jade menu identity */
+body.menu-page .category-card{
+  min-height:280px;
+  justify-content:flex-end;
+  padding:174px 16px 18px;
+  background-size:100% 65%,100% 65%;
+  background-position:center top,center top;
+  background-repeat:no-repeat;
+  background-color:#35423c;
+}
+body.menu-page .category-card:after{
+  inset:65% 0 0;
+  background:linear-gradient(180deg,#35423c 0%,#35423c 100%);
+}
+body.menu-page .category-card:before{z-index:3;}
+body.menu-page .category-card .cat-mark,
+body.menu-page .category-card h3,
+body.menu-page .category-card p,
+body.menu-page .category-card small{z-index:4;}
+body.menu-page .category-card[data-gallery="appetizers"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/dishes/app-01.jpg");}
+body.menu-page .category-card[data-gallery="main"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/dishes/main-40.jpg");}
+body.menu-page .category-card[data-gallery="cold"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/dishes/cold-04.jpg");}
+body.menu-page .category-card[data-gallery="meat"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/dishes/meat-75.jpg");}
+body.menu-page .category-card[data-gallery="seafood"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/dishes/seafood-91.jpg");}
+body.menu-page .category-card[data-gallery="okoge"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/dishes/okoge-01.jpg");}
+body.menu-page .category-card[data-gallery="fried"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/dishes/fried-04.jpg");}
+body.menu-page .category-card[data-gallery="noodles"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/dishes/noodles-122.jpg");}
+body.menu-page .category-card[data-gallery="rice"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/dishes/rice-094.jpg");}
+body.menu-page .category-card[data-gallery="soup"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/dishes/soup-132-sour-spicy.jpg");}
+body.menu-page .category-card[data-gallery="dessert"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/dishes/dessert-141-sesame-balls.jpg");}
+body.menu-page .category-card[data-gallery="drinks"]{background-image:linear-gradient(180deg,transparent,transparent),url("assets/drink-menu-cover.webp");}
+@media(max-width:850px){
+  body.menu-page .category-card{min-height:260px;padding:158px 13px 17px;background-size:100% 63%,100% 63%;}
+  body.menu-page .category-card:after{inset:63% 0 0;}
+}
+@media(max-width:650px){
+  body.menu-page .category-card{min-height:220px;padding:130px 9px 14px;background-size:100% 60%,100% 60%;}
+  body.menu-page .category-card:after{inset:60% 0 0;}
+}
+
 </style>
 
 
