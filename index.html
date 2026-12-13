@@ -792,6 +792,130 @@ body.home-page footer .footbrand{color:#4b5350}
   body.home-page #access.compact-access .compact-map-panel iframe{height:112px}
 }
 </style>
+
+<style id="hiryukaku-graphite-cinematic-v3">
+/* Cinematic graphite palette: deeper contrast, restrained vermilion and muted map. */
+body.home-page{
+  background:#202625 !important;
+  color:#e7e8e3 !important;
+}
+body.home-page header{
+  background:rgba(24,30,29,.96) !important;
+  border-bottom:1px solid rgba(190,166,123,.22) !important;
+  color:#eeeae2 !important;
+  box-shadow:0 8px 26px rgba(0,0,0,.18);
+}
+body.home-page header .brand,
+body.home-page header .nav a{color:#e8e6df !important}
+body.home-page header .brand small{color:#a9aaa3 !important}
+body.home-page header .nav a:hover{color:#d0ad78 !important}
+body.home-page header .lang{border-color:rgba(207,185,145,.48) !important}
+body.home-page header .lang button{color:#e6e2d9 !important;background:transparent !important}
+body.home-page header .lang button.active{background:#873a34 !important;color:#fff !important}
+body.home-page .hero{
+  background:#171d1c !important;
+  border-bottom:1px solid rgba(193,168,126,.25);
+}
+body.home-page .hero-video{
+  filter:brightness(.62) saturate(.72) contrast(1.08) !important;
+}
+body.home-page .hero:before{
+  background:
+    linear-gradient(90deg,
+      rgba(18,23,22,.94) 0%,
+      rgba(18,23,22,.86) 25%,
+      rgba(18,23,22,.62) 43%,
+      rgba(18,23,22,.20) 69%,
+      rgba(18,23,22,.08) 100%) !important;
+}
+body.home-page .hero:after{
+  background:
+    linear-gradient(0deg,rgba(10,14,13,.42),transparent 34%,rgba(10,14,13,.18)),
+    radial-gradient(ellipse at 75% 48%,transparent 28%,rgba(8,12,11,.20) 100%) !important;
+}
+body.home-page .hero h1{
+  color:#f0eee7 !important;
+  text-shadow:0 3px 22px rgba(0,0,0,.42) !important;
+}
+body.home-page .hero h1 span:first-child{color:#c28b78 !important}
+body.home-page .hero .kicker{
+  color:#c6a978 !important;
+  letter-spacing:.22em;
+}
+body.home-page .hero p{
+  color:#d0d1cb !important;
+  text-shadow:0 2px 12px rgba(0,0,0,.55);
+}
+body.home-page .hero-stamp{
+  color:#eee9df !important;
+  border-color:rgba(218,198,160,.62) !important;
+  background:rgba(22,28,26,.58) !important;
+  backdrop-filter:blur(8px);
+}
+body.home-page #access.compact-access{
+  background:#252c2a !important;
+  color:#d9dcd6 !important;
+  border-top:1px solid rgba(190,166,123,.22) !important;
+  padding:28px 0 32px !important;
+}
+body.home-page #access.compact-access .compact-access-grid{
+  grid-template-columns:minmax(0,1fr) minmax(230px,.42fr) !important;
+  max-width:1000px !important;
+  gap:clamp(22px,3vw,38px) !important;
+}
+body.home-page #access.compact-access .compact-access-details,
+body.home-page #access.compact-access .compact-access-row{
+  border-color:rgba(214,211,197,.16) !important;
+}
+body.home-page #access.compact-access .compact-access-row{
+  color:#d9dcd6 !important;
+  font-size:12px !important;
+}
+body.home-page #access.compact-access .compact-access-row>span:first-child{
+  color:#a9aaa1 !important;
+}
+body.home-page #access.compact-access .compact-access-row a{
+  color:#c58d7e !important;
+}
+body.home-page #access.compact-access .compact-map-panel{
+  max-width:300px !important;
+  background:#303735 !important;
+  border:1px solid rgba(205,190,159,.22) !important;
+  padding:4px !important;
+  opacity:.78;
+}
+body.home-page #access.compact-access .compact-map-panel iframe{
+  height:104px !important;
+  filter:grayscale(1) brightness(.66) contrast(.9) !important;
+}
+body.home-page #access.compact-access .compact-map-actions a{
+  background:#303735 !important;
+  color:#c6a78b !important;
+  border-color:rgba(205,190,159,.25) !important;
+}
+body.home-page #access.compact-access .compact-map-actions a:hover{
+  background:#873a34 !important;color:#fff !important;
+}
+body.home-page footer{
+  background:#191f1e !important;
+  color:#aeb3ad !important;
+  border-top:1px solid rgba(190,166,123,.2) !important;
+}
+body.home-page footer .footbrand{color:#e2ded4 !important}
+@media(max-width:700px){
+  body.home-page .hero:before{
+    background:linear-gradient(90deg,rgba(18,23,22,.88),rgba(18,23,22,.62) 58%,rgba(18,23,22,.22)) !important;
+  }
+  body.home-page #access.compact-access .compact-access-grid{
+    grid-template-columns:1fr !important;
+  }
+  body.home-page #access.compact-access .compact-map-panel{
+    max-width:100% !important;
+  }
+  body.home-page #access.compact-access .compact-map-panel iframe{height:112px !important}
+}
+</style>
+
 </head>
 <body class="home-page">
 <div class="topline"></div>
