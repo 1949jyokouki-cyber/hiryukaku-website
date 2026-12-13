@@ -793,129 +793,39 @@ body.home-page footer .footbrand{color:#4b5350}
 }
 </style>
 
-<style id="hiryukaku-graphite-cinematic-v3">
-/* Cinematic graphite palette: deeper contrast, restrained vermilion and muted map. */
-body.home-page{
-  background:#202625 !important;
-  color:#e7e8e3 !important;
-}
-body.home-page header{
-  background:rgba(24,30,29,.96) !important;
-  border-bottom:1px solid rgba(190,166,123,.22) !important;
-  color:#eeeae2 !important;
-  box-shadow:0 8px 26px rgba(0,0,0,.18);
-}
-body.home-page header .brand,
-body.home-page header .nav a{color:#e8e6df !important}
-body.home-page header .brand small{color:#a9aaa3 !important}
-body.home-page header .nav a:hover{color:#d0ad78 !important}
-body.home-page header .lang{border-color:rgba(207,185,145,.48) !important}
-body.home-page header .lang button{color:#e6e2d9 !important;background:transparent !important}
-body.home-page header .lang button.active{background:#873a34 !important;color:#fff !important}
-body.home-page .hero{
-  background:#171d1c !important;
-  border-bottom:1px solid rgba(193,168,126,.25);
-}
-body.home-page .hero-video{
-  filter:brightness(.62) saturate(.72) contrast(1.08) !important;
-}
-body.home-page .hero:before{
-  background:
-    linear-gradient(90deg,
-      rgba(18,23,22,.94) 0%,
-      rgba(18,23,22,.86) 25%,
-      rgba(18,23,22,.62) 43%,
-      rgba(18,23,22,.20) 69%,
-      rgba(18,23,22,.08) 100%) !important;
-}
-body.home-page .hero:after{
-  background:
-    linear-gradient(0deg,rgba(10,14,13,.42),transparent 34%,rgba(10,14,13,.18)),
-    radial-gradient(ellipse at 75% 48%,transparent 28%,rgba(8,12,11,.20) 100%) !important;
-}
-body.home-page .hero h1{
-  color:#f0eee7 !important;
-  text-shadow:0 3px 22px rgba(0,0,0,.42) !important;
-}
-body.home-page .hero h1 span:first-child{color:#c28b78 !important}
-body.home-page .hero .kicker{
-  color:#c6a978 !important;
-  letter-spacing:.22em;
-}
-body.home-page .hero p{
-  color:#d0d1cb !important;
-  text-shadow:0 2px 12px rgba(0,0,0,.55);
-}
-body.home-page .hero-stamp{
-  color:#eee9df !important;
-  border-color:rgba(218,198,160,.62) !important;
-  background:rgba(22,28,26,.58) !important;
-  backdrop-filter:blur(8px);
-}
-body.home-page #access.compact-access{
-  background:#252c2a !important;
-  color:#d9dcd6 !important;
-  border-top:1px solid rgba(190,166,123,.22) !important;
-  padding:28px 0 32px !important;
-}
-body.home-page #access.compact-access .compact-access-grid{
-  grid-template-columns:minmax(0,1fr) minmax(230px,.42fr) !important;
-  max-width:1000px !important;
-  gap:clamp(22px,3vw,38px) !important;
-}
-body.home-page #access.compact-access .compact-access-details,
-body.home-page #access.compact-access .compact-access-row{
-  border-color:rgba(214,211,197,.16) !important;
-}
-body.home-page #access.compact-access .compact-access-row{
-  color:#d9dcd6 !important;
-  font-size:12px !important;
-}
-body.home-page #access.compact-access .compact-access-row>span:first-child{
-  color:#a9aaa1 !important;
-}
-body.home-page #access.compact-access .compact-access-row a{
-  color:#c58d7e !important;
-}
-body.home-page #access.compact-access .compact-map-panel{
-  max-width:300px !important;
-  background:#303735 !important;
-  border:1px solid rgba(205,190,159,.22) !important;
-  padding:4px !important;
-  opacity:.78;
-}
-body.home-page #access.compact-access .compact-map-panel iframe{
-  height:104px !important;
-  filter:grayscale(1) brightness(.66) contrast(.9) !important;
-}
-body.home-page #access.compact-access .compact-map-actions a{
-  background:#303735 !important;
-  color:#c6a78b !important;
-  border-color:rgba(205,190,159,.25) !important;
-}
-body.home-page #access.compact-access .compact-map-actions a:hover{
-  background:#873a34 !important;color:#fff !important;
-}
-body.home-page footer{
-  background:#191f1e !important;
-  color:#aeb3ad !important;
-  border-top:1px solid rgba(190,166,123,.2) !important;
-}
-body.home-page footer .footbrand{color:#e2ded4 !important}
-@media(max-width:700px){
-  body.home-page .hero:before{
-    background:linear-gradient(90deg,rgba(18,23,22,.88),rgba(18,23,22,.62) 58%,rgba(18,23,22,.22)) !important;
-  }
-  body.home-page #access.compact-access .compact-access-grid{
-    grid-template-columns:1fr !important;
-  }
-  body.home-page #access.compact-access .compact-map-panel{
-    max-width:100% !important;
-  }
-  body.home-page #access.compact-access .compact-map-panel iframe{height:112px !important}
-}
+<style id="hiryukaku-graphite-balanced-v4">
+/* Balanced graphite palette: cinematic, but not overly dark. */
+body.home-page{background:#dfe3e1;color:#303735}
+body.home-page header{background:rgba(222,227,224,.97);border-bottom:1px solid rgba(111,124,117,.28);box-shadow:0 5px 22px rgba(20,29,26,.08)}
+body.home-page .hero{background:#59625e}
+body.home-page .hero-video{filter:saturate(.82) contrast(1.02) brightness(.99)}
+body.home-page .hero:before{background:linear-gradient(90deg,rgba(224,229,226,.90) 0%,rgba(218,224,220,.78) 25%,rgba(197,207,201,.43) 45%,rgba(45,55,50,.12) 72%,rgba(22,29,26,.30) 100%)}
+body.home-page .hero:after{background:linear-gradient(0deg,rgba(20,28,25,.22),transparent 38%,rgba(232,237,233,.08))}
+body.home-page .hero h1{color:#873b35;text-shadow:0 1px 14px rgba(238,241,238,.28)}
+body.home-page .hero p{color:#505a55}
+body.home-page #access.compact-access{padding:27px 0 31px;background:#cfd6d2;border-top:1px solid #b9c3bd}
+body.home-page #access.compact-access .compact-access-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:clamp(24px,4vw,54px);align-items:center;max-width:1120px;margin:0 auto}
+body.home-page #access.compact-access .compact-access-details{border-top:1px solid #aeb9b2}
+body.home-page #access.compact-access .compact-access-row{grid-template-columns:78px minmax(0,1fr);gap:12px;padding:11px 2px;border-bottom:1px solid #aeb9b2;color:#39423e;font-size:12px;line-height:1.75}
+body.home-page #access.compact-access .compact-access-row>span:first-child{color:#66716b}
+body.home-page #access.compact-access .compact-access-row a{color:#783e39;text-decoration-color:rgba(120,62,57,.48)}
+body.home-page .home-reservation{padding:17px 18px 18px;background:rgba(235,239,236,.68);border:1px solid rgba(128,142,133,.48);box-shadow:0 12px 30px rgba(34,45,39,.07)}
+body.home-page .home-reservation-heading{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+body.home-page .home-reservation-heading>span{font-size:9px;letter-spacing:.22em;color:#8a7560}
+body.home-page .home-reservation-heading h2{margin:0;color:#333d38;font-size:16px;font-weight:500;letter-spacing:.08em}
+body.home-page .home-reservation-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.home-page .home-reservation-links a{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:12px 11px;border:1px solid #aeb9b2;background:rgba(248,250,248,.58);color:#35403a;text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
+body.home-page .home-reservation-links a:hover{background:#e8eeea;border-color:#8c9a91;transform:translateY(-2px)}
+body.home-page .home-reservation-links small{font-size:8px;letter-spacing:.1em;color:#7a827d;white-space:nowrap}
+body.home-page .home-reservation-links strong{font-size:13px;font-weight:600;letter-spacing:.03em;white-space:nowrap}
+body.home-page .home-reservation-links strong span{float:right;color:#8b5148}
+body.home-page .home-reservation-links .home-reserve-phone{background:#35423c;border-color:#35423c;color:#f1f3ef}
+body.home-page .home-reservation-links .home-reserve-phone small{color:#c6d0c9}
+body.home-page footer{background:#c6cfca;border-top:1px solid #aeb9b2;color:#4e5a54}
+body.home-page footer .footbrand{color:#36413b}
+@media(max-width:760px){body.home-page #access.compact-access{padding:22px 0 25px}body.home-page #access.compact-access .compact-access-grid{grid-template-columns:1fr;gap:17px}body.home-page .home-reservation{padding:14px}body.home-page .home-reservation-links{gap:6px}body.home-page .home-reservation-links a{padding:11px 8px}body.home-page .home-reservation-links strong{font-size:12px}}
+@media(max-width:430px){body.home-page .home-reservation-links{grid-template-columns:1fr}body.home-page .home-reservation-links a{min-height:54px}body.home-page .home-reservation-links small{font-size:8px}}
 </style>
-
 </head>
 <body class="home-page">
 <div class="topline"></div>
@@ -1135,12 +1045,18 @@ body.home-page footer .footbrand{color:#e2ded4 !important}
 <section class="section compact-access" id="access"><div class="wrap">
 <div class="compact-access-grid">
 <div class="compact-access-details">
-<div class="compact-access-row"><span data-ja="住所" data-zh="地址" data-en="Address">住所</span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=餃子の市%20飛龍閣&amp;query_place_id=ChIJo4OkYUeNGGARudIsrESWzqc" target="_blank" rel="noopener">〒169-0072 東京都新宿区大久保2丁目2-11 ペリエ東新宿 1階</a></div>
+<div class="compact-access-row"><span data-ja="住所" data-zh="地址" data-en="Address">住所</span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=餃子の市%20飛龍閣&amp;query_place_id=ChIJo4OkYUeNGGARudIsrESWzqc" target="_blank" rel="noopener noreferrer">〒169-0072 東京都新宿区大久保2丁目2番11号 ペリエ東新宿1階</a></div>
 <div class="compact-access-row"><span data-ja="営業時間" data-zh="营业时间" data-en="Hours">営業時間</span><span>11:00～15:00　/　17:00～23:00</span></div>
 <div class="compact-access-row"><span data-ja="電話" data-zh="电话" data-en="Phone">電話</span><a class="phone-link" href="tel:+81351553638">03-5155-3638</a></div>
 </div>
-<div class="compact-map-panel"><iframe title="Google Maps" src="https://www.google.com/maps?q=%E9%A4%83%E5%AD%90%E3%81%AE%E5%B8%82%20%E9%A3%9B%E9%BE%8D%E9%96%A3%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E5%A4%A7%E4%B9%85%E4%BF%9D2%E4%B8%81%E7%9B%AE2-11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-<div class="compact-map-actions" id="reservation-actions"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=餃子の市%20飛龍閣&amp;destination_place_id=ChIJo4OkYUeNGGARudIsrESWzqc" target="_blank" rel="noopener noreferrer" data-ja="地図・道順" data-zh="地图・路线" data-en="Map &amp; Directions">地図・道順</a><a href="tel:+81351553638" data-ja="電話で予約" data-zh="电话预约" data-en="Call to book">電話で予約</a><a href="https://tabelog.com/tokyo/A1304/A130401/13287086/" target="_blank" rel="noopener noreferrer">食べログ</a><a href="https://r.gnavi.co.jp/8wj22w2u0000/" target="_blank" rel="noopener noreferrer">ぐるなび</a></div></div>
+<div class="home-reservation" id="reservation-actions">
+<div class="home-reservation-heading"><span data-ja="RESERVATION" data-zh="RESERVATION" data-en="RESERVATION">RESERVATION</span><h2 data-ja="ご予約・お問い合わせ" data-zh="预约与咨询" data-en="Reservations">ご予約・お問い合わせ</h2></div>
+<div class="home-reservation-links">
+<a class="home-reserve-phone" href="tel:+81351553638"><small data-ja="お電話でのご予約" data-zh="电话预约" data-en="By phone">お電話でのご予約</small><strong>03-5155-3638</strong></a>
+<a href="https://tabelog.com/tokyo/A1304/A130401/13287086/" target="_blank" rel="noopener noreferrer"><small>ONLINE RESERVATION</small><strong>食べログ <span>↗</span></strong></a>
+<a href="https://r.gnavi.co.jp/8wj22w2u0000/" target="_blank" rel="noopener noreferrer"><small>ONLINE RESERVATION</small><strong>ぐるなび <span>↗</span></strong></a>
+</div>
+</div>
 </div></div></section>
 </main>
 <footer><div class="wrap"><div class="footbrand">餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></div><nav class="footnav"><a href="index.html#access" data-ja="店舗情報" data-zh="店铺信息" data-en="Access">店舗情報</a><a href="menu.html" data-ja="お品書き" data-zh="菜单">お品書き</a><a href="course.html" data-ja="コース・宴会" data-zh="套餐・宴会">コース・宴会</a><a href="index.html#access" data-ja="店舗情報" data-zh="店铺信息" data-en="Access">店舗情報</a><a href="index.html#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav><div class="copyright">© 餃子の市 飛龍閣. All Rights Reserved.</div></div></footer>
