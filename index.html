@@ -164,6 +164,42 @@ footer{background:#49352c;color:#f8f0e3;border-top:5px solid var(--gold);padding
  box-shadow:0 18px 60px rgba(0,0,0,.28);padding:26px 28px 34px;position:relative}
 .lunch-overlay-close{display:block;margin:0 0 18px auto;background:#842820;color:#fff8eb;
  border:1px solid #c9aa76;padding:10px 17px;cursor:pointer;font:inherit}
+
+/* Refined lunch overlay title */
+#lunch .section-head.lunch-title-block{
+  position:relative;max-width:760px;margin:6px auto 42px;padding:22px 24px 24px;
+  text-align:center;border-top:1px solid #c9aa76;border-bottom:1px solid #e5d7c1;
+  background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,0));
+}
+#lunch .lunch-title-kicker{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:0 0 12px;color:#a27a43;font:600 11px/1.4 Georgia,serif;
+  letter-spacing:.34em;
+}
+#lunch .lunch-title-kicker span{display:block;width:42px;height:1px;background:#c9aa76}
+#lunch .section-head.lunch-title-block h2{
+  display:inline-block;margin:0;color:#762a24;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;
+  font-size:clamp(28px,3vw,38px);font-weight:600;letter-spacing:.22em;line-height:1.45;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+#lunch .section-head.lunch-title-block p{
+  margin:13px auto 0;color:#776b5b;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;
+  font-size:14px;letter-spacing:.08em;line-height:2;
+}
+#lunch .lunch-title-seal{
+  position:absolute;right:10px;bottom:12px;color:#b78f59;
+  font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:10px;
+  letter-spacing:.18em;writing-mode:vertical-rl;opacity:.72;
+}
+@media(max-width:600px){
+  #lunch .section-head.lunch-title-block{margin:4px auto 28px;padding:18px 12px 20px}
+  #lunch .lunch-title-kicker{font-size:10px;letter-spacing:.28em;gap:10px}
+  #lunch .lunch-title-kicker span{width:26px}
+  #lunch .section-head.lunch-title-block h2{font-size:25px;letter-spacing:.14em}
+  #lunch .section-head.lunch-title-block p{font-size:12px;letter-spacing:.04em}
+  #lunch .lunch-title-seal{right:4px;bottom:8px;font-size:9px}
+}
+
 .lunch-category-card{font:inherit;color:inherit;cursor:pointer;width:100%;border-radius:0}
 .lunch-category-card:hover{transform:translateY(-3px)}
 @media(max-width:600px){
@@ -1007,8 +1043,12 @@ body.home-page footer .copyright{color:#87928a}
 
 
 <section class="section lunch-overlay" id="lunch" aria-label="ランチメニュー"><div class="wrap"><button type="button" class="lunch-overlay-close" id="closeLunch">閉じる ✕</button>
-<div class="section-head"><div class="kicker">LUNCH TIME</div><h2 data-ja="ランチ定食" data-zh="午餐定食">ランチ定食</h2>
-<p data-ja="定番ランチメニューと日替わりメニューをご用意しています。" data-zh="提供固定午餐菜单和每日更换菜单。">定番ランチメニューと日替わりメニューをご用意しています。</p></div>
+<div class="section-head lunch-title-block">
+<div class="lunch-title-kicker"><span></span><b>LUNCH TIME</b><span></span></div>
+<h2 data-ja="ランチのお品書き" data-zh="午间菜单" data-en="LUNCH MENU">ランチのお品書き</h2>
+<p data-ja="毎日の楽しみに、日替わりの味わいと定番のランチをご用意しました。" data-zh="为您的每日午餐，准备了每日精选与经典定食。" data-en="Discover our daily specials and beloved lunch favorites.">毎日の楽しみに、日替わりの味わいと定番のランチをご用意しました。</p>
+<div class="lunch-title-seal" aria-hidden="true">飛龍閣</div>
+</div>
 <div class="lunch-banner">
 <div class="lunch-label" data-ja="毎日・ランチタイム限定" data-zh="每日・午餐时段限定">毎日・ランチタイム限定</div>
 <strong data-ja="定食は 11:00〜15:00" data-zh="定食供应时间 11:00〜15:00">定食は 11:00〜15:00</strong>
