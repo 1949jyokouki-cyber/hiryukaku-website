@@ -1554,15 +1554,13 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
  function openLunch(){if(!isLunchMenuVisible())return;panel.classList.add('open');document.body.style.overflow='hidden';}
  function closeLunch(){panel.classList.remove('open');document.body.style.overflow='';}
  openers.forEach(el=>el.addEventListener('click',openLunch));
- // Robust header navigation handling: delegate in capture phase so other page scripts
- // or dynamically refreshed navigation cannot leave the anchor as a hash-only link.
- document.addEventListener('click',function(event){
-  const link=event.target.closest('.nav a[href="#lunch-entry"]');
-  if(!link)return;
-  event.preventDefault();
-  event.stopPropagation();
+ // The header navigation item is a separate link (not a [data-lunch-open] button).
+ // Intercept it explicitly so it opens the lunch overlay instead of only jumping to #lunch-entry.
+ navLinks.forEach(link=>link.addEventListener('click',e=>{
+  e.preventDefault();
+  e.stopPropagation();
   openLunch();
- },true);
+ },true));
  closer.addEventListener('click',closeLunch);
  panel.addEventListener('click',e=>{if(e.target===panel)closeLunch();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeLunch();});
