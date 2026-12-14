@@ -1,0 +1,80 @@
+/* 飛龍閣 Website V2 — page architecture and responsive polish */
+:root{
+  --hk-v2-green:#263b33;
+  --hk-v2-red:#8e3028;
+  --hk-v2-gold:#b59a62;
+  --hk-v2-paper:#f7f4ec;
+  --hk-v2-ink:#24352f;
+  --hk-v2-line:rgba(38,59,51,.16);
+}
+html{scroll-padding-top:104px}
+body{color:var(--hk-v2-ink)}
+header{z-index:60}
+.brand{gap:10px}
+.brand .seal-logo{object-fit:contain}
+.nav a{white-space:nowrap}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--hk-v2-gold);outline-offset:3px}
+img{height:auto}
+button{font:inherit}
+[hidden]{display:none!important}
+
+/* The homepage is a brand landing page: hero, story and access only. */
+body.home-page main>#announcements,
+body.home-page main>.home-highlights,
+body.home-page main>#lunch,
+body.home-page main>#lunch-entry,
+body.home-page main>#course{display:none!important}
+body.home-page main>.hero{min-height:min(760px,calc(100svh - 88px));}
+body.home-page .hero-video{object-fit:cover}
+body.home-page .home-story{margin-top:0}
+body.home-page .compact-access{background:var(--hk-v2-paper)}
+body.home-page .nav a[href="course.html"],
+body.home-page .nav a[href="#lunch-entry"]{display:none}
+
+/* Menu page is intentionally independent: no duplicated homepage/course content. */
+body.menu-page main>.hero,
+body.menu-page main>#announcements,
+body.menu-page main>.home-highlights,
+body.menu-page main>#concept,
+body.menu-page main>#lunch,
+body.menu-page main>#lunch-entry,
+body.menu-page main>#course{display:none!important}
+body.menu-page main>#menu{display:block!important;padding-top:54px}
+body.menu-page #menu .section-head{margin-bottom:34px}
+body.menu-page #menu .section-head h2{font-size:clamp(28px,4vw,40px);color:var(--hk-v2-green)}
+body.menu-page #menu .section-head p{max-width:620px;margin-inline:auto}
+body.menu-page .category-grid{gap:20px}
+body.menu-page .category-card{min-height:270px;border-radius:4px;box-shadow:0 12px 30px rgba(36,53,47,.09)}
+body.menu-page .category-card[hidden]{display:none!important}
+body.menu-page .category-card:focus-visible{outline-offset:4px}
+body.menu-page .nav a[href="course.html"],
+body.menu-page .nav a[href="#lunch-entry"]{display:none}
+
+/* Course page presents the course information as its own destination. */
+body.course-page main>.hero,
+body.course-page main>#announcements,
+body.course-page main>.home-highlights,
+body.course-page main>#concept,
+body.course-page main>#lunch,
+body.course-page main>#lunch-entry,
+body.course-page main>#menu{display:none!important}
+body.course-page .nav a[href="#lunch-entry"]{display:none}
+body.course-page main>#course{display:block!important;padding-top:58px}
+body.course-page #course .section-head h2{font-size:clamp(29px,4vw,42px);color:var(--hk-v2-green)}
+body.course-page #course .limited-course-grid{margin-bottom:26px}
+
+/* Shared finish */
+footer{border-top:1px solid rgba(181,154,98,.45)}
+@media(max-width:850px){
+  .head{gap:12px}
+  .nav{gap:14px}
+}
+@media(max-width:650px){
+  html{scroll-padding-top:84px}
+  body.home-page main>.hero{min-height:unset}
+  body.menu-page main>#menu{padding-top:30px}
+  body.menu-page .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  body.menu-page .category-card{min-height:218px}
+  body.course-page main>#course{padding-top:34px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

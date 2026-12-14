@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#fbf6ec">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="餃子の市 飛龍閣">
-<meta property="og:title" content="餃子の市 飛龍閣｜本格中華料理">
-<meta property="og:description" content="東新宿・新大久保エリアの本格中華料理。飛龍閣自慢の焼き餃子、点心、麺料理、宴会コースをお楽しみください。">
+<meta property="og:title" content="お品書き｜餃子の市 飛龍閣">
+<meta property="og:description" content="餃子の市 飛龍閣のお品書き。前菜、一品料理、麺類、ご飯類、点心、ドリンクをご紹介します。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<meta name="description" content="餃子の市 飛龍閣｜新大久保・東新宿エリアの本格中華料理。餃子、点心、麺・炒飯、飲み放題付き中華コースをご用意。">
+<meta name="description" content="餃子の市 飛龍閣のお品書き。前菜、一品料理、冷菜、肉類、海鮮、麺類、ご飯類、点心・デザート、ドリンクをご覧いただけます。">
 <title>お品書き｜餃子の市 飛龍閣</title>
 <style>
 :root{--paper:#fbf6ec;--paper2:#f2e7d6;--ink:#34251d;--muted:#78685b;--red:#a72f27;--red2:#7d211d;--gold:#b78a45;--jade:#526c5b;--line:#e5d5bd;--white:#fffdf8}
@@ -622,6 +622,9 @@ body.menu-page footer{display:block;}
 body.menu-page .mobile-quick-actions{display:none !important;}
 body.menu-page .reservation-float{display:none !important;}
 body.menu-page .footnav a[href^="#"]{display:none;}
+
+/* Lunch navigation must remain hidden outside the JST service window. */
+.nav a[data-lunch-nav][hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
 
 <style id="compact-access-refinement">
@@ -697,12 +700,32 @@ body.menu-page .menu-lightbox-toolbar button{background:#873b35;border-color:#c8
 @media(prefers-reduced-motion:reduce){body.menu-page .category-card,body.menu-page .nav a{transition:none;}}
 </style>
   <link rel="stylesheet" href="global-design-system.css?v=1">
+  <link rel="stylesheet" href="site-v2.css?v=2">
 </head>
 <body class="menu-page">
 <div class="topline"></div>
 <header><div class="wrap head">
 <a class="brand" href="index.html" aria-label="餃子の市 飛龍閣 ホーム"><img class="seal-logo" src="assets/hiryukaku-seal-logo.png" alt="餃子の市 飛龍閣の印章ロゴ"><span>餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></span></a>
-<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" aria-current="page" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="course.html" data-ja="宴会・コース" data-zh="宴会・套餐" data-en="Courses &amp; Parties">宴会・コース</a><a href="index.html?open-lunch=1" data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="index.html#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" aria-current="page" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="course.html" data-ja="宴会・コース" data-zh="宴会・套餐" data-en="Courses &amp; Parties">宴会・コース</a><a href="index.html?open-lunch=1" data-lunch-nav data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="index.html#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
+<script id="lunch-nav-time-guard">
+(function(){
+  // どのページでも日本時間 00:00〜14:30 の間だけランチ入口を表示します。
+  var links=document.querySelectorAll('[data-lunch-nav]');
+  if(!links.length)return;
+  var testMode=new URLSearchParams(location.search).get('lunch-test')==='1';
+  function sync(){
+    var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    var hour=Number(parts.find(function(x){return x.type==='hour';}).value);
+    var minute=Number(parts.find(function(x){return x.type==='minute';}).value);
+    var total=hour*60+minute;
+    var visible=testMode||(total>=0&&total<=14*60+30);
+    links.forEach(function(link){link.hidden=!visible;});
+  }
+  sync();
+  window.setInterval(sync,15000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});
+})();
+</script>
 <div class="lang" role="group" aria-label="Language selection"><button class="active" id="jaBtn" type="button" aria-label="日本語" aria-pressed="true">日本語</button><button id="zhBtn" type="button" aria-label="中文" aria-pressed="false">中文</button><button id="enBtn" type="button" aria-label="English" aria-pressed="false">EN</button></div>
 </div></header>
 <main>
