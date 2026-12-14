@@ -51,12 +51,17 @@ footer{background:#49352c;color:#f8f0e3;border-top:5px solid var(--gold);padding
 @media(max-width:430px){.featured-grid{grid-template-columns:1fr}.featured img{height:190px}}
 
 
-.lunch-banner{max-width:960px;margin:0 auto 28px;padding:26px 30px;background:linear-gradient(120deg,#7d211d,#a72f27);color:#fff8eb;border:1px solid #c39a58;position:relative;text-align:center}
-.lunch-banner:before{content:"";position:absolute;inset:6px;border:1px solid #d9b978;pointer-events:none}
-.lunch-banner .lunch-label{font-size:13px;letter-spacing:.25em;color:#f0d8a8}
-.lunch-banner strong{display:block;font-size:clamp(27px,4vw,40px);letter-spacing:.12em;margin:8px 0}
-.lunch-banner .lunch-hours{font:700 clamp(24px,4vw,34px) Georgia,serif;color:#fff}
-.lunch-banner p{font-size:13px;line-height:1.9;margin:10px 0 0;color:#fff2df}
+/* Unified, simplified lunch service banner */
+.lunch-banner{max-width:960px;margin:0 auto 34px;padding:24px 28px;background:linear-gradient(120deg,#7d211d,#a72f27);color:#fff8eb;border:1px solid #c39a58;position:relative;text-align:center;box-shadow:0 10px 28px rgba(70,28,18,.12)}
+.lunch-banner:before{content:"";position:absolute;inset:6px;border:1px solid rgba(226,197,141,.8);pointer-events:none}
+.lunch-banner-main{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;max-width:760px;margin:0 auto 17px}
+.lunch-time-block,.lunch-refill-block{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:94px}
+.lunch-time-block{border-right:1px solid rgba(238,211,161,.8)}
+.lunch-banner .lunch-label,.lunch-banner .refill-caption{font-size:12px;letter-spacing:.22em;color:#f0d8a8;margin-bottom:8px}
+.lunch-banner .lunch-hours{font:700 clamp(30px,4vw,43px)/1.2 Georgia,serif;letter-spacing:.04em;color:#fff}
+.lunch-refill-block strong{font-size:clamp(29px,3.8vw,42px);line-height:1.2;letter-spacing:.08em;color:#fff1d2}
+.lunch-banner .lunch-refill{position:relative;display:block;max-width:820px;margin:0 auto;padding:13px 18px;border:1px solid #e2c58d;border-radius:3px;background:linear-gradient(180deg,#fff8e9 0%,#f2dfbd 100%);color:#54251e;font-size:clamp(13px,1.55vw,17px);font-weight:700;letter-spacing:.045em;line-height:1.7;box-shadow:0 3px 12px #3b0d0a30}
+@media(max-width:600px){.lunch-banner{padding:21px 14px}.lunch-banner-main{gap:8px;margin-bottom:13px}.lunch-time-block,.lunch-refill-block{min-height:78px}.lunch-banner .lunch-label,.lunch-banner .refill-caption{font-size:9px;letter-spacing:.12em}.lunch-banner .lunch-hours{font-size:clamp(23px,6vw,30px)}.lunch-refill-block strong{font-size:clamp(22px,6vw,29px)}.lunch-banner .lunch-refill{padding:10px 9px;font-size:12px;letter-spacing:0;line-height:1.8}}
 .lunch-note{max-width:960px;margin:0 auto;padding:22px 26px;background:#fffdf8;border:1px solid var(--line);text-align:center}
 .lunch-note h3{font-size:21px;color:var(--red);margin:0 0 8px}
 .lunch-note p{font-size:13px;color:var(--muted);line-height:2;margin:0}
@@ -1050,10 +1055,11 @@ body.home-page footer .copyright{color:#87928a}
 <div class="lunch-title-seal" aria-hidden="true">飛龍閣</div>
 </div>
 <div class="lunch-banner">
-<div class="lunch-label" data-ja="毎日・ランチタイム限定" data-zh="每日・午餐时段限定">毎日・ランチタイム限定</div>
-<strong data-ja="定食は 11:00〜15:00" data-zh="定食供应时间 11:00〜15:00">定食は 11:00〜15:00</strong>
-<div class="lunch-hours">11:00 – 15:00</div>
-<p data-ja="定食のご提供は毎日11:00〜15:00のみです。15:00以降は定食のご提供はございません。" data-zh="定食仅每日11:00至15:00供应。15:00以后不提供定食。">定食のご提供は毎日11:00〜15:00のみです。15:00以降は定食のご提供はございません。</p>
+<div class="lunch-banner-main">
+  <div class="lunch-time-block"><span class="lunch-label" data-ja="毎日・ランチタイム限定" data-zh="每日・午餐时段限定" data-en="DAILY LUNCH">毎日・ランチタイム限定</span><strong class="lunch-hours">11:00〜15:00</strong></div>
+  <div class="lunch-refill-block"><span class="refill-caption" data-ja="ランチ定食" data-zh="午餐定食" data-en="LUNCH SET">ランチ定食</span><strong data-ja="おかわり自由" data-zh="免费续添" data-en="FREE REFILLS">おかわり自由</strong></div>
+</div>
+<div class="lunch-refill"><span data-ja="スープ・サラダ・ご飯・お漬物・季節のフルーツ・コーヒー・お茶" data-zh="汤・沙拉・米饭・日式腌菜・时令水果・咖啡・茶" data-en="Soup · Salad · Rice · Japanese Pickles · Seasonal Fruit · Coffee · Tea">スープ・サラダ・ご飯・お漬物・季節のフルーツ・コーヒー・お茶</span></div>
 </div><div class="rotation-heading"><h3 data-ja="日替わりメニュー" data-zh="每日更换菜单">日替わりメニュー</h3><p data-ja="その日のおすすめを6品ご紹介します。" data-zh="展示6道当日推荐菜品。">その日のおすすめを6品ご紹介します。</p></div><div aria-live="polite" class="rotation-cards" id="dailyCards"></div><details class="owner-panel">
 <summary data-ja="店主用：週替わりメニューを編集する" data-zh="店主操作：编辑每周更换菜单">店主用：週替わりメニューを編集する</summary>
 <p class="owner-help" data-ja="6品分の写真・日本語の料理名・価格を登録してください。写真は料理だけが写った画像を使用してください。メニュー表の写真しかない場合は、元画像を送っていただければ料理写真だけに切り抜き、料理名も画像に合わせて整えます。保存内容はこの端末・ブラウザに記憶されます。" data-zh="请登记6道菜的照片、日文名称和价格。请使用只包含菜品本身的照片。如果只有整张菜单图片，可以把原图发给我，我会裁切出纯菜品照片，并根据图片整理日文菜名。保存内容仅记忆在当前设备和浏览器中。">6品分の写真・日本語の料理名・価格を登録してください。写真は料理だけが写った画像を使用してください。メニュー表の写真しかない場合は、元画像を送っていただければ料理写真だけに切り抜き、料理名も画像に合わせて整えます。保存内容はこの端末・ブラウザに記憶されます。</p>
