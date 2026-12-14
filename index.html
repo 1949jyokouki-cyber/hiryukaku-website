@@ -1008,54 +1008,44 @@ body.home-page footer .copyright{color:#87928a}
 
 <section class="section lunch-overlay" id="lunch" aria-label="ランチメニュー"><div class="wrap"><button type="button" class="lunch-overlay-close" id="closeLunch">閉じる ✕</button>
 <div class="section-head"><div class="kicker">LUNCH TIME</div><h2 data-ja="ランチ定食" data-zh="午餐定食">ランチ定食</h2>
-<p data-ja="定番のランチ定食に加え、おすすめメニューと日替わりメニューもお楽しみいただけます。" data-zh="除固定午餐定食外，还可享受每周更换两次的推荐菜品。">定番のランチ定食に加え、おすすめメニューと日替わりメニューもお楽しみいただけます。</p></div>
+<p data-ja="定番ランチメニューと日替わりメニューをご用意しています。" data-zh="提供固定午餐菜单和每日更换菜单。">定番ランチメニューと日替わりメニューをご用意しています。</p></div>
 <div class="lunch-banner">
 <div class="lunch-label" data-ja="毎日・ランチタイム限定" data-zh="每日・午餐时段限定">毎日・ランチタイム限定</div>
 <strong data-ja="定食は 11:00〜15:00" data-zh="定食供应时间 11:00〜15:00">定食は 11:00〜15:00</strong>
 <div class="lunch-hours">11:00 – 15:00</div>
 <p data-ja="定食のご提供は毎日11:00〜15:00のみです。15:00以降は定食のご提供はございません。" data-zh="定食仅每日11:00至15:00供应。15:00以后不提供定食。">定食のご提供は毎日11:00〜15:00のみです。15:00以降は定食のご提供はございません。</p>
-</div>
-<div class="rotation-heading"><h3 data-ja="定番ランチメニュー" data-zh="固定午餐菜单">定番ランチメニュー</h3>
-<p data-ja="こちらの2種類は固定メニューです。" data-zh="以下两张为固定菜单。">こちらの2種類は固定メニューです。</p></div>
-<div class="lunch-fixed-grid">
-<article class="lunch-fixed-card"><img id="fixedLunchDisplay1" src="assets/lunch-fixed-set-meals.webp" alt="飛龍閣 ランチ定食 固定メニュー"><h3 data-ja="ランチ定食" data-zh="午餐定食">ランチ定食</h3><p data-ja="炒め料理・揚げ物・丼物・餃子など" data-zh="炒菜、炸物、盖饭、煎饺等">炒め料理・揚げ物・丼物・餃子など</p></article>
-<article class="lunch-fixed-card"><img id="fixedLunchDisplay2" src="assets/lunch-fixed-noodles-friedrice.webp" alt="飛龍閣 炒飯・麺類 固定メニュー"><h3 data-ja="炒飯・麺類" data-zh="炒饭・面类">炒飯・麺類</h3><p data-ja="炒飯・焼きそば・ラーメン・追加ミニメニュー" data-zh="炒饭、炒面、拉面及加点迷你菜单">炒飯・焼きそば・ラーメン・追加ミニメニュー</p></article>
-</div>
-<details class="owner-panel" id="fixedLunchEditor" style="margin:24px auto;max-width:900px">
-<summary>店主用：固定ランチ画像を更新する</summary>
-<p class="owner-help">営業時間外でも編集できます。画像を選択してプレビューし、「この端末に保存」を押してください。保存した画像はこのブラウザに記憶され、次回以降の表示にも反映されます。別の端末・ブラウザには自動同期されません。</p>
-<div class="editor-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-<label class="editor-item">ランチ定食の画像<input type="file" accept="image/*" id="fixedLunchImage1"><img id="fixedLunchPreview1" alt="ランチ定食プレビュー" style="display:block;width:100%;margin-top:10px"></label>
-<label class="editor-item">炒飯・麺類の画像<input type="file" accept="image/*" id="fixedLunchImage2"><img id="fixedLunchPreview2" alt="炒飯・麺類プレビュー" style="display:block;width:100%;margin-top:10px"></label>
-</div>
-<div class="owner-actions"><button type="button" class="primary" id="saveFixedLunch">この端末に保存</button><button type="button" id="resetFixedLunch">元の画像に戻す</button></div>
-<p class="owner-status" id="fixedLunchStatus" aria-live="polite"></p>
-</details>
-<div class="rotation-wrap">
-<div class="rotation-heading"><h3 data-ja="おすすめメニュー" data-zh="每周更换推荐菜单">おすすめメニュー</h3>
-<p data-ja="おすすめ料理3品。写真・料理名・価格をご紹介します。" data-zh="固定3道推荐菜，展示照片、菜名和价格。">おすすめ料理3品。写真・料理名・価格をご紹介します。</p></div>
-<div class="rotation-cards" id="rotationCards" aria-live="polite"></div><div class="rotation-heading"><h3 data-ja="日替わりメニュー" data-zh="每日更换菜单">日替わりメニュー</h3><p data-ja="その日のおすすめを6品ご紹介します。" data-zh="展示6道当日推荐菜品。">その日のおすすめを6品ご紹介します。</p></div><div class="rotation-cards" id="dailyCards" aria-live="polite"></div>
-<details class="owner-panel">
+</div><div class="rotation-heading"><h3 data-ja="日替わりメニュー" data-zh="每日更换菜单">日替わりメニュー</h3><p data-ja="その日のおすすめを6品ご紹介します。" data-zh="展示6道当日推荐菜品。">その日のおすすめを6品ご紹介します。</p></div><div aria-live="polite" class="rotation-cards" id="dailyCards"></div><details class="owner-panel">
 <summary data-ja="店主用：週替わりメニューを編集する" data-zh="店主操作：编辑每周更换菜单">店主用：週替わりメニューを編集する</summary>
 <p class="owner-help" data-ja="6品分の写真・日本語の料理名・価格を登録してください。写真は料理だけが写った画像を使用してください。メニュー表の写真しかない場合は、元画像を送っていただければ料理写真だけに切り抜き、料理名も画像に合わせて整えます。保存内容はこの端末・ブラウザに記憶されます。" data-zh="请登记6道菜的照片、日文名称和价格。请使用只包含菜品本身的照片。如果只有整张菜单图片，可以把原图发给我，我会裁切出纯菜品照片，并根据图片整理日文菜名。保存内容仅记忆在当前设备和浏览器中。">6品分の写真・日本語の料理名・価格を登録してください。写真は料理だけが写った画像を使用してください。メニュー表の写真しかない場合は、元画像を送っていただければ料理写真だけに切り抜き、料理名も画像に合わせて整えます。保存内容はこの端末・ブラウザに記憶されます。</p>
 <div class="editor-grid" id="editorGrid"></div>
-<div class="owner-actions"><button type="button" class="primary" id="saveRotation">保存する</button><button type="button" id="clearRotation">6品をクリア</button></div>
-<p class="owner-status" id="ownerStatus" aria-live="polite"></p>
-</details>
+<div class="owner-actions"><button class="primary" id="saveRotation" type="button">保存する</button><button id="clearRotation" type="button">6品をクリア</button></div>
+<p aria-live="polite" class="owner-status" id="ownerStatus"></p>
+</details><div class="rotation-heading"><h3 data-ja="定番ランチメニュー" data-zh="固定午餐菜单">定番ランチメニュー</h3>
+<p data-ja="こちらの2種類は固定メニューです。" data-zh="以下两张为固定菜单。">こちらの2種類は固定メニューです。</p></div><div class="lunch-fixed-grid">
+<article class="lunch-fixed-card"><img alt="飛龍閣 ランチ定食 固定メニュー" id="fixedLunchDisplay1" src="assets/lunch-fixed-set-meals.webp"/><h3 data-ja="ランチ定食" data-zh="午餐定食">ランチ定食</h3><p data-ja="炒め料理・揚げ物・丼物・餃子など" data-zh="炒菜、炸物、盖饭、煎饺等">炒め料理・揚げ物・丼物・餃子など</p></article>
+<article class="lunch-fixed-card"><img alt="飛龍閣 炒飯・麺類 固定メニュー" id="fixedLunchDisplay2" src="assets/lunch-fixed-noodles-friedrice.webp"/><h3 data-ja="炒飯・麺類" data-zh="炒饭・面类">炒飯・麺類</h3><p data-ja="炒飯・焼きそば・ラーメン・追加ミニメニュー" data-zh="炒饭、炒面、拉面及加点迷你菜单">炒飯・焼きそば・ラーメン・追加ミニメニュー</p></article>
+</div><details class="owner-panel" id="fixedLunchEditor" style="margin:24px auto;max-width:900px">
+<summary>店主用：固定ランチ画像を更新する</summary>
+<p class="owner-help">営業時間外でも編集できます。画像を選択してプレビューし、「この端末に保存」を押してください。保存した画像はこのブラウザに記憶され、次回以降の表示にも反映されます。別の端末・ブラウザには自動同期されません。</p>
+<div class="editor-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<label class="editor-item">ランチ定食の画像<input accept="image/*" id="fixedLunchImage1" type="file"/><img alt="ランチ定食プレビュー" id="fixedLunchPreview1" style="display:block;width:100%;margin-top:10px"/></label>
+<label class="editor-item">炒飯・麺類の画像<input accept="image/*" id="fixedLunchImage2" type="file"/><img alt="炒飯・麺類プレビュー" id="fixedLunchPreview2" style="display:block;width:100%;margin-top:10px"/></label>
 </div>
-</div></section>
+<div class="owner-actions"><button class="primary" id="saveFixedLunch" type="button">この端末に保存</button><button id="resetFixedLunch" type="button">元の画像に戻す</button></div>
+<p aria-live="polite" class="owner-status" id="fixedLunchStatus"></p>
+</details><div aria-hidden="true" hidden="" id="rotationCards"></div></div></section>
 
 <section class="section lunch-entry-section" id="lunch-entry">
 <div class="wrap">
  <div class="section-head">
   <div class="kicker">LUNCH TIME</div>
   <h2 data-ja="ランチメニュー" data-zh="午餐菜单">ランチメニュー</h2>
-  <p data-ja="毎日11:00〜15:00限定。定番メニューとおすすめメニューをご用意しています。" data-zh="每日11:00至15:00供应。包含固定菜单及每周更换的6道推荐菜。">毎日11:00〜15:00限定。定番メニューとおすすめメニューをご用意しています。</p>
+  <p data-ja="毎日11:00〜15:00限定。定番ランチメニューと日替わりメニューをご用意しています。" data-zh="每日11:00至15:00供应。包含固定菜单及每周更换的6道推荐菜。">毎日11:00〜15:00限定。定番ランチメニューと日替わりメニューをご用意しています。</p>
  </div>
  <div class="lunch-entry-card-wrap">
   <button type="button" class="category-card lunch-category-card lunch-entry-card" data-lunch-open>
    <span class="cat-mark">昼</span><h3>ランチメニュー</h3><p>Lunch Menu</p>
-   <small data-ja="固定メニュー・おすすめ・日替わりを見る →" data-zh="查看固定菜单、推荐菜及日替菜单 →">固定メニュー・おすすめ・日替わりを見る →</small>
+   <small data-ja="日替わりメニュー・固定メニューを見る →" data-zh="查看每日更换菜单和固定午餐菜单 →">日替わりメニュー・固定メニューを見る →</small>
   </button>
  </div>
 </div>
@@ -1206,7 +1196,7 @@ const extra={
 '定番ランチメニュー':['Regular Lunch Menu','기본 런치 메뉴'],'こちらの2種類は固定メニューです。':['These two menus are available regularly.','아래 두 메뉴는 상시 메뉴입니다.'],'炒め料理・揚げ物・丼物・餃子など':['Stir-fries, fried dishes, rice bowls, dumplings, and more','볶음 요리, 튀김, 덮밥, 만두 등'],'炒飯・麺類':['Fried Rice & Noodles','볶음밥・면류'],'炒飯・焼きそば・ラーメン・追加ミニメニュー':['Fried rice, yakisoba, ramen, and mini sides','볶음밥, 야키소바, 라멘 및 추가 미니 메뉴'],
 'おすすめメニュー':['Weekly Specials','주간 추천 메뉴'],'おすすめ料理3品。写真・料理名・価格をご紹介します。':['Updated twice a week, with six dishes each time. Explore this week’s recommendations through photos and dish names.','주 2회 업데이트되며 한 번에 6가지 메뉴를 소개합니다. 사진과 요리명으로 이번 주 추천 메뉴를 확인하세요.'],
 '店主用：週替わりメニューを編集する':['Owner: Edit Weekly Specials','점주용: 주간 추천 메뉴 편집'],'6品分の写真・日本語の料理名・価格を登録してください。写真は料理だけが写った画像を使用してください。メニュー表の写真しかない場合は、元画像を送っていただければ料理写真だけに切り抜き、料理名も画像に合わせて整えます。保存内容はこの端末・ブラウザに記憶されます。':['Enter a photo, Japanese dish name, and price for each of the six items. Use photos showing the dish only. Saved data is stored in this device and browser.','6개 메뉴의 사진, 일본어 요리명, 가격을 등록해 주세요. 음식만 나온 사진을 사용해 주세요. 저장된 내용은 이 기기와 브라우저에 보관됩니다.'],
-'毎日11:00〜15:00限定。定番メニューとおすすめメニューをご用意しています。':['Daily, 11:00–15:00. Regular items plus six weekly specials.','매일 11:00~15:00. 기본 메뉴와 주간 추천 메뉴 6가지를 준비합니다.'],'固定メニュー・おすすめ・日替わりを見る →':['View regular menu & six weekly specials →','기본 메뉴 및 주간 추천 6종 보기 →'],
+'毎日11:00〜15:00限定。定番ランチメニューと日替わりメニューをご用意しています。':['Daily, 11:00–15:00. Regular items plus six weekly specials.','매일 11:00~15:00. 기본 메뉴와 주간 추천 메뉴 6가지를 준비합니다.'],'日替わりメニュー・固定メニューを見る →':['View regular menu & six weekly specials →','기본 메뉴 및 주간 추천 6종 보기 →'],
 'お好みのカテゴリーをお選びください。画像を押すと、関連するメニュー全体をご覧いただけます。':['Choose a category. Select an image to view the full menu for that category.','원하는 카테고리를 선택하세요. 이미지를 누르면 해당 메뉴 전체를 볼 수 있습니다.'],
 '前菜メニューを見る →':['View Appetizers →','전채 메뉴 보기 →'],'一品料理メニューを見る →':['View Main Dishes →','일품요리 메뉴 보기 →'],'冷菜メニューを見る →':['View Cold Dishes →','냉채 메뉴 보기 →'],'肉料理メニューを見る →':['View Meat Dishes →','육류 메뉴 보기 →'],'海鮮メニューを見る →':['View Seafood →','해산물 메뉴 보기 →'],'おこげメニューを見る →':['View Crispy Rice Dishes →','누룽지 메뉴 보기 →'],'揚げ物メニューを見る →':['View Fried Dishes →','튀김 메뉴 보기 →'],'ご飯類メニューを見る →':['View Rice Dishes →','밥류 메뉴 보기 →'],'麺類メニューを見る →':['View Noodles →','면류 메뉴 보기 →'],
 '飲み放題付き 中華コース':['Chinese Courses with Free-Flow Drinks','음료 무제한 포함 중화 코스'],'お料理は同じ内容。飲み放題の時間でお選びいただけます。':['The food menu is the same. Choose your preferred free-flow drink duration.','요리 구성은 동일하며 음료 무제한 시간을 선택하실 수 있습니다.'],
