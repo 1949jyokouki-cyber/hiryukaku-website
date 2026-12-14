@@ -1618,6 +1618,8 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
  function openLunch(){if(!isLunchMenuVisible())return;panel.classList.add('open');document.body.style.overflow='hidden';}
  function closeLunch(){panel.classList.remove('open');document.body.style.overflow='';}
  openers.forEach(el=>el.addEventListener('click',openLunch));
+ // Header navigation opens the lunch panel directly instead of only changing the URL hash.
+ navLinks.forEach(link=>link.addEventListener('click',event=>{event.preventDefault();openLunch();}));
  closer.addEventListener('click',closeLunch);
  panel.addEventListener('click',e=>{if(e.target===panel)closeLunch();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeLunch();});
