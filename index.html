@@ -1529,65 +1529,7 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
 })();
 </script>
 
-<script>
-(function(){
- const panel=document.getElementById('lunch');
- if(!panel)return;
- const openers=document.querySelectorAll('[data-lunch-open]');
- const closer=document.getElementById('closeLunch');
- panel.setAttribute('aria-hidden',String(!panel.classList.contains('open')));
- const entry=document.getElementById('lunch-entry');
- const navLinks=document.querySelectorAll('.nav a[href="#lunch-entry"]');
- // 店主確認用：URL末尾に ?lunch-test=1 を付けると、営業時間外でも午餐メニューをテストできます。
- // 通常アクセスには影響せず、テスト用URLから通常URLへ戻せば自動的に通常運用へ戻ります。
- const lunchTestMode = new URLSearchParams(location.search).get('lunch-test') === '1';
- if(lunchTestMode){
-  const badge=document.createElement('div');
-  badge.textContent='午餐菜单测试模式';
-  badge.setAttribute('role','status');
-  badge.style.cssText='position:fixed;z-index:99999;right:14px;bottom:14px;padding:9px 14px;background:rgba(39,51,46,.94);color:#f7f0df;border:1px solid #c9ad78;border-radius:3px;font:12px/1.4 sans-serif;letter-spacing:.06em;box-shadow:0 4px 18px rgba(0,0,0,.2);pointer-events:none;';
-  document.body.appendChild(badge);
- }
- // 表示時間は日本時間（JST）の毎日 00:00〜14:30。14:30ちょうどを含みます。
- function isLunchMenuVisible(){
-  if(lunchTestMode)return true;
-  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-  const hour=Number(parts.find(p=>p.type==='hour').value);
-  const minute=Number(parts.find(p=>p.type==='minute').value);
-  const total=hour*60+minute;
-  return total>=0 && total<=14*60+30;
- }
- function syncLunchVisibility(){
-  const visible=isLunchMenuVisible();
-  if(entry)entry.hidden=!visible;
-  navLinks.forEach(link=>{link.hidden=!visible;});
-  if(!visible && panel.classList.contains('open'))closeLunch();
- }
- function openLunch(){
-  // Visibility is controlled by syncLunchVisibility(). Do not re-check the clock
-  // here: a click on a still-visible navigation link must always open the panel.
-  panel.classList.add('open');
-  panel.setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
- }
- function closeLunch(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');document.body.style.overflow='';}
- openers.forEach(el=>el.addEventListener('click',openLunch));
- // The header navigation item is a separate link (not a [data-lunch-open] button).
- // Intercept it explicitly so it opens the lunch overlay instead of only jumping to #lunch-entry.
- navLinks.forEach(link=>link.addEventListener('click',e=>{
-  e.preventDefault();
-  e.stopPropagation();
-  openLunch();
- },true));
- closer.addEventListener('click',closeLunch);
- panel.addEventListener('click',e=>{if(e.target===panel)closeLunch();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeLunch();});
- syncLunchVisibility();
- // 页面跨过 14:30 时自动隐藏，无需重新加载。
- window.setInterval(syncLunchVisibility,15000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncLunchVisibility();});
-})();
-</script>
+
 
 
 <script>
@@ -1777,47 +1719,99 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
 (()=>{const header=document.querySelector('body.home-page header');if(!header)return;const update=()=>header.classList.toggle('is-scrolled',window.scrollY>48);update();window.addEventListener('scroll',update,{passive:true});})();
 </script>
 
-<script id="hiryukaku-lunch-reliable-open-v2">
+
+
+
+<script id="hiryukaku-lunch-controller-final">
 (function () {
   'use strict';
-  function panel() { return document.getElementById('lunch'); }
-  function showLunch() {
-    var p = panel();
-    if (!p) return false;
-    p.classList.add('open');
-    p.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    return true;
+  var panel = document.getElementById('lunch');
+  if (!panel) {
+    console.error('[Hiryukaku] Lunch panel #lunch was not found.');
+    return;
   }
-  function isLunchLink(target) {
-    var link = target && target.closest ? target.closest('.nav a') : null;
-    if (!link) return false;
-    var href = link.getAttribute('href') || '';
-    return href === '#lunch-entry' || href.endsWith('#lunch-entry');
-  }
-  // Capture before the anchor's inline handler or any older navigation handlers.
-  document.addEventListener('click', function (event) {
-    if (!isLunchLink(event.target)) return;
-    if (!panel()) return; // On pages without the overlay, retain normal navigation.
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    showLunch();
-  }, true);
+  var testMode = new URLSearchParams(window.location.search).get('lunch-test') === '1';
+  var navLinks = document.querySelectorAll('.nav a[href="#lunch-entry"]');
+  var entry = document.getElementById('lunch-entry');
+  var openerButtons = document.querySelectorAll('[data-lunch-open]');
+  var closeButton = document.getElementById('closeLunch');
+  var previousOverflow = '';
 
-  // A test URL opens the panel immediately, even outside lunch hours.
-  // Normal ?open-lunch=1 links open only when the regular time window is active.
-  var params = new URLSearchParams(window.location.search);
-  if (params.get('lunch-test') === '1') {
-    showLunch();
-  } else if (params.get('open-lunch') === '1') {
-    var timeParts = new Intl.DateTimeFormat('en-GB', {
+  function jstMinutes() {
+    var parts = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
     }).formatToParts(new Date());
-    var hour = Number(timeParts.find(function (p) { return p.type === 'hour'; }).value);
-    var minute = Number(timeParts.find(function (p) { return p.type === 'minute'; }).value);
-    if (hour * 60 + minute <= 14 * 60 + 30) showLunch();
+    var h = Number(parts.find(function (p) { return p.type === 'hour'; }).value);
+    var m = Number(parts.find(function (p) { return p.type === 'minute'; }).value);
+    return h * 60 + m;
   }
+  function isVisibleByTime() {
+    return testMode || jstMinutes() <= 14 * 60 + 30;
+  }
+  function openPanel() {
+    previousOverflow = document.body.style.overflow;
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    // Inline !important is intentional: it overrides legacy section/display rules.
+    panel.style.setProperty('display', 'block', 'important');
+    panel.style.setProperty('position', 'fixed', 'important');
+    panel.style.setProperty('inset', '0', 'important');
+    panel.style.setProperty('z-index', '2147483000', 'important');
+    panel.style.setProperty('visibility', 'visible', 'important');
+    panel.style.setProperty('opacity', '1', 'important');
+    panel.style.setProperty('pointer-events', 'auto', 'important');
+    panel.style.setProperty('overflow-y', 'auto', 'important');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePanel() {
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    ['display','position','inset','z-index','visibility','opacity','pointer-events','overflow-y']
+      .forEach(function (name) { panel.style.removeProperty(name); });
+    document.body.style.overflow = previousOverflow;
+  }
+  function updateVisibility() {
+    var visible = isVisibleByTime();
+    if (entry) entry.hidden = !visible;
+    navLinks.forEach(function (a) { a.hidden = !visible; });
+    if (!visible && panel.classList.contains('open')) closePanel();
+  }
+
+  navLinks.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!isVisibleByTime()) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openPanel();
+    }, true);
+  });
+  openerButtons.forEach(function (button) {
+    button.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (isVisibleByTime()) openPanel();
+    }, true);
+  });
+  if (closeButton) closeButton.addEventListener('click', closePanel, true);
+  panel.addEventListener('click', function (e) {
+    if (e.target === panel) closePanel();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+  });
+
+  updateVisibility();
+  if (testMode) {
+    openPanel();
+    var badge = document.createElement('div');
+    badge.id = 'hiryukaku-lunch-test-badge';
+    badge.textContent = '午餐菜单测试模式 · 弹窗已强制打开';
+    badge.style.cssText = 'position:fixed!important;right:14px!important;bottom:14px!important;z-index:2147483647!important;padding:10px 15px!important;background:#263d32!important;color:#fff!important;border:2px solid #e2c58d!important;font: bold 13px/1.5 sans-serif!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;';
+    document.body.appendChild(badge);
+  }
+  window.setInterval(updateVisibility, 15000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) updateVisibility();
+  });
 })();
 </script>
-
 </body></html>
