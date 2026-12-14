@@ -958,7 +958,7 @@ body.home-page footer .copyright{color:#87928a}
 <div class="topline"></div>
 <header><div class="wrap head">
 <a class="brand" href="#home" aria-label="餃子の市 飛龍閣 ホーム"><img class="seal-logo" src="assets/hiryukaku-seal-logo.png" alt="餃子の市 飛龍閣の印章ロゴ"><span>餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></span></a>
-<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="course.html" data-ja="宴会・コース" data-zh="宴会・套餐" data-en="Courses &amp; Parties">宴会・コース</a><a href="#lunch-entry" data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="index.html#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="course.html" data-ja="宴会・コース" data-zh="宴会・套餐" data-en="Courses &amp; Parties">宴会・コース</a><a href="?open-lunch=1" data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="index.html#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
 <div class="lang" role="group" aria-label="Language selection"><button class="active" id="jaBtn" type="button" aria-label="日本語" aria-pressed="true">日本語</button><button id="zhBtn" type="button" aria-label="中文" aria-pressed="false">中文</button><button id="enBtn" type="button" aria-label="English" aria-pressed="false">EN</button></div>
 </div></header>
 <main>
@@ -1533,39 +1533,51 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
 (function(){
  const panel=document.getElementById('lunch');
  if(!panel)return;
- const openers=document.querySelectorAll('[data-lunch-open]');
- const closer=document.getElementById('closeLunch');
  const entry=document.getElementById('lunch-entry');
- const navLinks=document.querySelectorAll('.nav a[href="#lunch-entry"]');
- // 表示時間は日本時間（JST）の毎日 00:00〜14:30。14:30ちょうどを含みます。
+ const closer=document.getElementById('closeLunch');
+ const navSelector='.nav a[href="?open-lunch=1"], .nav a[href="index.html?open-lunch=1"]';
+ // 営業時間表示ルール：日本時間 00:00〜14:30（14:30ちょうどを含む）
  function isLunchMenuVisible(){
   const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
   const hour=Number(parts.find(p=>p.type==='hour').value);
   const minute=Number(parts.find(p=>p.type==='minute').value);
   const total=hour*60+minute;
-  return total>=0 && total<=14*60+30;
+  return total<=14*60+30;
  }
  function syncLunchVisibility(){
   const visible=isLunchMenuVisible();
   if(entry)entry.hidden=!visible;
-  navLinks.forEach(link=>{link.hidden=!visible;});
-  if(!visible && panel.classList.contains('open'))closeLunch();
+  document.querySelectorAll(navSelector).forEach(link=>{link.hidden=!visible;});
+  if(!visible)closeLunch();
  }
- function openLunch(){if(!isLunchMenuVisible())return;panel.classList.add('open');document.body.style.overflow='hidden';}
- function closeLunch(){panel.classList.remove('open');document.body.style.overflow='';}
- openers.forEach(el=>el.addEventListener('click',openLunch));
- // The header navigation item is a separate link (not a [data-lunch-open] button).
- // Intercept it explicitly so it opens the lunch overlay instead of only jumping to #lunch-entry.
- navLinks.forEach(link=>link.addEventListener('click',e=>{
+ function openLunch(){
+  if(!isLunchMenuVisible())return;
+  panel.classList.add('open');
+  document.body.style.overflow='hidden';
+  panel.scrollTop=0;
+ }
+ function closeLunch(){
+  panel.classList.remove('open');
+  document.body.style.overflow='';
+ }
+ // イベント委譲により、ナビゲーションの装飾や後からのDOM更新に左右されず確実に開く。
+ document.addEventListener('click',function(e){
+  const link=e.target.closest(navSelector);
+  if(!link)return;
   e.preventDefault();
   e.stopPropagation();
   openLunch();
- },true));
- closer.addEventListener('click',closeLunch);
+ },true);
+ document.querySelectorAll('[data-lunch-open]').forEach(el=>el.addEventListener('click',openLunch));
+ if(closer)closer.addEventListener('click',closeLunch);
  panel.addEventListener('click',e=>{if(e.target===panel)closeLunch();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeLunch();});
  syncLunchVisibility();
- // 页面跨过 14:30 时自动隐藏，无需重新加载。
+ // 別ページから index.html?open-lunch=1 で戻ってきた場合も、読み込み後に直接開く。
+ if(new URLSearchParams(location.search).get('open-lunch')==='1'){
+  if(isLunchMenuVisible())openLunch();
+  history.replaceState(null,'',location.pathname);
+ }
  window.setInterval(syncLunchVisibility,15000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncLunchVisibility();});
 })();

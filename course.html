@@ -714,7 +714,7 @@ body.course-page .lang button.active{background:#65796d;color:#fff;}
 <div class="topline"></div>
 <header><div class="wrap head">
 <a class="brand" href="index.html" aria-label="餃子の市 飛龍閣 ホーム"><img class="seal-logo" src="assets/hiryukaku-seal-logo.png" alt="餃子の市 飛龍閣の印章ロゴ"><span>餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></span></a>
-<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="course.html" data-ja="宴会・コース" data-zh="宴会・套餐" data-en="Courses &amp; Parties">宴会・コース</a><a href="index.html#lunch-entry" data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="index.html#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="course.html" data-ja="宴会・コース" data-zh="宴会・套餐" data-en="Courses &amp; Parties">宴会・コース</a><a href="index.html?open-lunch=1" data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="index.html#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
 <div class="lang" role="group" aria-label="Language selection"><button class="active" id="jaBtn" type="button" aria-label="日本語" aria-pressed="true">日本語</button><button id="zhBtn" type="button" aria-label="中文" aria-pressed="false">中文</button><button id="enBtn" type="button" aria-label="English" aria-pressed="false">EN</button></div>
 </div></header>
 <main>
@@ -1290,7 +1290,7 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
  const openers=document.querySelectorAll('[data-lunch-open]');
  const closer=document.getElementById('closeLunch');
  const entry=document.getElementById('lunch-entry');
- const navLinks=document.querySelectorAll('.nav a[href="index.html#lunch-entry"]');
+ const navLinks=document.querySelectorAll('.nav a[href="index.html?open-lunch=1"]');
  // 表示時間は日本時間（JST）の毎日 00:00〜14:30。14:30ちょうどを含みます。
  function isLunchMenuVisible(){
   const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
