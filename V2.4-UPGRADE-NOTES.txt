@@ -1,0 +1,17 @@
+飛龍閣 V2.4 安全加固補丁
+
+本補丁只包含：
+- netlify/functions/lunch-admin.js：將登入失敗限制改為 Netlify Blobs 共享持久化儲存；IP 僅以 SESSION_SECRET 作 HMAC 雜湊後保存；加入原子條件寫入、請求體大小前置限制及巢狀資料危險欄位阻擋。
+- package.json：加入 @netlify/blobs 10.7.13（Node.js 18+ 相容的 10.x 主版本）。
+- _headers：管理後台及 Functions 禁止快取，補充安全回應標頭。
+
+部署前提：Netlify 需能使用 Netlify Blobs。首次部署會安裝 package.json 中的依賴。若 Blobs 無法連線，登入會採 fail-closed（回傳 503，不會退回不可靠的單實例限制）。
+
+不包含任何 JSON 菜單/午餐/套餐資料，不修改前台 HTML、資源庫 UI、排期資料或 Netlify 環境變數。
+
+部署後驗收：
+1. 登入成功，刷新後仍保持登入。
+2. 登出後無法讀取資料。
+3. 未登入直接請求 GET/POST 管理接口應回 401。
+4. 連續錯誤密碼達到限制後應回 429；15 分鐘窗口過後可再次嘗試。
+5. 后台診斷、读取、发布、备份恢复功能均需在 admin-test 分支验证。
