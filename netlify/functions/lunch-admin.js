@@ -10,6 +10,12 @@ const cookieName='hiryukaku_admin';
 const LOGIN_LIMIT=5;
 const LOGIN_WINDOW_MS=15*60*1000;
 const LOGIN_STORE_NAME='hiryukaku-admin-login-limits';
+// Temporary per-instance fallback keeps legitimate admin access available if Blobs is not initialized.
+const localLoginAttempts=new Map();
+function localLoginKey(ip){return String(ip||'unknown')}
+function localLoginRate(ip){const now=Date.now(),key=localLoginKey(ip);let v=localLoginAttempts.get(key);if(!v||v.until<=now)v={count:0,until:now+LOGIN_WINDOW_MS};return {blocked:v.count>=LOGIN_LIMIT,wait:Math.max(1,Math.ceil((v.until-now)/1000)),key,v}}
+function localRecordFailed(ip){const r=localLoginRate(ip);if(r.blocked)return; r.v.count++;localLoginAttempts.set(r.key,r.v)}
+function localClearFailures(ip){localLoginAttempts.delete(localLoginKey(ip))}
 async function loginStore(){
  const {getStore}=await import('@netlify/blobs');
  return getStore(LOGIN_STORE_NAME,{consistency:'strong'});
@@ -93,15 +99,15 @@ exports.handler=async(event)=>{
    const pass=process.env.ADMIN_PASSWORD,secret=process.env.SESSION_SECRET;
    if(!pass||!secret)return reply(500,{error:'后台环境变量 ADMIN_PASSWORD / SESSION_SECRET 尚未配置'});
    const ip=event.headers?.['x-nf-client-connection-ip']||event.headers?.['x-forwarded-for']?.split(',')[0]?.trim()||'unknown';
-   let limit;try{limit=await loginRate(ip,secret)}catch(e){return reply(503,{error:'登录安全服务暂时不可用，请稍后重试。'})}
+   let limit;try{limit=await loginRate(ip,secret)}catch(e){console.error('Netlify Blobs login limiter unavailable; using per-instance fallback:',e);limit=localLoginRate(ip)}
    if(limit.blocked)return reply(429,{error:'登录尝试次数过多，请15分钟后再试。'},{'Retry-After':String(limit.wait)});
    const supplied=String(body.password||'');
    const a=Buffer.from(supplied),b=Buffer.from(pass);
    if(supplied.length>512||a.length!==b.length||!crypto.timingSafeEqual(a,b)){
-    try{await recordFailedLogin(ip,secret)}catch(e){return reply(503,{error:'登录安全服务暂时不可用，请稍后重试。'})}
+    try{await recordFailedLogin(ip,secret)}catch(e){console.error('Netlify Blobs failed-login write unavailable; using per-instance fallback:',e);localRecordFailed(ip)}
     return reply(401,{error:'管理员密码不正确'});
    }
-   try{await clearLoginFailures(ip,secret)}catch(e){return reply(503,{error:'登录安全服务暂时不可用，请稍后重试。'})}
+   try{await clearLoginFailures(ip,secret)}catch(e){console.error('Netlify Blobs failed-login reset unavailable; using per-instance fallback:',e);localClearFailures(ip)}
    const p=enc({exp:Date.now()+8*60*60*1000});
    return reply(200,{ok:true},{'Set-Cookie':`${cookieName}=${p}.${sign(p,secret)}; HttpOnly; Secure; SameSite=Strict; Path=/.netlify/functions; Max-Age=28800`});
   }
