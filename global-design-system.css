@@ -1,0 +1,52 @@
+/* 飛龍閣 — shared visual system, additive overrides only. Keeps existing layouts and interactions intact. */
+:root{
+  --hk-ivory:#f7f4ec;--hk-paper:#fcfaf5;--hk-ink:#24352f;--hk-muted:#77776e;
+  --hk-green:#263b33;--hk-red:#8e3028;--hk-gold:#b59a62;--hk-line:rgba(151,128,82,.28);
+  --hk-shadow:0 16px 42px rgba(37,48,41,.09);--hk-radius:5px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--hk-ivory);color:var(--hk-ink);-webkit-font-smoothing:antialiased}
+body:not(.home-page){background:linear-gradient(180deg,#f8f6ef 0%,#f3f0e7 100%)}
+header{background:rgba(28,43,37,.94);border-bottom:1px solid rgba(202,177,119,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header .head{min-height:82px}
+.brand{letter-spacing:.08em}
+.brand small{letter-spacing:.22em}
+.nav a{transition:color .22s ease,opacity .22s ease}
+.nav a:hover,.nav a[aria-current="page"]{color:#d9c18c}
+.lang{border-color:rgba(222,207,172,.48)}
+.lang button{transition:background .2s ease,color .2s ease}
+.lang button.active{background:rgba(218,198,151,.2);color:#fff}
+main{isolation:isolate}
+body.menu-page main,body.course-page main{max-width:1440px;margin-inline:auto;padding-inline:clamp(18px,4vw,64px)}
+body.menu-page main>h1,body.course-page main>h1{color:var(--hk-green);letter-spacing:.12em;text-align:center;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:500}
+.section-head,.section-heading,.rotation-heading{color:var(--hk-green)}
+.section h2,.section-head h2,.home-highlight-heading,.announcement-title{color:var(--hk-red);font-family:"Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.08em;font-weight:500}
+.kicker{color:#9c8454;letter-spacing:.22em}
+.section,.home-highlights,.announcement-section{scroll-margin-top:100px}
+.category-card,.featured,.course-plan,.lunch-fixed-card,.home-highlight-block,.announcement-box{
+  border:1px solid var(--hk-line);border-radius:var(--hk-radius);box-shadow:var(--hk-shadow);background:rgba(255,253,248,.92);overflow:hidden;
+}
+.category-card,.featured,.course-plan,.lunch-fixed-card{transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.category-card:hover,.featured:hover,.course-plan:hover,.lunch-fixed-card:hover{transform:translateY(-3px);box-shadow:0 20px 46px rgba(37,48,41,.13);border-color:rgba(181,154,98,.62)}
+.category-card img,.featured img,.course-plan img,.lunch-fixed-card img{display:block}
+.cat-mark{color:var(--hk-gold)}
+button,.button,.primary,.highlight-more,.announcement-link{border-radius:3px;transition:transform .2s ease,filter .2s ease,box-shadow .2s ease}
+button:hover,.button:hover,.primary:hover,.highlight-more:hover,.announcement-link:hover{filter:brightness(1.05)}
+.primary,.button.primary{background:var(--hk-red);border-color:var(--hk-red)}
+/* Dialogs retain their existing open/close mechanics; only unify their surface treatment. */
+[role="dialog"],.lightbox,.modal,.menu-lightbox,.course-lightbox{
+  color:var(--hk-ink);
+}
+[role="dialog"]>*,.lightbox-content,.modal-content,.menu-lightbox-content,.course-lightbox-content{border-color:var(--hk-line)}
+/* Home stays cinematic; this only harmonizes the story and information blocks below the hero. */
+.home-story{background:linear-gradient(180deg,rgba(248,246,239,.98),rgba(243,240,231,.98));color:var(--hk-ink)}
+.home-story-eyebrow{color:#9c8454;letter-spacing:.24em}
+.home-story-signature{color:var(--hk-red)}
+/* Responsive polish without changing the existing mobile navigation behavior. */
+@media(max-width:760px){
+  header .head{min-height:unset}
+  body.menu-page main,body.course-page main{padding-inline:14px}
+  .category-card,.featured,.course-plan,.lunch-fixed-card{box-shadow:0 8px 24px rgba(37,48,41,.08)}
+  .section h2,.section-head h2,.home-highlight-heading{letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

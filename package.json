@@ -1,0 +1,12 @@
+{
+  "name": "hiryukaku-website",
+  "private": true,
+  "version": "2.4.0",
+  "description": "Hiryukaku restaurant website Netlify Functions dependencies",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@netlify/blobs": "10.7.13"
+  }
+}

@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fbf6ec">
+<meta name="theme-color" content="#e5e7e4">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="餃子の市 飛龍閣">
-<meta property="og:title" content="餃子の市 飛龍閣｜本格中華料理">
-<meta property="og:description" content="東新宿・新大久保エリアの本格中華料理。飛龍閣自慢の焼き餃子、点心、麺料理、宴会コースをお楽しみください。">
+<meta property="og:title" content="餃子の市 飛龍閣｜東新宿・新大久保の本格中華料理">
+<meta property="og:description" content="餃子の市 飛龍閣は、東京都新宿区大久保・東新宿エリアの中華料理店。焼き餃子、点心、麺・炒飯、海鮮料理、飲み放題付き宴会コースをお楽しみいただけます。">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<meta name="description" content="餃子の市 飛龍閣｜新大久保・東新宿エリアの本格中華料理。餃子、点心、麺・炒飯、飲み放題付き中華コースをご用意。">
-<title>餃子の市 飛龍閣｜本格中華料理</title>
+<meta name="description" content="餃子の市 飛龍閣は、東京都新宿区大久保・東新宿エリアの中華料理店。焼き餃子、点心、麺・炒飯、海鮮料理、飲み放題付き宴会コースをお楽しみいただけます。">
+<title>餃子の市 飛龍閣｜東新宿・新大久保の本格中華料理</title>
 <style>
 :root{--paper:#fbf6ec;--paper2:#f2e7d6;--ink:#34251d;--muted:#78685b;--red:#a72f27;--red2:#7d211d;--gold:#b78a45;--jade:#526c5b;--line:#e5d5bd;--white:#fffdf8}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.035em}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.wrap{width:min(1160px,91%);margin:auto}
@@ -51,12 +51,17 @@ footer{background:#49352c;color:#f8f0e3;border-top:5px solid var(--gold);padding
 @media(max-width:430px){.featured-grid{grid-template-columns:1fr}.featured img{height:190px}}
 
 
-.lunch-banner{max-width:960px;margin:0 auto 28px;padding:26px 30px;background:linear-gradient(120deg,#7d211d,#a72f27);color:#fff8eb;border:1px solid #c39a58;position:relative;text-align:center}
-.lunch-banner:before{content:"";position:absolute;inset:6px;border:1px solid #d9b978;pointer-events:none}
-.lunch-banner .lunch-label{font-size:13px;letter-spacing:.25em;color:#f0d8a8}
-.lunch-banner strong{display:block;font-size:clamp(27px,4vw,40px);letter-spacing:.12em;margin:8px 0}
-.lunch-banner .lunch-hours{font:700 clamp(24px,4vw,34px) Georgia,serif;color:#fff}
-.lunch-banner p{font-size:13px;line-height:1.9;margin:10px 0 0;color:#fff2df}
+/* Unified, simplified lunch service banner */
+.lunch-banner{max-width:960px;margin:0 auto 34px;padding:24px 28px;background:linear-gradient(120deg,#7d211d,#a72f27);color:#fff8eb;border:1px solid #c39a58;position:relative;text-align:center;box-shadow:0 10px 28px rgba(70,28,18,.12)}
+.lunch-banner:before{content:"";position:absolute;inset:6px;border:1px solid rgba(226,197,141,.8);pointer-events:none}
+.lunch-banner-main{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;max-width:760px;margin:0 auto 17px}
+.lunch-time-block,.lunch-refill-block{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:94px}
+.lunch-time-block{border-right:1px solid rgba(238,211,161,.8)}
+.lunch-banner .lunch-label,.lunch-banner .refill-caption{font-size:12px;letter-spacing:.22em;color:#f0d8a8;margin-bottom:8px}
+.lunch-banner .lunch-hours{font:700 clamp(30px,4vw,43px)/1.2 Georgia,serif;letter-spacing:.04em;color:#fff}
+.lunch-refill-block strong{font-size:clamp(29px,3.8vw,42px);line-height:1.2;letter-spacing:.08em;color:#fff1d2}
+.lunch-banner .lunch-refill{position:relative;display:block;max-width:820px;margin:0 auto;padding:13px 18px;border:1px solid #e2c58d;border-radius:3px;background:linear-gradient(180deg,#fff8e9 0%,#f2dfbd 100%);color:#54251e;font-size:clamp(13px,1.55vw,17px);font-weight:700;letter-spacing:.045em;line-height:1.7;box-shadow:0 3px 12px #3b0d0a30}
+@media(max-width:600px){.lunch-banner{padding:21px 14px}.lunch-banner-main{gap:8px;margin-bottom:13px}.lunch-time-block,.lunch-refill-block{min-height:78px}.lunch-banner .lunch-label,.lunch-banner .refill-caption{font-size:9px;letter-spacing:.12em}.lunch-banner .lunch-hours{font-size:clamp(23px,6vw,30px)}.lunch-refill-block strong{font-size:clamp(22px,6vw,29px)}.lunch-banner .lunch-refill{padding:10px 9px;font-size:12px;letter-spacing:0;line-height:1.8}}
 .lunch-note{max-width:960px;margin:0 auto;padding:22px 26px;background:#fffdf8;border:1px solid var(--line);text-align:center}
 .lunch-note h3{font-size:21px;color:var(--red);margin:0 0 8px}
 .lunch-note p{font-size:13px;color:var(--muted);line-height:2;margin:0}
@@ -164,6 +169,42 @@ footer{background:#49352c;color:#f8f0e3;border-top:5px solid var(--gold);padding
  box-shadow:0 18px 60px rgba(0,0,0,.28);padding:26px 28px 34px;position:relative}
 .lunch-overlay-close{display:block;margin:0 0 18px auto;background:#842820;color:#fff8eb;
  border:1px solid #c9aa76;padding:10px 17px;cursor:pointer;font:inherit}
+
+/* Refined lunch overlay title */
+#lunch .section-head.lunch-title-block{
+  position:relative;max-width:760px;margin:6px auto 42px;padding:22px 24px 24px;
+  text-align:center;border-top:1px solid #c9aa76;border-bottom:1px solid #e5d7c1;
+  background:linear-gradient(180deg,rgba(255,255,255,.52),rgba(255,255,255,0));
+}
+#lunch .lunch-title-kicker{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:0 0 12px;color:#a27a43;font:600 11px/1.4 Georgia,serif;
+  letter-spacing:.34em;
+}
+#lunch .lunch-title-kicker span{display:block;width:42px;height:1px;background:#c9aa76}
+#lunch .section-head.lunch-title-block h2{
+  display:inline-block;margin:0;color:#762a24;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;
+  font-size:clamp(28px,3vw,38px);font-weight:600;letter-spacing:.22em;line-height:1.45;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+#lunch .section-head.lunch-title-block p{
+  margin:13px auto 0;color:#776b5b;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;
+  font-size:14px;letter-spacing:.08em;line-height:2;
+}
+#lunch .lunch-title-seal{
+  position:absolute;right:10px;bottom:12px;color:#b78f59;
+  font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:10px;
+  letter-spacing:.18em;writing-mode:vertical-rl;opacity:.72;
+}
+@media(max-width:600px){
+  #lunch .section-head.lunch-title-block{margin:4px auto 28px;padding:18px 12px 20px}
+  #lunch .lunch-title-kicker{font-size:10px;letter-spacing:.28em;gap:10px}
+  #lunch .lunch-title-kicker span{width:26px}
+  #lunch .section-head.lunch-title-block h2{font-size:25px;letter-spacing:.14em}
+  #lunch .section-head.lunch-title-block p{font-size:12px;letter-spacing:.04em}
+  #lunch .lunch-title-seal{right:4px;bottom:8px;font-size:9px}
+}
+
 .lunch-category-card{font:inherit;color:inherit;cursor:pointer;width:100%;border-radius:0}
 .lunch-category-card:hover{transform:translateY(-3px)}
 @media(max-width:600px){
@@ -490,6 +531,12 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 .drink-item-prices{display:none}
 @media(max-width:650px){.drink-menu-sections{grid-template-columns:1fr;gap:10px}.drink-menu-section{padding:12px}.drink-section-head h3{font-size:17px}.drink-section-thumb{width:68px;height:54px}}
 
+/* Lunch visibility fix: author nav display rules must not override the hidden attribute. */
+.nav a[hidden],
+#lunch-entry[hidden] {
+  display: none !important;
+}
+
 /* V64: mobile navigation usability and keyboard focus */
 @media(max-width:650px){
  .nav{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:8px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:8px 0 7px;overscroll-behavior-x:contain}
@@ -546,13 +593,451 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
  .featured-gyoza p{font-size:13px;margin-bottom:13px}
 }
 
+.limited-course-card{cursor:pointer}
+.limited-course-card:focus-visible{outline:3px solid #b78a45;outline-offset:3px}
+.limited-course-card:after{content:'内容を見る　＋';position:absolute;right:15px;bottom:12px;color:#842820;font-size:12px;letter-spacing:.08em}
+.limited-course-modal{display:none;position:fixed;inset:0;z-index:1400;background:rgba(20,13,10,.82);padding:22px 14px;overflow-y:auto;align-items:flex-start;justify-content:center}
+.limited-course-modal.open{display:flex}
+.limited-course-modal-panel{width:min(96vw,900px);background:#fffaf1;border:1px solid #c8a15c;box-shadow:0 18px 60px rgba(0,0,0,.35);padding:22px;margin:auto}
+.limited-course-modal-head{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #e5d4b4;padding-bottom:12px}
+.limited-course-modal-head h3{margin:4px 0 0;color:#70251e;font-family:serif;font-size:24px}
+.limited-course-modal-close{background:#842820;color:#fff8eb;border:1px solid #c8a15c;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.limited-course-modal-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start;padding-top:18px}
+.limited-course-modal-copy{color:#60483a;line-height:1.9}
+.limited-course-modal-description{white-space:pre-wrap}
+.limited-course-modal-price{display:block;color:#a52d23;font-family:Georgia,serif;font-size:30px;margin:12px 0}
+.limited-course-modal-drink,.limited-course-modal-note,.limited-course-modal-period{white-space:pre-wrap}
+.limited-course-modal-period{background:#f5ead6;border-left:3px solid #c7a46b;padding:10px 12px;font-size:13px}
+.limited-course-modal-image{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;border:1px solid #e4d3b4}
+@media(max-width:700px){.limited-course-modal-panel{padding:16px}.limited-course-modal-body{grid-template-columns:1fr}.limited-course-modal-image{max-height:none}.limited-course-modal-head h3{font-size:20px}.limited-course-card:after{position:static;grid-column:1/-1;text-align:right;margin-top:8px}}
+
+.owner-panel{display:none!important}\n
+.limited-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1060px;margin:0 auto 38px}
+.limited-course-heading{grid-column:1/-1;text-align:center;color:#842820;font-family:serif;font-size:25px;letter-spacing:.14em;margin:5px 0 3px;display:flex;align-items:center;justify-content:center;gap:16px}
+.limited-course-heading:before,.limited-course-heading:after{content:"";width:48px;height:1px;background:linear-gradient(90deg,transparent,#c7a46b)}
+.limited-course-heading:after{transform:scaleX(-1)}
+.limited-course-card{background:linear-gradient(145deg,#fffdf8 0%,#f8f1e6 100%);border:1px solid #d8bd8c;box-shadow:0 12px 30px rgba(77,56,35,.09);padding:15px;display:grid;grid-template-columns:minmax(120px,39%) 1fr;gap:18px;align-items:center;min-width:0;position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.limited-course-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(77,56,35,.14)}
+.limited-course-card img{width:100%;height:190px;object-fit:cover;object-position:center;border:1px solid #eadcc4;background:#f4eee3;display:block}
+.limited-course-card .limited-tag{display:inline-flex;align-items:center;background:#842820;color:#fff8eb;padding:5px 11px;font-size:10px;font-weight:700;letter-spacing:.15em;margin-bottom:9px}
+.limited-course-card h3{font-family:serif;color:#70251e;font-size:clamp(19px,2vw,23px);line-height:1.45;margin:0 0 8px}
+.limited-course-card p{font-size:13px;color:#6f5a46;line-height:1.85;margin:5px 0}
+.limited-course-card .limited-price{font-size:28px;line-height:1.25;color:#a52d23;font-weight:700;margin:10px 0}
+.limited-course-card .limited-period{font-size:12px;color:#765f48;background:#f2e8d8;border-left:2px solid #b68b53;padding:8px 10px;margin-top:11px;line-height:1.6}
+@media(max-width:760px){.limited-course-grid{grid-template-columns:1fr;gap:14px;max-width:560px}.limited-course-heading{font-size:22px}.limited-course-card{grid-template-columns:minmax(110px,36%) 1fr;padding:13px;gap:13px}.limited-course-card img{height:170px}}
+@media(max-width:480px){.limited-course-card{grid-template-columns:1fr;padding:12px}.limited-course-card img{height:clamp(170px,54vw,230px)}.limited-course-card h3{font-size:21px}.limited-course-card .limited-price{font-size:26px}}
+
+/* PC visual refinement: subtle Chinese-inspired texture, keeping mobile unchanged */
+@media (min-width:851px){
+  body{
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(ellipse at 4% 12%, rgba(183,138,69,.075) 0, rgba(183,138,69,0) 23%),
+      radial-gradient(ellipse at 96% 38%, rgba(82,108,91,.045) 0, rgba(82,108,91,0) 22%),
+      radial-gradient(circle at 12px 12px, rgba(167,47,39,.025) 1px, transparent 1.7px),
+      radial-gradient(circle at 36px 36px, rgba(183,138,69,.028) 1px, transparent 1.7px);
+    background-size:auto,auto,48px 48px,48px 48px;
+    background-attachment:fixed;
+  }
+  .menu-list-inner{
+    background-color:#fffaf1;
+    background-image:
+      radial-gradient(ellipse at 0% 0%, rgba(183,138,69,.11) 0, rgba(183,138,69,0) 26%),
+      radial-gradient(ellipse at 100% 100%, rgba(82,108,91,.065) 0, rgba(82,108,91,0) 24%),
+      linear-gradient(135deg, rgba(255,255,255,.55), rgba(247,239,224,.22));
+    background-attachment:local;
+  }
+}
+
+/* HOME PAGE: brand visual + restaurant introduction only. */
+body.home-page main > :not(#home):not(#concept):not(#access){display:none !important;}
+body.home-page #home .btn{display:none !important;}
+body.home-page footer{display:block !important;}
+body.home-page .mobile-quick-actions{display:none !important;}
+body.home-page .reservation-float{display:none !important;}
 </style>
+
+<style id="compact-access-refinement">
+#access.compact-access{padding:42px 0 46px;background:#f8f5ed}
+#access.compact-access .compact-access-grid{display:grid;grid-template-columns:1fr .9fr;gap:34px;align-items:center;max-width:1080px;margin:0 auto}
+#access.compact-access .compact-access-details{border-top:1px solid #e5ddd0}
+#access.compact-access .compact-access-row{display:grid;grid-template-columns:94px 1fr;gap:16px;align-items:center;padding:15px 2px;border-bottom:1px solid #e5ddd0;font-size:13px;line-height:1.8}
+#access.compact-access .compact-access-row>span:first-child{color:#8b8174;letter-spacing:.08em}
+#access.compact-access .compact-access-row a{width:fit-content}
+#access.compact-access .compact-map-panel{background:#fff;border:1px solid #e8e0d4;padding:7px}
+#access.compact-access .compact-map-panel iframe{display:block;width:100%;height:174px;border:0}
+#access.compact-access .compact-map-actions{display:flex;flex-wrap:wrap;gap:7px;padding:10px 3px 3px}
+#access.compact-access .compact-map-actions a{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #d8c8aa;color:#8b3930;font-size:11px;line-height:1.4}
+#access.compact-access .compact-map-actions a:hover{background:#8b3930;color:#fff}
+@media(max-width:700px){#access.compact-access{padding:30px 0}#access.compact-access .compact-access-grid{grid-template-columns:1fr;gap:20px}#access.compact-access .compact-access-row{grid-template-columns:76px 1fr;padding:12px 0;font-size:12px}#access.compact-access .compact-map-panel iframe{height:160px}}
+</style>
+
+
+<style id="hiryukaku-steamer-hero-v1">
+/* Brand hero refresh: bamboo steamer, dim sum and a restrained motion treatment. */
+body.home-page .hero{
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(24px,4vw,58px);
+  min-height:clamp(500px,48vw,640px);
+  padding-top:clamp(42px,5vw,72px);
+  padding-bottom:clamp(48px,5vw,76px);
+}
+body.home-page .hero-copy{max-width:560px}
+body.home-page .hero h1{letter-spacing:.11em;line-height:1.42}
+body.home-page .hero-dragon{
+  height:clamp(330px,39vw,500px);
+  border-radius:4px 42px 4px 4px;
+  overflow:hidden;
+  isolation:isolate;
+  background:#eee2cf;
+  box-shadow:0 24px 60px rgba(73,52,32,.14);
+}
+body.home-page .hero-dragon:before{
+  content:"";display:block;position:absolute;z-index:1;pointer-events:none;
+  top:3%;right:22%;width:36%;height:58%;border:0;border-radius:50%;
+  background:
+    radial-gradient(ellipse at 45% 78%,rgba(255,255,255,.36) 0,rgba(255,255,255,.16) 24%,transparent 62%),
+    radial-gradient(ellipse at 62% 48%,rgba(255,255,255,.24) 0,transparent 58%),
+    radial-gradient(ellipse at 30% 22%,rgba(255,255,255,.18) 0,transparent 60%);
+  filter:blur(11px);box-shadow:none;
+  animation:hiryukakuSteamDrift 7.5s ease-in-out infinite alternate;
+}
+body.home-page .hero-dragon:after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 32%,rgba(54,34,19,.08));
+  pointer-events:none;z-index:1;
+}
+body.home-page .hero-dragon img{
+  width:100%;height:100%;object-fit:cover;
+  mix-blend-mode:normal;filter:none;
+  animation:hiryukakuHeroBreath 22s ease-in-out infinite alternate;
+  transform-origin:58% 48%;
+}
+body.home-page .hero-stamp{z-index:2;right:5%;bottom:5%;background:rgba(251,246,236,.88)}
+@keyframes hiryukakuSteamDrift{
+  from{transform:translate3d(-4px,8px,0) scale(.96);opacity:.48}
+  to{transform:translate3d(7px,-13px,0) scale(1.06);opacity:.82}
+}
+@keyframes hiryukakuHeroBreath{
+  from{transform:scale(1.015) translate3d(0,0,0)}
+  to{transform:scale(1.075) translate3d(-1.1%,.4%,0)}
+}
+@media(max-width:850px){
+  body.home-page .hero{min-height:500px;gap:22px}
+  body.home-page .hero-dragon{height:350px}
+}
+@media(max-width:650px){
+  body.home-page .hero{grid-template-columns:1fr;min-height:0;padding:30px 0 42px;gap:8px}
+  body.home-page .hero-dragon{grid-row:1;height:clamp(230px,66vw,310px);border-radius:3px 28px 3px 3px}
+  body.home-page .hero-copy{padding:16px 0 0}
+  body.home-page .hero h1{font-size:clamp(34px,8vw,42px)}
+  body.home-page .hero-stamp{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.home-page .hero-dragon img{animation:none}\n  body.home-page .hero-dragon:before{animation:none;opacity:.5}
+}
+</style>
+
+
+<style id="hiryukaku-cinematic-chef-hero-v2">
+/* Full-width cinematic chef scene: muted, looping, and text-readable. */
+body.home-page .hero{
+  display:block;position:relative;width:100%;max-width:none;
+  min-height:clamp(560px,52vw,700px);padding:0;
+  overflow:hidden;isolation:isolate;background:#2c211a;
+}
+body.home-page .hero:before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,
+    rgba(251,246,236,.96) 0%,rgba(251,246,236,.91) 24%,
+    rgba(251,246,236,.68) 43%,rgba(251,246,236,.22) 68%,
+    rgba(35,24,17,.12) 100%);
+}
+body.home-page .hero:after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(0deg,rgba(28,19,13,.18),transparent 30%,rgba(255,250,241,.08));
+  opacity:1;
+}
+body.home-page .hero-copy{
+  position:relative;z-index:3;width:min(1160px,91%);max-width:1160px;
+  min-height:inherit;margin:0 auto;padding:clamp(65px,8vw,112px) 0;
+  display:flex;flex-direction:column;justify-content:center;
+}
+body.home-page .hero h1{max-width:620px;text-shadow:0 1px 14px rgba(255,250,241,.28)}
+body.home-page .hero p{max-width:510px}
+body.home-page .hero-dragon{
+  position:absolute;z-index:0;inset:0;width:100%;height:100%;
+  border-radius:0;overflow:hidden;background:#2c211a;box-shadow:none;
+}
+body.home-page .hero-dragon:before{display:none}
+body.home-page .hero-dragon img{display:none}
+body.home-page .hero-video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 54%;display:block;
+}
+body.home-page .hero-stamp{z-index:3;right:5%;bottom:8%;color:#fffaf1;
+  border-color:rgba(255,250,241,.78);background:rgba(55,37,25,.32);
+  text-shadow:0 1px 8px rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+@media(max-width:850px){
+  body.home-page .hero{min-height:570px}
+  body.home-page .hero-copy{padding:74px 0}
+  body.home-page .hero-video{object-position:58% center}
+}
+@media(max-width:650px){
+  body.home-page .hero{display:block;min-height:560px;padding:0}
+  body.home-page .hero-copy{width:88%;min-height:560px;padding:64px 0 90px;text-align:left}
+  body.home-page .hero h1{font-size:clamp(34px,8vw,42px);line-height:1.48}
+  body.home-page .hero p{font-size:13px;line-height:2.05}
+  body.home-page .hero-video{object-position:61% center}
+  body.home-page .hero:before{background:linear-gradient(90deg,rgba(251,246,236,.94),rgba(251,246,236,.78) 47%,rgba(251,246,236,.30) 100%)}
+  body.home-page .hero-stamp{right:5%;bottom:5%;font-size:12px;padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){body.home-page .hero-video{visibility:hidden}}
+</style>
+
+<style id="hiryukaku-cool-neutral-home-v1">
+/* Cooler, quieter home palette: pearl grey, soft stone and restrained vermilion. */
+body.home-page{background:#f3f5f4;color:#343a39}
+body.home-page header{background:rgba(249,250,248,.96);border-bottom:1px solid #dfe4e1}
+body.home-page .hero{background:#dfe4e2}
+body.home-page .hero-video{filter:saturate(.72) contrast(.96) brightness(.94)}
+body.home-page .hero:before{
+  background:linear-gradient(90deg,
+    rgba(242,245,243,.94) 0%,rgba(242,245,243,.87) 24%,
+    rgba(242,245,243,.60) 43%,rgba(242,245,243,.15) 68%,
+    rgba(25,34,32,.16) 100%);
+}
+body.home-page .hero:after{
+  background:linear-gradient(0deg,rgba(20,29,27,.16),transparent 34%,rgba(235,240,237,.10));
+}
+body.home-page .hero h1{color:#873b35;text-shadow:0 1px 12px rgba(245,247,245,.25)}
+body.home-page .hero p{color:#686f6c}
+body.home-page #access.compact-access{padding:34px 0 38px;background:#eef1ef;border-top:1px solid #dce2df}
+body.home-page #access.compact-access .compact-access-grid{grid-template-columns:minmax(0,1fr) minmax(260px,.58fr);gap:clamp(24px,4vw,48px);max-width:1040px}
+body.home-page #access.compact-access .compact-access-details{border-top-color:#d6ddda}
+body.home-page #access.compact-access .compact-access-row{border-bottom-color:#d6ddda;color:#4e5653}
+body.home-page #access.compact-access .compact-access-row>span:first-child{color:#7d8782}
+body.home-page #access.compact-access .compact-access-row a{color:#8a4540}
+body.home-page #access.compact-access .compact-map-panel{max-width:370px;margin-left:auto;background:#f5f7f6;border:1px solid #d8dfdc;padding:5px}
+body.home-page #access.compact-access .compact-map-panel iframe{height:118px;filter:grayscale(.82) saturate(.48) contrast(.92) brightness(.92)}
+body.home-page #access.compact-access .compact-map-actions{gap:6px;padding:8px 2px 2px}
+body.home-page #access.compact-access .compact-map-actions a{padding:6px 8px;border-color:#cbd4d0;color:#7e4641;background:#f7f8f7;font-size:10px}
+body.home-page #access.compact-access .compact-map-actions a:hover{background:#7e4641;color:#fff}
+body.home-page footer{background:#e8edeb;border-top:1px solid #d6ddda;color:#59615e}
+body.home-page footer .footbrand{color:#4b5350}
+@media(max-width:700px){
+  body.home-page #access.compact-access{padding:26px 0 30px}
+  body.home-page #access.compact-access .compact-access-grid{grid-template-columns:1fr;gap:16px}
+  body.home-page #access.compact-access .compact-map-panel{max-width:100%;margin:0}
+  body.home-page #access.compact-access .compact-map-panel iframe{height:112px}
+}
+</style>
+
+<style id="hiryukaku-graphite-balanced-v4">
+/* Balanced graphite palette: cinematic, but not overly dark. */
+body.home-page{background:#dfe3e1;color:#303735}
+body.home-page header{background:rgba(222,227,224,.97);border-bottom:1px solid rgba(111,124,117,.28);box-shadow:0 5px 22px rgba(20,29,26,.08)}
+body.home-page .hero{background:#59625e}
+body.home-page .hero-video{filter:saturate(.82) contrast(1.02) brightness(.99)}
+body.home-page .hero:before{background:linear-gradient(90deg,rgba(224,229,226,.90) 0%,rgba(218,224,220,.78) 25%,rgba(197,207,201,.43) 45%,rgba(45,55,50,.12) 72%,rgba(22,29,26,.30) 100%)}
+body.home-page .hero:after{background:linear-gradient(0deg,rgba(20,28,25,.22),transparent 38%,rgba(232,237,233,.08))}
+body.home-page .hero h1{color:#873b35;text-shadow:0 1px 14px rgba(238,241,238,.28)}
+body.home-page .hero p{color:#505a55}
+body.home-page #access.compact-access{padding:27px 0 31px;background:#cfd6d2;border-top:1px solid #b9c3bd}
+body.home-page #access.compact-access .compact-access-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:clamp(24px,4vw,54px);align-items:center;max-width:1120px;margin:0 auto}
+body.home-page #access.compact-access .compact-access-details{border-top:1px solid #aeb9b2}
+body.home-page #access.compact-access .compact-access-row{grid-template-columns:78px minmax(0,1fr);gap:12px;padding:11px 2px;border-bottom:1px solid #aeb9b2;color:#39423e;font-size:12px;line-height:1.75}
+body.home-page #access.compact-access .compact-access-row>span:first-child{color:#66716b}
+body.home-page #access.compact-access .compact-access-row a{color:#783e39;text-decoration-color:rgba(120,62,57,.48)}
+body.home-page .home-reservation{padding:17px 18px 18px;background:rgba(235,239,236,.68);border:1px solid rgba(128,142,133,.48);box-shadow:0 12px 30px rgba(34,45,39,.07)}
+body.home-page .home-reservation-heading{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+body.home-page .home-reservation-heading>span{font-size:9px;letter-spacing:.22em;color:#8a7560}
+body.home-page .home-reservation-heading h2{margin:0;color:#333d38;font-size:16px;font-weight:500;letter-spacing:.08em}
+body.home-page .home-reservation-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.home-page .home-reservation-links a{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:12px 11px;border:1px solid #aeb9b2;background:rgba(248,250,248,.58);color:#35403a;text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
+body.home-page .home-reservation-links a:hover{background:#e8eeea;border-color:#8c9a91;transform:translateY(-2px)}
+body.home-page .home-reservation-links small{font-size:8px;letter-spacing:.1em;color:#7a827d;white-space:nowrap}
+body.home-page .home-reservation-links strong{font-size:13px;font-weight:600;letter-spacing:.03em;white-space:nowrap}
+body.home-page .home-reservation-links strong span{float:right;color:#8b5148}
+body.home-page .home-reservation-links .home-reserve-phone{background:#35423c;border-color:#35423c;color:#f1f3ef}
+body.home-page .home-reservation-links .home-reserve-phone small{color:#c6d0c9}
+body.home-page footer{background:#c6cfca;border-top:1px solid #aeb9b2;color:#4e5a54}
+body.home-page footer .footbrand{color:#36413b}
+@media(max-width:760px){body.home-page #access.compact-access{padding:22px 0 25px}body.home-page #access.compact-access .compact-access-grid{grid-template-columns:1fr;gap:17px}body.home-page .home-reservation{padding:14px}body.home-page .home-reservation-links{gap:6px}body.home-page .home-reservation-links a{padding:11px 8px}body.home-page .home-reservation-links strong{font-size:12px}}
+@media(max-width:430px){body.home-page .home-reservation-links{grid-template-columns:1fr}body.home-page .home-reservation-links a{min-height:54px}body.home-page .home-reservation-links small{font-size:8px}}
+</style>
+
+<style id="hiryukaku-sazenka-inspired-v5">
+/* Editorial, cinematic direction inspired by Sazenka's restraint; original Hiryukaku identity retained. */
+:root{--h5-stone:#e5e7e4;--h5-stone-deep:#d9ddda;--h5-ink:#303936;--h5-muted:#68716c;--h5-line:#c8cfca;--h5-red:#8e3934;--h5-gold:#a58a61}
+body.home-page{background:var(--h5-stone);color:var(--h5-ink);letter-spacing:.045em}
+body.home-page header{background:rgba(232,235,232,.94);border-bottom:1px solid rgba(105,117,109,.22);box-shadow:0 3px 18px rgba(27,36,31,.055);backdrop-filter:blur(16px)}
+body.home-page .topline{height:2px;background:linear-gradient(90deg,#813c37 0 12%,#b5a17e 12% 13%,#d7ddd8 13% 87%,#b5a17e 87% 88%,#813c37 88%)}
+body.home-page .head{height:78px}
+body.home-page .brand{color:#303936;font-size:22px;letter-spacing:.08em}
+body.home-page .brand small{color:#78817b;letter-spacing:.24em}
+body.home-page .nav{gap:clamp(15px,2.1vw,28px);font-size:12px;letter-spacing:.09em}
+body.home-page .nav a{color:#46504a;transition:color .2s}
+body.home-page .nav a:hover{color:var(--h5-red)}
+body.home-page .lang{border-color:#aeb8b1}
+body.home-page .lang button{color:#4a544e}
+body.home-page .lang button.active{background:#46534c;color:#f4f5f2}
+body.home-page .hero{
+  width:100%;max-width:none;min-height:clamp(620px,calc(100svh - 80px),900px);height:calc(100svh - 80px);
+  padding:0;display:block;position:relative;overflow:hidden;isolation:isolate;background:#303a35;
+}
+body.home-page .hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(18,27,23,.68) 0%,rgba(24,33,29,.46) 31%,rgba(27,34,30,.12) 65%,rgba(22,29,25,.08) 100%)}
+body.home-page .hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(15,22,19,.52) 0%,rgba(15,22,19,.10) 27%,transparent 62%),linear-gradient(180deg,rgba(12,18,16,.16),transparent 22%)}
+body.home-page .hero-copy{width:min(1240px,88%);max-width:1240px;min-height:100%;margin:0 auto;padding:clamp(80px,11vh,132px) 0 clamp(76px,10vh,118px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+body.home-page .hero-copy .kicker{color:rgba(238,239,233,.82);font:10px/1.8 Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;margin-bottom:15px}
+body.home-page .hero h1{max-width:720px;margin:0 0 18px;color:#f2f1e9;font-size:clamp(40px,5.3vw,72px);font-weight:500;line-height:1.32;letter-spacing:.13em;text-shadow:0 2px 22px rgba(0,0,0,.24)}
+body.home-page .hero h1 span{color:inherit}
+body.home-page .hero h1 span:first-child{color:#fff}
+body.home-page .hero p{max-width:530px;margin:0;color:rgba(244,244,237,.82);font-size:13px;line-height:2.25;letter-spacing:.08em;text-shadow:0 1px 12px rgba(0,0,0,.2)}
+body.home-page .hero-dragon{position:absolute;inset:0;z-index:0;width:100%;height:100%;border-radius:0;background:#303a35;box-shadow:none;overflow:hidden}
+body.home-page .hero-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:brightness(.91) saturate(.88) contrast(1.04);transform:scale(1.015)}
+body.home-page .hero-stamp{display:none}
+body.home-page .home-story{display:block;padding:clamp(76px,10vw,132px) 24px clamp(78px,10vw,138px);background:#e5e7e4;border-top:1px solid #d3d8d4;border-bottom:1px solid #d3d8d4;text-align:center}
+body.home-page .home-story:before{display:none}
+body.home-page .home-story-inner{max-width:760px;margin:0 auto}
+body.home-page .home-story-eyebrow{display:block;margin-bottom:25px;color:#8a7760;font:10px/1.5 Arial,sans-serif;letter-spacing:.32em}
+body.home-page .home-story h2{margin:0 0 24px;color:#343d38;font-size:clamp(25px,3vw,37px);font-weight:400;line-height:1.9;letter-spacing:.13em}
+body.home-page .home-story p{max-width:680px;margin:0 auto;color:#68716c;font-size:13px;line-height:2.5;letter-spacing:.06em}
+body.home-page .home-story-rule{display:block;width:42px;height:1px;margin:31px auto 18px;background:#a58a61}
+body.home-page .home-story-signature{color:#6e7771;font-size:12px;letter-spacing:.22em}
+body.home-page #access.compact-access{padding:30px 0 34px;background:#d9ddda;border-top:0}
+body.home-page #access.compact-access .compact-access-grid{max-width:1080px;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:clamp(24px,4vw,54px)}
+body.home-page #access.compact-access .compact-access-details{border-top:1px solid #bfc7c1}
+body.home-page #access.compact-access .compact-access-row{border-bottom:1px solid #bfc7c1;color:#424c46;font-size:12px;padding:12px 2px}
+body.home-page #access.compact-access .compact-access-row>span:first-child{color:#7a847d}
+body.home-page #access.compact-access .compact-access-row a{color:#82443e}
+body.home-page .home-reservation{background:rgba(235,238,235,.78);border:1px solid #c0c9c2;box-shadow:0 8px 24px rgba(37,47,41,.045);padding:16px 17px}
+body.home-page .home-reservation-heading h2{color:#354039;font-size:15px;letter-spacing:.1em}
+body.home-page .home-reservation-heading>span{color:#8b7962}
+body.home-page .home-reservation-links a{background:rgba(248,249,247,.7);border-color:#c3ccc5;color:#39443d}
+body.home-page .home-reservation-links a:hover{background:#e7ebe7;border-color:#9eaaa1}
+body.home-page .home-reservation-links .home-reserve-phone{background:#46534c;border-color:#46534c;color:#f3f4ef}
+body.home-page .home-reservation-links .home-reserve-phone small{color:#d2d9d3}
+body.home-page footer{background:#cbd2cd;border-top:1px solid #b9c3bc;color:#56615a}
+body.home-page footer .footbrand{color:#364139}
+@media(max-width:850px){body.home-page .hero{min-height:650px;height:78svh}body.home-page .hero-copy{width:88%;padding-bottom:80px}body.home-page .hero h1{font-size:clamp(38px,6.8vw,58px)}}
+@media(max-width:700px){body.home-page .head{height:auto;min-height:72px;gap:12px}body.home-page .brand{font-size:17px}body.home-page .seal-logo{width:54px;height:54px;flex-basis:54px}body.home-page .nav{gap:11px;font-size:10px}body.home-page .lang button{padding:7px 8px;font-size:10px}body.home-page .hero{height:76svh;min-height:560px}body.home-page .hero-copy{width:86%;padding:70px 0 68px}body.home-page .hero h1{font-size:clamp(34px,8.5vw,46px);line-height:1.48;letter-spacing:.09em}body.home-page .hero p{font-size:12px;line-height:2.15;max-width:92%}body.home-page .hero:before{background:linear-gradient(90deg,rgba(18,27,23,.62),rgba(24,33,29,.30) 62%,rgba(27,34,30,.12))}body.home-page #access.compact-access{padding:22px 0 25px}body.home-page #access.compact-access .compact-access-grid{grid-template-columns:1fr;gap:16px}body.home-page .home-story{padding:65px 22px 72px}body.home-page .home-story h2{font-size:25px}body.home-page .home-story p{font-size:12px;line-height:2.35}}
+@media(max-width:430px){body.home-page .nav{gap:8px;font-size:9px}body.home-page .brand small{font-size:8px}body.home-page .lang button{padding:6px 6px}body.home-page .home-reservation-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}body.home-page .home-reservation-links a{padding:10px 6px}body.home-page .home-reservation-links strong{font-size:10px;white-space:normal}body.home-page .home-reservation-links small{font-size:7px;white-space:normal}}
+@media(prefers-reduced-motion:reduce){body.home-page .hero-video{transform:none}}
+</style>
+
+
+<style id="hiryukaku-seamless-cinematic-home-v6">
+/* V6 / Scheme C: one continuous cinematic composition from hero to story and access. */
+body.home-page{background:#252d2a;color:#e8ece8;overflow-x:hidden}
+body.home-page .topline{display:none!important}
+body.home-page header{position:fixed;inset:0 0 auto;z-index:1200;height:auto;background:linear-gradient(180deg,rgba(13,20,17,.58),rgba(13,20,17,.20) 72%,transparent);border:0;box-shadow:none;backdrop-filter:none;transition:background .35s ease,backdrop-filter .35s ease,box-shadow .35s ease}
+body.home-page header .head{height:88px;max-width:var(--wrap,1160px);margin:0 auto}
+body.home-page header .brand{color:#f3f2eb;text-shadow:0 1px 12px rgba(0,0,0,.36)}
+body.home-page header .brand small{color:rgba(242,242,234,.76)}
+body.home-page header .seal-logo{filter:drop-shadow(0 2px 8px rgba(0,0,0,.32))}
+body.home-page header .nav a{color:rgba(247,247,240,.94);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+body.home-page header .nav a:hover{color:#e0c99e}
+body.home-page header .nav a:after{background:#d2bd91}
+body.home-page header .lang{border-color:rgba(237,235,222,.62);background:rgba(18,27,23,.20)}
+body.home-page header .lang button{color:#f1f1e9}
+body.home-page header .lang button.active{background:rgba(218,222,215,.22);color:#fff;border-radius:20px}
+body.home-page header.is-scrolled{background:rgba(34,43,39,.91);border-bottom:1px solid rgba(208,194,158,.18);box-shadow:0 8px 26px rgba(0,0,0,.16);backdrop-filter:blur(16px)}
+body.home-page header.is-scrolled .head{height:72px}
+body.home-page .hero{width:100%;max-width:none;min-height:100svh;height:100svh;padding:0;margin:0;display:block;position:relative;overflow:hidden;background:#28312d;isolation:isolate}
+body.home-page .hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(17,25,21,.66) 0%,rgba(17,25,21,.42) 34%,rgba(17,25,21,.12) 68%,rgba(17,25,21,.20) 100%)}
+body.home-page .hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,16,13,.30) 0%,transparent 24%,transparent 58%,rgba(25,33,29,.28) 78%,#252d2a 100%)}
+body.home-page .hero-copy{position:relative;z-index:3;width:min(1160px,88%);max-width:1160px;min-height:100svh;margin:0 auto;padding:clamp(120px,16vh,180px) 0 clamp(110px,14vh,150px);display:flex;flex-direction:column;justify-content:center}
+body.home-page .hero .kicker{color:#d8c6a1;text-shadow:0 1px 10px rgba(0,0,0,.5);letter-spacing:.24em}
+body.home-page .hero h1{color:#f4f1e8;max-width:640px;font-size:clamp(44px,6.1vw,82px);line-height:1.32;letter-spacing:.12em;text-shadow:0 3px 24px rgba(0,0,0,.48)}
+body.home-page .hero h1 span{color:inherit}
+body.home-page .hero p{color:rgba(244,242,233,.88);max-width:510px;font-size:clamp(13px,1.15vw,16px);line-height:2.2;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+body.home-page .hero-dragon{position:absolute;z-index:0;inset:0;width:100%;height:100%;border-radius:0;overflow:hidden;background:#28312d;box-shadow:none}
+body.home-page .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;filter:saturate(.82) contrast(1.05) brightness(.88)}
+body.home-page .hero-stamp{z-index:3;right:5.5%;bottom:15%;color:#f4f0e5;border-color:rgba(238,229,205,.72);background:rgba(22,31,26,.24);backdrop-filter:blur(5px);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+/* Story emerges from the final shadow of the hero, without a hard section break. */
+body.home-page #concept.home-story{position:relative;margin:0;padding:clamp(90px,12vw,160px) 24px clamp(90px,10vw,130px);background:linear-gradient(180deg,#252d2a 0%,#2b3430 45%,#303a35 100%);border:0;color:#e9ece6;overflow:hidden}
+body.home-page #concept.home-story:before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(180deg,#252d2a 0%,rgba(37,45,42,.72) 36%,transparent 100%);pointer-events:none}
+body.home-page #concept .home-story-inner{position:relative;z-index:1;max-width:780px;margin:0 auto;text-align:center}
+body.home-page #concept .home-story-eyebrow{color:#c4ad82;letter-spacing:.30em;font-size:10px}
+body.home-page #concept h2{color:#f0eee6;font-size:clamp(27px,3.3vw,42px);line-height:1.7;letter-spacing:.10em;font-weight:400;margin:24px 0}
+body.home-page #concept p{max-width:720px;margin:0 auto;color:#c4ccc6;font-size:14px;line-height:2.35;letter-spacing:.045em}
+body.home-page #concept .home-story-rule{display:block;width:52px;height:1px;margin:36px auto 20px;background:#b9a47d}
+body.home-page #concept .home-story-signature{color:#ded6c4;font-size:13px;letter-spacing:.25em}
+/* Practical information stays readable, but shares the same continuous stone palette. */
+body.home-page #access.compact-access{margin:0;padding:30px 24px 58px;background:linear-gradient(180deg,#303a35 0%,#303a35 60%,#28312d 100%);border:0;color:#e5e9e3}
+body.home-page #access.compact-access .compact-access-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.95fr);gap:clamp(28px,5vw,72px);max-width:1060px;margin:0 auto;align-items:center}
+body.home-page #access.compact-access .compact-access-details{border-top:1px solid rgba(205,196,171,.24)}
+body.home-page #access.compact-access .compact-access-row{grid-template-columns:86px minmax(0,1fr);gap:14px;padding:14px 2px;border-bottom:1px solid rgba(205,196,171,.20);color:#e1e6df;font-size:12px;line-height:1.9}
+body.home-page #access.compact-access .compact-access-row>span:first-child{color:#aeb9b1;letter-spacing:.12em}
+body.home-page #access.compact-access .compact-access-row a{color:#e0cba3;text-decoration-color:rgba(224,203,163,.45)}
+body.home-page .home-reservation{padding:20px 20px 21px;background:rgba(18,27,23,.25);border:1px solid rgba(202,187,151,.34);box-shadow:none}
+body.home-page .home-reservation-heading{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+body.home-page .home-reservation-heading>span{font-size:9px;letter-spacing:.24em;color:#c4ad82}
+body.home-page .home-reservation-heading h2{margin:0;color:#f0eee6;font-size:16px;font-weight:400;letter-spacing:.10em}
+body.home-page .home-reservation-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.home-page .home-reservation-links a{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:13px 10px;border:1px solid rgba(203,192,164,.34);background:rgba(236,238,229,.045);color:#f0eee6;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+body.home-page .home-reservation-links a:hover{background:rgba(224,203,163,.12);border-color:#c4ad82;transform:translateY(-2px)}
+body.home-page .home-reservation-links small{font-size:8px;letter-spacing:.10em;color:#b9c1ba;white-space:nowrap}
+body.home-page .home-reservation-links strong{font-size:13px;font-weight:500;letter-spacing:.03em;white-space:nowrap}
+body.home-page .home-reservation-links strong span{float:right;color:#d4bd91}
+body.home-page .home-reservation-links .home-reserve-phone{background:rgba(205,188,150,.13);border-color:rgba(205,188,150,.52);color:#f6f1e6}
+body.home-page .home-reservation-links .home-reserve-phone small{color:#d5c7a8}
+body.home-page footer{background:#222a26;border:0;border-top:1px solid rgba(205,190,154,.20);color:#9fa9a2;padding:38px 0 24px}
+body.home-page footer .footbrand{color:#e4e6df;font-size:21px}
+body.home-page footer .footbrand small{color:#aeb8b0}
+body.home-page footer .footnav a{color:#c2c9c3}
+body.home-page footer .copyright{color:#87928a}
+@media(max-width:850px){body.home-page header .head{height:78px}body.home-page .hero-copy{width:88%}body.home-page #access.compact-access .compact-access-grid{grid-template-columns:1fr;gap:22px;max-width:680px}}
+@media(max-width:650px){body.home-page header{background:linear-gradient(180deg,rgba(13,20,17,.76),rgba(13,20,17,.30) 78%,transparent)}body.home-page header .head{min-height:108px;height:auto;padding:8px 0 10px;align-content:center;row-gap:2px}body.home-page header .brand{font-size:17px}body.home-page header .seal-logo{width:48px;height:48px;flex-basis:48px}body.home-page header .nav{order:3;width:100%;padding:3px 0 0;gap:8px;overflow-x:auto;justify-content:flex-start}body.home-page header .nav a{min-height:30px;padding:5px 7px;border:0;background:transparent;color:#f2f1e9;font-size:10px}body.home-page header .lang button{padding:6px 8px;font-size:10px}body.home-page .hero,body.home-page .hero-copy{min-height:100svh;height:100svh}body.home-page .hero-copy{padding:160px 0 112px;width:86%}body.home-page .hero h1{font-size:clamp(34px,9vw,46px);line-height:1.42}body.home-page .hero p{max-width:340px;font-size:12px;line-height:2.05}body.home-page .hero-video{object-position:58% center}body.home-page .hero:before{background:linear-gradient(90deg,rgba(17,25,21,.68),rgba(17,25,21,.35) 58%,rgba(17,25,21,.12))}body.home-page .hero-stamp{right:5%;bottom:8%;font-size:11px;padding:7px 8px}body.home-page #concept.home-story{padding:78px 22px 76px}body.home-page #concept h2{font-size:25px}body.home-page #concept p{font-size:12px;line-height:2.2;text-align:left}body.home-page #access.compact-access{padding:22px 20px 38px}body.home-page #access.compact-access .compact-access-row{grid-template-columns:68px minmax(0,1fr);gap:10px;padding:12px 0;font-size:11px}body.home-page .home-reservation{padding:15px}body.home-page .home-reservation-links{grid-template-columns:1fr;gap:7px}body.home-page .home-reservation-links a{min-height:52px;padding:10px 12px}body.home-page .home-reservation-links strong{font-size:12px}body.home-page footer{padding:30px 0 20px}}
+@media(prefers-reduced-motion:reduce){body.home-page header{transition:none}body.home-page .home-reservation-links a{transition:none}}
+</style>
+
+  <link rel="stylesheet" href="global-design-system.css?v=1">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://majestic-conkies-33c66e.netlify.app/">
+<meta property="og:url" content="https://majestic-conkies-33c66e.netlify.app/">
+<meta property="og:image" content="https://majestic-conkies-33c66e.netlify.app/assets/chef-service-poster.jpg">
+<meta property="og:image:alt" content="餃子の市 飛龍閣の店内・料理イメージ">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="餃子の市 飛龍閣｜東新宿・新大久保の本格中華料理">
+<meta name="twitter:description" content="餃子の市 飛龍閣は、東京都新宿区大久保・東新宿エリアの中華料理店。焼き餃子、点心、麺・炒飯、海鮮料理、飲み放題付き宴会コースをお楽しみいただけます。">
+<meta name="twitter:image" content="https://majestic-conkies-33c66e.netlify.app/assets/chef-service-poster.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "@id": "https://majestic-conkies-33c66e.netlify.app/#restaurant",
+  "name": "餃子の市 飛龍閣",
+  "url": "https://majestic-conkies-33c66e.netlify.app/",
+  "image": "https://majestic-conkies-33c66e.netlify.app/assets/chef-service-poster.jpg",
+  "logo": "https://majestic-conkies-33c66e.netlify.app/assets/hiryukaku-seal-logo.png",
+  "telephone": "+81-3-5155-3638",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "大久保2丁目2番11号 ペリエ東新宿1階",
+    "addressLocality": "新宿区",
+    "addressRegion": "東京都",
+    "postalCode": "169-0072",
+    "addressCountry": "JP"
+  },
+  "servesCuisine": [
+    "中華料理",
+    "中国料理"
+  ],
+  "hasMenu": "https://majestic-conkies-33c66e.netlify.app/menu.html",
+  "acceptsReservations": true
+}
+</script>
 </head>
-<body>
+<body class="home-page">
 <div class="topline"></div>
 <header><div class="wrap head">
 <a class="brand" href="#home" aria-label="餃子の市 飛龍閣 ホーム"><img class="seal-logo" src="assets/hiryukaku-seal-logo.png" alt="餃子の市 飛龍閣の印章ロゴ"><span>餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></span></a>
-<nav class="nav" aria-label="Main navigation"><a href="#home" data-ja="ホーム" data-zh="首页">ホーム</a><a href="#concept" data-ja="お店のご紹介" data-zh="店铺介绍">お店のご紹介</a><a href="#lunch-entry" data-ja="ランチメニュー" data-zh="午餐菜单">ランチメニュー</a><a href="#menu" data-ja="お品書き" data-zh="菜单">お品書き</a><a href="#course" data-ja="コース・宴会" data-zh="套餐・宴会">コース・宴会</a><a href="#access" data-ja="店舗情報" data-zh="店铺信息" data-en="Access">店舗情報</a><a href="#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="course.html" data-ja="宴会・コース" data-zh="宴会・套餐" data-en="Courses &amp; Parties">宴会・コース</a><a href="#lunch-entry" data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="index.html#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
 <div class="lang" role="group" aria-label="Language selection"><button class="active" id="jaBtn" type="button" aria-label="日本語" aria-pressed="true">日本語</button><button id="zhBtn" type="button" aria-label="中文" aria-pressed="false">中文</button><button id="enBtn" type="button" aria-label="English" aria-pressed="false">EN</button></div>
 </div></header>
 <main>
@@ -560,9 +1045,18 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 <div class="hero-copy"><div class="kicker" data-ja="中華料理 · 東新宿・新大久保エリア" data-zh="中华料理 · 东新宿・新大久保地区">中華料理 · 東新宿・新大久保エリア</div>
 <h1><span>飛龍閣</span><br><span data-ja="本格中華を、" data-zh="地道中华料理，">本格中華を、</span><br><span data-ja="もっと身近に。" data-zh="就在身边。">もっと身近に。</span></h1>
 <p data-ja="香り立つ一皿、心ほどけるひととき。餃子や点心、麺料理から本格中華の一品まで、皆さまで楽しめる味わいをご用意しています。" data-zh="一道佳肴，一段惬意时光。从饺子、点心、面食到经典中华料理，为您和亲友准备丰富美味。">香り立つ一皿、心ほどけるひととき。餃子や点心、麺料理から本格中華の一品まで、皆さまで楽しめる味わいをご用意しています。</p>
-<a class="btn" href="#menu"><span data-ja="お料理を見る" data-zh="浏览菜品">お料理を見る</span>　→</a></div>
-<div class="hero-dragon"><img src="assets/golden-dragon.jpg" alt="金色の龍と中国伝統の雲をモチーフにした装飾"><div class="hero-stamp">中華の味わい</div></div>
 </div>
+<div class="hero-dragon" aria-hidden="true"><video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/chef-service-poster.jpg"><source src="assets/chef-service-hero.mp4" type="video/mp4"></video><div class="hero-stamp">中華の味わい</div></div>
+</div>
+<section class="section home-story" id="concept" aria-label="お店のご紹介">
+  <div class="home-story-inner">
+    <span class="home-story-eyebrow" data-ja="OUR PHILOSOPHY" data-zh="OUR PHILOSOPHY" data-en="OUR PHILOSOPHY">OUR PHILOSOPHY</span>
+    <h2 data-ja="中国の食文化を、<br>気軽に楽しめる一軒へ。" data-zh="让中华饮食文化，<br>成为日常中愉悦的一餐。" data-en="A welcoming place to<br>experience Chinese cuisine.">中国の食文化を、<br>気軽に楽しめる一軒へ。</h2>
+    <p data-ja="餃子の市 飛龍閣は、親しみやすい定番料理から本格的な中華の味わいまで、幅広いお料理をお届けします。素材と手仕事を大切に、一皿ずつ丁寧に。ご家族とのお食事にも、お仕事帰りのお集まりにも、心地よいひとときをお過ごしください。" data-zh="餃子の市 飛龍閣从亲切熟悉的经典料理到地道中华风味，为您准备丰富选择。珍视食材与手工，每一道菜都用心呈现。无论家庭聚餐，还是下班后的相聚，都欢迎您来享受轻松愉快的时光。" data-en="From familiar favorites to authentic Chinese flavors, Gyoza no Ichi Hiryukaku offers a generous selection prepared with care. We value good ingredients and thoughtful craftsmanship, one dish at a time. Join us for a family meal or a relaxed gathering after work.">餃子の市 飛龍閣は、親しみやすい定番料理から本格的な中華の味わいまで、幅広いお料理をお届けします。素材と手仕事を大切に、一皿ずつ丁寧に。ご家族とのお食事にも、お仕事帰りのお集まりにも、心地よいひとときをお過ごしください。</p>
+    <span class="home-story-rule" aria-hidden="true"></span>
+    <span class="home-story-signature">餃子の市　飛龍閣</span>
+  </div>
+</section>
 <section class="announcement-section" id="announcements" aria-label="お知らせ"><div class="wrap"><div class="announcement-box" id="announcementBox">
  <div class="announcement-label"><span data-ja="NEWS & EVENTS" data-zh="活动与通知" data-en="NEWS & EVENTS">NEWS & EVENTS</span><strong data-ja="お知らせ" data-zh="最新通知" data-en="News & Events">お知らせ</strong></div>
  <div class="announcement-content"><div class="announcement-date" id="announcementDate"></div><h2 class="announcement-title" id="announcementTitle">最新のお知らせ</h2><p class="announcement-message" id="announcementMessage">キャンペーン・季節限定メニュー・営業時間変更など、最新情報はこちらでご案内します。</p><a class="announcement-link" id="announcementLink" href="#" hidden></a></div>
@@ -571,9 +1065,9 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 <section class="home-highlights" aria-label="おすすめ情報">
  <div class="wrap">
   <div class="home-highlight-block popular-highlight">
-   <div class="home-highlight-heading"><div><span class="kicker">GUEST FAVORITES</span><h2 data-ja="人気メニュー" data-zh="人气菜品" data-en="Popular Dishes">人気メニュー</h2><p data-ja="飛龍閣のおすすめ料理をピックアップしました。" data-zh="为您精选飞龙阁推荐料理。" data-en="A selection of dishes to try at Hiryukaku.">飛龍閣のおすすめ料理をピックアップしました。</p></div><a class="highlight-more" href="#menu" data-ja="お品書きを見る →" data-zh="查看完整菜单 →" data-en="View full menu →">お品書きを見る →</a></div>
+   <div class="home-highlight-heading"><div><span class="kicker">GUEST FAVORITES</span><h2 data-ja="人気メニュー" data-zh="人气菜品" data-en="Popular Dishes">人気メニュー</h2><p data-ja="飛龍閣のおすすめ料理をピックアップしました。" data-zh="为您精选飞龙阁推荐料理。" data-en="A selection of dishes to try at Hiryukaku.">飛龍閣のおすすめ料理をピックアップしました。</p></div><a class="highlight-more" href="menu.html" data-ja="お品書きを見る →" data-zh="查看完整菜单 →" data-en="View full menu →">お品書きを見る →</a></div>
    <div class="featured-grid home-popular-grid">
-    <a class="featured featured-gyoza" href="#menu" aria-label="焼き餃子 六個入り・お品書きを見る">
+    <a class="featured featured-gyoza" href="menu.html" aria-label="焼き餃子 六個入り・お品書きを見る">
      <img src="assets/popular-yaki-gyoza.jpg" alt="香ばしい焼き目と手作りのひだが特徴の焼き餃子6個を一皿に盛り付けた写真">
      <div class="featured-gyoza-copy"><span class="gyoza-special-label" data-ja="HOUSE SPECIAL · 6 PIECES" data-zh="招牌推荐 · 一盘六只" data-en="HOUSE SPECIAL · 6 PIECES">HOUSE SPECIAL · 6 PIECES</span>
       <h3 data-ja="飛龍閣自慢の焼き餃子" data-zh="飞龙阁招牌煎饺" data-en="Hiryukaku Signature Gyoza">飛龍閣自慢の焼き餃子</h3>
@@ -581,103 +1075,74 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
       <strong class="gyoza-cta" data-ja="餃子のこだわりを味わう →" data-zh="品尝招牌煎饺 →" data-en="Discover our signature gyoza →">餃子のこだわりを味わう →</strong>
      </div>
     </a>
-    <a class="featured" href="#menu"><img src="assets/chinjao-rosu.jpg" alt="青椒肉絲"><div><span>HIGHLIGHT</span><h3 data-ja="青椒肉絲" data-zh="青椒肉丝" data-en="Pepper Steak">青椒肉絲</h3><p data-ja="野菜の食感と香ばしい味わい。" data-zh="蔬菜爽脆，香气浓郁。" data-en="Crisp vegetables with a savory stir-fry flavor.">野菜の食感と香ばしい味わい。</p></div></a>
-    <a class="featured" href="#menu"><img src="assets/yodare-chicken.jpg" alt="よだれ鶏"><div><span>HIGHLIGHT</span><h3 data-ja="よだれ鶏" data-zh="口水鸡" data-en="Sichuan Spicy Chicken">よだれ鶏</h3><p data-ja="香り豊かな特製だれで楽しむ一品。" data-zh="搭配香气浓郁特制酱汁的经典菜品。" data-en="A classic dish with our fragrant house sauce.">香り豊かな特製だれで楽しむ一品。</p></div></a>
-    <a class="featured" href="#menu"><img src="assets/ebi-chili.jpg" alt="エビチリ"><div><span>HIGHLIGHT</span><h3 data-ja="エビチリ" data-zh="干烧虾仁" data-en="Chili Shrimp">エビチリ</h3><p data-ja="ぷりぷりの海老を甘辛ソースで。" data-zh="弹嫩虾仁搭配酸甜微辣酱汁。" data-en="Juicy shrimp in a sweet and spicy sauce.">ぷりぷりの海老を甘辛ソースで。</p></div></a>
-    <a class="featured" href="#menu"><img src="assets/seafood-salad.jpg" alt="海鮮サラダ"><div><span>HIGHLIGHT</span><h3 data-ja="海鮮サラダ" data-zh="海鲜沙拉" data-en="Seafood Salad">海鮮サラダ</h3><p data-ja="彩り豊かな海鮮をさっぱりと。" data-zh="清爽享用丰富多彩的海鲜。" data-en="A refreshing mix of colorful seafood.">彩り豊かな海鮮をさっぱりと。</p></div></a>
-    <a class="featured" href="#menu"><img src="assets/seafood-okoge.jpg" alt="海鮮おこげ"><div><span>HIGHLIGHT</span><h3 data-ja="海鮮おこげ" data-zh="海鲜锅巴" data-en="Seafood Crispy Rice">海鮮おこげ</h3><p data-ja="香ばしいおこげに熱々の海鮮あん。" data-zh="香脆锅巴搭配热腾腾的海鲜芡汁。" data-en="Crispy rice topped with hot seafood sauce.">香ばしいおこげに熱々の海鮮あん。</p></div></a>
-    <a class="featured" href="#menu"><img src="assets/popular-tonkatsu.jpg" alt="とんかつ"><div><span>HIGHLIGHT</span><h3 data-ja="とんかつ" data-zh="炸猪排" data-en="Tonkatsu">とんかつ</h3><p data-ja="サクッと揚げた香ばしい一品。" data-zh="外酥里嫩、香气十足。" data-en="Crispy, golden-fried pork cutlet.">サクッと揚げた香ばしい一品。</p></div></a>
+    <a class="featured" href="menu.html"><img src="assets/chinjao-rosu.jpg" alt="青椒肉絲"><div><span>HIGHLIGHT</span><h3 data-ja="青椒肉絲" data-zh="青椒肉丝" data-en="Pepper Steak">青椒肉絲</h3><p data-ja="野菜の食感と香ばしい味わい。" data-zh="蔬菜爽脆，香气浓郁。" data-en="Crisp vegetables with a savory stir-fry flavor.">野菜の食感と香ばしい味わい。</p></div></a>
+    <a class="featured" href="menu.html"><img src="assets/yodare-chicken.jpg" alt="よだれ鶏"><div><span>HIGHLIGHT</span><h3 data-ja="よだれ鶏" data-zh="口水鸡" data-en="Sichuan Spicy Chicken">よだれ鶏</h3><p data-ja="香り豊かな特製だれで楽しむ一品。" data-zh="搭配香气浓郁特制酱汁的经典菜品。" data-en="A classic dish with our fragrant house sauce.">香り豊かな特製だれで楽しむ一品。</p></div></a>
+    <a class="featured" href="menu.html"><img src="assets/ebi-chili.jpg" alt="エビチリ"><div><span>HIGHLIGHT</span><h3 data-ja="エビチリ" data-zh="干烧虾仁" data-en="Chili Shrimp">エビチリ</h3><p data-ja="ぷりぷりの海老を甘辛ソースで。" data-zh="弹嫩虾仁搭配酸甜微辣酱汁。" data-en="Juicy shrimp in a sweet and spicy sauce.">ぷりぷりの海老を甘辛ソースで。</p></div></a>
    </div>
   </div>
  </div>
 </section>
-<section class="section" id="concept"><div class="wrap concept"><div class="concept-art" role="img" aria-label="蒸籠の小籠包、焼き餃子、海老料理などを並べた中華料理のイメージ写真"></div><div><div class="kicker">OUR STORY</div><h3 data-ja="中国の食文化を、<br>気軽に楽しめる一軒へ。" data-zh="让中华饮食文化，<br>成为日常的美好享受。">中国の食文化を、<br>気軽に楽しめる一軒へ。</h3><p data-ja="餃子の市 飛龍閣は、親しみやすい定番料理から本格的な中華の味わいまで、幅広いお料理を楽しめる中華料理店です。ご家族とのお食事にも、お仕事帰りのお集まりにも。皆さまのご来店を心よりお待ちしております。" data-zh="饺子之市 飞龙阁是一家提供丰富中华料理的餐厅，从亲切的经典菜品到地道风味一应俱全。无论家庭聚餐，还是下班后的朋友小聚，都欢迎光临。">餃子の市 飛龍閣は、親しみやすい定番料理から本格的な中華の味わいまで、幅広いお料理を楽しめる中華料理店です。ご家族とのお食事にも、お仕事帰りのお集まりにも。皆さまのご来店を心よりお待ちしております。</p></div></div></section>
+
 
 
 <section class="section lunch-overlay" id="lunch" aria-label="ランチメニュー"><div class="wrap"><button type="button" class="lunch-overlay-close" id="closeLunch">閉じる ✕</button>
-<div class="section-head"><div class="kicker">LUNCH TIME</div><h2 data-ja="ランチ定食" data-zh="午餐定食">ランチ定食</h2>
-<p data-ja="定番のランチ定食に加え、週2回入れ替わるおすすめメニューもお楽しみいただけます。" data-zh="除固定午餐定食外，还可享受每周更换两次的推荐菜品。">定番のランチ定食に加え、週2回入れ替わるおすすめメニューもお楽しみいただけます。</p></div>
+<div class="section-head lunch-title-block">
+<div class="lunch-title-kicker"><span></span><b>LUNCH TIME</b><span></span></div>
+<h2 data-ja="ランチのお品書き" data-zh="午间菜单" data-en="LUNCH MENU">ランチのお品書き</h2>
+<p data-ja="毎日の楽しみに、日替わりの味わいと定番のランチをご用意しました。" data-zh="为您的每日午餐，准备了每日精选与经典定食。" data-en="Discover our daily specials and beloved lunch favorites.">毎日の楽しみに、日替わりの味わいと定番のランチをご用意しました。</p>
+<div class="lunch-title-seal" aria-hidden="true">飛龍閣</div>
+</div>
 <div class="lunch-banner">
-<div class="lunch-label" data-ja="毎日・ランチタイム限定" data-zh="每日・午餐时段限定">毎日・ランチタイム限定</div>
-<strong data-ja="定食は 11:00〜15:00" data-zh="定食供应时间 11:00〜15:00">定食は 11:00〜15:00</strong>
-<div class="lunch-hours">11:00 – 15:00</div>
-<p data-ja="定食のご提供は毎日11:00〜15:00のみです。15:00以降は定食のご提供はございません。" data-zh="定食仅每日11:00至15:00供应。15:00以后不提供定食。">定食のご提供は毎日11:00〜15:00のみです。15:00以降は定食のご提供はございません。</p>
+<div class="lunch-banner-main">
+  <div class="lunch-time-block"><span class="lunch-label" data-ja="毎日・ランチタイム限定" data-zh="每日・午餐时段限定" data-en="DAILY LUNCH">毎日・ランチタイム限定</span><strong class="lunch-hours">11:00〜15:00</strong></div>
+  <div class="lunch-refill-block"><span class="refill-caption" data-ja="ランチ定食" data-zh="午餐定食" data-en="LUNCH SET">ランチ定食</span><strong data-ja="おかわり自由" data-zh="免费续添" data-en="FREE REFILLS">おかわり自由</strong></div>
 </div>
-<div class="rotation-heading"><h3 data-ja="定番ランチメニュー" data-zh="固定午餐菜单">定番ランチメニュー</h3>
-<p data-ja="こちらの2種類は固定メニューです。" data-zh="以下两张为固定菜单。">こちらの2種類は固定メニューです。</p></div>
-<div class="lunch-fixed-grid">
-<article class="lunch-fixed-card"><img id="fixedLunchDisplay1" src="assets/lunch-fixed-set-meals.webp" alt="飛龍閣 ランチ定食 固定メニュー"><h3 data-ja="ランチ定食" data-zh="午餐定食">ランチ定食</h3><p data-ja="炒め料理・揚げ物・丼物・餃子など" data-zh="炒菜、炸物、盖饭、煎饺等">炒め料理・揚げ物・丼物・餃子など</p></article>
-<article class="lunch-fixed-card"><img id="fixedLunchDisplay2" src="assets/lunch-fixed-noodles-friedrice.webp" alt="飛龍閣 炒飯・麺類 固定メニュー"><h3 data-ja="炒飯・麺類" data-zh="炒饭・面类">炒飯・麺類</h3><p data-ja="炒飯・焼きそば・ラーメン・追加ミニメニュー" data-zh="炒饭、炒面、拉面及加点迷你菜单">炒飯・焼きそば・ラーメン・追加ミニメニュー</p></article>
-</div>
-<details class="owner-panel" id="fixedLunchEditor" style="margin:24px auto;max-width:900px">
-<summary>店主用：固定ランチ画像を更新する</summary>
-<p class="owner-help">営業時間外でも編集できます。画像を選択してプレビューし、「この端末に保存」を押してください。保存した画像はこのブラウザに記憶され、次回以降の表示にも反映されます。別の端末・ブラウザには自動同期されません。</p>
-<div class="editor-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-<label class="editor-item">ランチ定食の画像<input type="file" accept="image/*" id="fixedLunchImage1"><img id="fixedLunchPreview1" alt="ランチ定食プレビュー" style="display:block;width:100%;margin-top:10px"></label>
-<label class="editor-item">炒飯・麺類の画像<input type="file" accept="image/*" id="fixedLunchImage2"><img id="fixedLunchPreview2" alt="炒飯・麺類プレビュー" style="display:block;width:100%;margin-top:10px"></label>
-</div>
-<div class="owner-actions"><button type="button" class="primary" id="saveFixedLunch">この端末に保存</button><button type="button" id="resetFixedLunch">元の画像に戻す</button></div>
-<p class="owner-status" id="fixedLunchStatus" aria-live="polite"></p>
-</details>
-<div class="rotation-wrap">
-<div class="rotation-heading"><h3 data-ja="週替わりおすすめメニュー" data-zh="每周更换推荐菜单">週替わりおすすめメニュー</h3>
-<p data-ja="週2回更新・1回につき6品。写真と料理名で、今週のおすすめをご紹介します。" data-zh="每周更新两次，每次更换6道菜。以菜品照片和日文名称展示本周推荐。">週2回更新・1回につき6品。写真と料理名で、今週のおすすめをご紹介します。</p></div>
-<div class="rotation-cards" id="rotationCards" aria-live="polite"></div>
-<details class="owner-panel">
+<div class="lunch-refill"><span data-ja="スープ・サラダ・ご飯・お漬物・季節のフルーツ・コーヒー・お茶" data-zh="汤・沙拉・米饭・日式腌菜・时令水果・咖啡・茶" data-en="Soup · Salad · Rice · Japanese Pickles · Seasonal Fruit · Coffee · Tea">スープ・サラダ・ご飯・お漬物・季節のフルーツ・コーヒー・お茶</span></div>
+</div><div class="rotation-heading"><h3 data-ja="日替わりメニュー" data-zh="每日更换菜单">日替わりメニュー</h3><p data-ja="その日のおすすめを6品ご紹介します。" data-zh="展示6道当日推荐菜品。">その日のおすすめを6品ご紹介します。</p></div><div aria-live="polite" class="rotation-cards" id="dailyCards"></div><details class="owner-panel">
 <summary data-ja="店主用：週替わりメニューを編集する" data-zh="店主操作：编辑每周更换菜单">店主用：週替わりメニューを編集する</summary>
 <p class="owner-help" data-ja="6品分の写真・日本語の料理名・価格を登録してください。写真は料理だけが写った画像を使用してください。メニュー表の写真しかない場合は、元画像を送っていただければ料理写真だけに切り抜き、料理名も画像に合わせて整えます。保存内容はこの端末・ブラウザに記憶されます。" data-zh="请登记6道菜的照片、日文名称和价格。请使用只包含菜品本身的照片。如果只有整张菜单图片，可以把原图发给我，我会裁切出纯菜品照片，并根据图片整理日文菜名。保存内容仅记忆在当前设备和浏览器中。">6品分の写真・日本語の料理名・価格を登録してください。写真は料理だけが写った画像を使用してください。メニュー表の写真しかない場合は、元画像を送っていただければ料理写真だけに切り抜き、料理名も画像に合わせて整えます。保存内容はこの端末・ブラウザに記憶されます。</p>
 <div class="editor-grid" id="editorGrid"></div>
-<div class="owner-actions"><button type="button" class="primary" id="saveRotation">保存する</button><button type="button" id="clearRotation">6品をクリア</button></div>
-<p class="owner-status" id="ownerStatus" aria-live="polite"></p>
-</details>
+<div class="owner-actions"><button class="primary" id="saveRotation" type="button">保存する</button><button id="clearRotation" type="button">6品をクリア</button></div>
+<p aria-live="polite" class="owner-status" id="ownerStatus"></p>
+</details><div class="rotation-heading"><h3 data-ja="定番ランチメニュー" data-zh="固定午餐菜单">定番ランチメニュー</h3>
+<p data-ja="こちらの2種類は固定メニューです。" data-zh="以下两张为固定菜单。">こちらの2種類は固定メニューです。</p></div><div class="lunch-fixed-grid">
+<article class="lunch-fixed-card"><img alt="飛龍閣 ランチ定食 固定メニュー" id="fixedLunchDisplay1" src="assets/lunch-fixed-set-meals.webp"/><h3 data-ja="ランチ定食" data-zh="午餐定食">ランチ定食</h3><p data-ja="炒め料理・揚げ物・丼物・餃子など" data-zh="炒菜、炸物、盖饭、煎饺等">炒め料理・揚げ物・丼物・餃子など</p></article>
+<article class="lunch-fixed-card"><img alt="飛龍閣 炒飯・麺類 固定メニュー" id="fixedLunchDisplay2" src="assets/lunch-fixed-noodles-friedrice.webp"/><h3 data-ja="炒飯・麺類" data-zh="炒饭・面类">炒飯・麺類</h3><p data-ja="炒飯・焼きそば・ラーメン・追加ミニメニュー" data-zh="炒饭、炒面、拉面及加点迷你菜单">炒飯・焼きそば・ラーメン・追加ミニメニュー</p></article>
+</div><details class="owner-panel" id="fixedLunchEditor" style="margin:24px auto;max-width:900px">
+<summary>店主用：固定ランチ画像を更新する</summary>
+<p class="owner-help">営業時間外でも編集できます。画像を選択してプレビューし、「この端末に保存」を押してください。保存した画像はこのブラウザに記憶され、次回以降の表示にも反映されます。別の端末・ブラウザには自動同期されません。</p>
+<div class="editor-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<label class="editor-item">ランチ定食の画像<input accept="image/*" id="fixedLunchImage1" type="file"/><img alt="ランチ定食プレビュー" id="fixedLunchPreview1" style="display:block;width:100%;margin-top:10px"/></label>
+<label class="editor-item">炒飯・麺類の画像<input accept="image/*" id="fixedLunchImage2" type="file"/><img alt="炒飯・麺類プレビュー" id="fixedLunchPreview2" style="display:block;width:100%;margin-top:10px"/></label>
 </div>
-</div></section>
+<div class="owner-actions"><button class="primary" id="saveFixedLunch" type="button">この端末に保存</button><button id="resetFixedLunch" type="button">元の画像に戻す</button></div>
+<p aria-live="polite" class="owner-status" id="fixedLunchStatus"></p>
+</details><div aria-hidden="true" hidden="" id="rotationCards"></div></div></section>
 
 <section class="section lunch-entry-section" id="lunch-entry">
 <div class="wrap">
  <div class="section-head">
   <div class="kicker">LUNCH TIME</div>
   <h2 data-ja="ランチメニュー" data-zh="午餐菜单">ランチメニュー</h2>
-  <p data-ja="毎日11:00〜15:00限定。定番メニューと週替わりのおすすめ6品をご用意しています。" data-zh="每日11:00至15:00供应。包含固定菜单及每周更换的6道推荐菜。">毎日11:00〜15:00限定。定番メニューと週替わりのおすすめ6品をご用意しています。</p>
+  <p data-ja="毎日11:00〜15:00限定。定番ランチメニューと日替わりメニューをご用意しています。" data-zh="每日11:00至15:00供应。包含固定菜单及每周更换的6道推荐菜。">毎日11:00〜15:00限定。定番ランチメニューと日替わりメニューをご用意しています。</p>
  </div>
  <div class="lunch-entry-card-wrap">
   <button type="button" class="category-card lunch-category-card lunch-entry-card" data-lunch-open>
    <span class="cat-mark">昼</span><h3>ランチメニュー</h3><p>Lunch Menu</p>
-   <small data-ja="固定メニュー・週替わり6品を見る →" data-zh="查看固定菜单及每周更换6道菜 →">固定メニュー・週替わり6品を見る →</small>
+   <small data-ja="日替わりメニュー・固定メニューを見る →" data-zh="查看每日更换菜单和固定午餐菜单 →">日替わりメニュー・固定メニューを見る →</small>
   </button>
  </div>
 </div>
 </section>
 
-<section class="section" id="menu"><div class="wrap">
-<div class="section-head"><div class="kicker">MENU CATEGORIES</div>
-<h2 data-ja="お品書き" data-zh="菜单分类">お品書き</h2>
-<p data-ja="お好みのカテゴリーをお選びください。画像を押すと、関連するメニュー全体をご覧いただけます。" data-zh="请选择想查看的菜品类别。点击图片可查看相关完整菜单。">お好みのカテゴリーをお選びください。画像を押すと、関連するメニュー全体をご覧いただけます。</p></div>
-<div class="category-grid">
-
-<a class="category-card" href="assets/sheet-appetizers.jpg" data-gallery="appetizers"><span class="cat-mark">前</span><h3>前菜</h3><p>Appetizers</p><small data-ja="前菜メニューを見る →" data-zh="查看前菜菜单 →">前菜メニューを見る →</small></a>
-<a class="category-card" href="assets/sheet-main-dishes.jpg" data-gallery="main"><span class="cat-mark">一</span><h3>一品料理</h3><p>Main Dishes</p><small data-ja="一品料理メニューを見る →" data-zh="查看单点料理菜单 →">一品料理メニューを見る →</small></a>
-<a class="category-card" href="assets/sheet-cold-dishes.jpg" data-gallery="cold"><span class="cat-mark">冷</span><h3>冷菜</h3><p>Cold Dishes</p><small data-ja="冷菜メニューを見る →" data-zh="查看凉菜菜单 →">冷菜メニューを見る →</small></a>
-<a class="category-card" href="#"  data-gallery="meat"><span class="cat-mark">肉</span><h3>肉類</h3><p>Meat Dishes</p><small data-ja="肉料理メニューを見る →" data-zh="查看肉类菜单 →">肉料理メニューを見る →</small></a>
-<a class="category-card" href="#"  data-gallery="seafood"><span class="cat-mark">海</span><h3>海鮮類</h3><p>Seafood</p><small data-ja="海鮮メニューを見る →" data-zh="查看海鲜菜单 →">海鮮メニューを見る →</small></a>
-<a class="category-card" href="assets/sheet-okoge-fried.jpg" data-gallery="okoge"><span class="cat-mark">鍋</span><h3>おこげ</h3><p>Okoge</p><small data-ja="おこげメニューを見る →" data-zh="查看锅巴菜单 →">おこげメニューを見る →</small></a>
-<a class="category-card" href="assets/sheet-okoge-fried.jpg" data-gallery="fried"><span class="cat-mark">揚</span><h3>揚げ物</h3><p>Deep Fried</p><small data-ja="揚げ物メニューを見る →" data-zh="查看炸物菜单 →">揚げ物メニューを見る →</small></a>
-<a class="category-card" href="assets/lunch-fixed-noodles-friedrice.webp" data-gallery="noodles"><span class="cat-mark">麺</span><h3>麵類</h3><p>Noodles</p><small data-ja="麺類メニューを見る →" data-zh="查看面食菜单 →">麺類メニューを見る →</small></a>
-<a class="category-card" href="#" data-gallery="rice"><span class="cat-mark">飯</span><h3>ご飯類</h3><p>Rice Dishes</p><small data-ja="ご飯類メニューを見る →" data-zh="查看饭类菜单 →">ご飯類メニューを見る →</small></a>
-<a class="category-card" href="#" data-gallery="soup"><span class="cat-mark">湯</span><h3>スープ・お粥</h3><p>Soup &amp; Congee</p><small>メニュー一覧を見る →</small></a>
-<a class="category-card" href="#" data-gallery="dessert"><span class="cat-mark">点</span><h3>点心・デザート</h3><p>Dim Sum & Dessert</p><small>メニュー一覧を見る →</small></a>
-<a class="category-card" href="assets/drink-menu-cover.webp" data-gallery="drinks"><span class="cat-mark">飲</span><h3>ドリンクメニュー</h3><p>Drinks</p><small>メニュー一覧を見る →</small></a>
-</div>
-
-</div></section>
-
 <section class="section course-section" id="course">
 <div class="wrap">
  <div class="section-head">
   <div class="kicker">COURSE & PARTY</div>
-  <h2 data-ja="飲み放題付き 中華コース" data-zh="含畅饮中华套餐">飲み放題付き 中華コース</h2>
-  <p data-ja="お料理は同じ内容。飲み放題の時間でお選びいただけます。" data-zh="两种方案的料理内容完全相同，只需根据畅饮时间选择。">お料理は同じ内容。飲み放題の時間でお選びいただけます。</p>
+  <h2 data-ja="コース・宴会" data-zh="套餐・宴会" data-en="Courses &amp; Parties">コース・宴会</h2>
+  <p data-ja="季節限定の特別コースから定番コースまでご用意しております。" data-zh="从期间限定特色套餐到经典套餐，满足不同聚餐需求。" data-en="Discover seasonal limited-time specials and our regular courses.">季節限定の特別コースから定番コースまでご用意しております。</p>
  </div>
+ <div id="limitedCourses" class="limited-course-grid" aria-live="polite"></div>
 
  <button type="button" class="course-feature" id="openCourseDetails" aria-haspopup="dialog">
   <span class="course-feature-kicker">飛龍閣 おすすめコース</span>
@@ -765,10 +1230,24 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
   </div>
  </div>
 </div></section>
-<section class="section" id="access"><div class="wrap"><div class="section-head"><div class="kicker">ACCESS & INFORMATION</div><h2 data-ja="店舗情報" data-zh="店铺信息">店舗情報</h2><p data-ja="皆さまのご来店を心よりお待ちしております。" data-zh="诚挚期待您的光临。">皆さまのご来店を心よりお待ちしております。</p></div>
-<div class="info-grid"><dl class="info-list"><div class="info-row"><dt data-ja="店名" data-zh="店名" data-en="Restaurant">店名</dt><dd>餃子の市 飛龍閣</dd></div><div class="info-row"><dt data-ja="住所" data-zh="地址" data-en="Address">住所</dt><dd><a class="address-link" href="https://www.google.com/maps/search/?api=1&query=餃子の市%20飛龍閣&query_place_id=ChIJo4OkYUeNGGARudIsrESWzqc" target="_blank" rel="noopener">〒169-0072 東京都新宿区大久保2丁目2-11<br>ペリエ東新宿 1階</a></dd></div><div class="info-row"><dt data-ja="電話番号" data-zh="电话" data-en="Phone">電話番号</dt><dd><a class="phone-link" href="tel:+81351553638">03-5155-3638</a></dd></div><div class="info-row"><dt data-ja="営業時間" data-zh="营业时间" data-en="Opening Hours">営業時間</dt><dd>11:00～15:00<br>17:00～23:00</dd></div><div class="info-row"><dt data-ja="定休日" data-zh="休息日" data-en="Closed">定休日</dt><dd data-ja="店舗へお問い合わせください" data-zh="请向店铺确认" data-en="Please contact the restaurant.">店舗へお問い合わせください</dd></div><div class="info-row"><dt data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</dt><dd><a class="phone-link" href="tel:+81351553638">03-5155-3638</a></dd></div></dl><div class="map-panel"><iframe title="餃子の市 飛龍閣 Google Maps" src="https://www.google.com/maps?q=place_id:ChIJo4OkYUeNGGARudIsrESWzqc&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><h3 class="reservation-actions-title" data-ja="ご予約・お問い合わせ" data-zh="预约与咨询" data-en="Reservations &amp; Inquiries">ご予約・お問い合わせ</h3><div class="map-actions" id="reservation-actions" aria-label="予約・お問い合わせ"><a href="https://www.google.com/maps/dir/?api=1&destination=餃子の市%20飛龍閣&destination_place_id=ChIJo4OkYUeNGGARudIsrESWzqc" target="_blank" rel="noopener noreferrer" data-ja="Googleマップで道順を見る" data-zh="在 Google 地图查看路线" data-en="Get directions on Google Maps">Googleマップで道順を見る</a><a href="tel:+81351553638" data-ja="電話で予約する" data-zh="电话预约" data-en="Book by phone">電話で予約する</a><a href="https://tabelog.com/tokyo/A1304/A130401/13287086/" target="_blank" rel="noopener noreferrer" data-ja="食べログから予約" data-zh="通过食べログ预约" data-en="Book via Tabelog">食べログから予約</a><a href="https://r.gnavi.co.jp/8wj22w2u0000/" target="_blank" rel="noopener noreferrer" data-ja="ぐるなびから予約" data-zh="通过 Gurunavi 预约" data-en="Book via Gurunavi">ぐるなびから予約</a></div></div></div></div></section>
+<section class="section compact-access" id="access"><div class="wrap">
+<div class="compact-access-grid">
+<div class="compact-access-details">
+<div class="compact-access-row"><span data-ja="住所" data-zh="地址" data-en="Address">住所</span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=餃子の市%20飛龍閣&amp;query_place_id=ChIJo4OkYUeNGGARudIsrESWzqc" target="_blank" rel="noopener noreferrer">〒169-0072 東京都新宿区大久保2丁目2番11号 ペリエ東新宿1階</a></div>
+<div class="compact-access-row"><span data-ja="営業時間" data-zh="营业时间" data-en="Hours">営業時間</span><span>11:00～15:00　/　17:00～23:00</span></div>
+<div class="compact-access-row"><span data-ja="電話" data-zh="电话" data-en="Phone">電話</span><a class="phone-link" href="tel:+81351553638">03-5155-3638</a></div>
+</div>
+<div class="home-reservation" id="reservation-actions">
+<div class="home-reservation-heading"><span data-ja="RESERVATION" data-zh="RESERVATION" data-en="RESERVATION">RESERVATION</span><h2 data-ja="ご予約・お問い合わせ" data-zh="预约与咨询" data-en="Reservations">ご予約・お問い合わせ</h2></div>
+<div class="home-reservation-links">
+<a class="home-reserve-phone" href="tel:+81351553638"><small data-ja="お電話でのご予約" data-zh="电话预约" data-en="By phone">お電話でのご予約</small><strong>03-5155-3638</strong></a>
+<a href="https://tabelog.com/tokyo/A1304/A130401/13287086/" target="_blank" rel="noopener noreferrer"><small>ONLINE RESERVATION</small><strong>食べログ <span>↗</span></strong></a>
+<a href="https://r.gnavi.co.jp/8wj22w2u0000/" target="_blank" rel="noopener noreferrer"><small>ONLINE RESERVATION</small><strong>ぐるなび <span>↗</span></strong></a>
+</div>
+</div>
+</div></div></section>
 </main>
-<footer><div class="wrap"><div class="footbrand">餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></div><nav class="footnav"><a href="#concept" data-ja="お店のご紹介" data-zh="店铺介绍">お店のご紹介</a><a href="#menu" data-ja="お品書き" data-zh="菜单">お品書き</a><a href="#course" data-ja="コース・宴会" data-zh="套餐・宴会">コース・宴会</a><a href="#access" data-ja="店舗情報" data-zh="店铺信息" data-en="Access">店舗情報</a><a href="#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav><div class="copyright">© 餃子の市 飛龍閣. All Rights Reserved.</div></div></footer>
+<footer><div class="wrap"><div class="footbrand">餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></div><nav class="footnav"><a href="index.html#access" data-ja="店舗情報" data-zh="店铺信息" data-en="Access">店舗情報</a><a href="menu.html" data-ja="お品書き" data-zh="菜单">お品書き</a><a href="course.html" data-ja="コース・宴会" data-zh="套餐・宴会">コース・宴会</a><a href="index.html#access" data-ja="店舗情報" data-zh="店铺信息" data-en="Access">店舗情報</a><a href="index.html#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav><div class="copyright">© 餃子の市 飛龍閣. All Rights Reserved.</div></div></footer>
 <script>
 const langButtons={ja:document.getElementById('jaBtn'),zh:document.getElementById('zhBtn'),en:document.getElementById('enBtn')};
 let currentLang='ja';
@@ -796,12 +1275,12 @@ const extra={
 '香り立つ一皿、心ほどけるひととき。餃子や点心、麺料理から本格中華の一品まで、皆さまで楽しめる味わいをご用意しています。':['Enjoy fragrant dishes and relaxing moments. From dumplings and dim sum to noodles and authentic Chinese specialties, there is something for everyone.','향긋한 요리와 편안한 시간을 즐겨보세요. 만두와 딤섬, 면 요리부터 정통 중화요리까지 다양하게 준비했습니다.'],
 'お料理を見る':['View Menu','메뉴 보기'],'中国の食文化を、<br>気軽に楽しめる一軒へ。':['Experience Chinese food culture<br>in a welcoming setting.','중국의 식문화를<br>편안하게 즐길 수 있는 공간.'],
 '餃子の市 飛龍閣は、親しみやすい定番料理から本格的な中華の味わいまで、幅広いお料理を楽しめる中華料理店です。ご家族とのお食事にも、お仕事帰りのお集まりにも。皆さまのご来店を心よりお待ちしております。':['Gyoza no Ichi Hiryukaku serves a wide range of Chinese dishes, from familiar favorites to authentic specialties. Join us for a family meal or a get-together after work. We look forward to welcoming you.','교자의 이치 히류카쿠는 친숙한 인기 메뉴부터 정통 중화요리까지 다양하게 즐길 수 있는 중화요리점입니다. 가족 식사나 퇴근 후 모임에 방문해 주세요. 여러분을 기다리겠습니다.'],
-'ランチ定食':['Lunch Sets','런치 정식'],'定番のランチ定食に加え、週2回入れ替わるおすすめメニューもお楽しみいただけます。':['Enjoy our regular lunch sets and recommended dishes, updated twice a week.','기본 런치 정식과 함께 일주일에 두 번 바뀌는 추천 메뉴도 즐겨보세요.'],
+'ランチ定食':['Lunch Sets','런치 정식'],'定番のランチ定食に加え、おすすめメニューと日替わりメニューもお楽しみいただけます。':['Enjoy our regular lunch sets and recommended dishes, updated twice a week.','기본 런치 정식과 함께 일주일에 두 번 바뀌는 추천 메뉴도 즐겨보세요.'],
 '毎日・ランチタイム限定':['Daily Lunch Special','매일 런치 시간 한정'],'定食は 11:00〜15:00':['Lunch sets: 11:00–15:00','정식 제공 시간: 11:00–15:00'],'定食のご提供は毎日11:00〜15:00のみです。15:00以降は定食のご提供はございません。':['Lunch sets are served daily from 11:00 to 15:00 only. Not available after 15:00.','정식은 매일 11:00~15:00에만 제공됩니다. 15:00 이후에는 제공되지 않습니다.'],
 '定番ランチメニュー':['Regular Lunch Menu','기본 런치 메뉴'],'こちらの2種類は固定メニューです。':['These two menus are available regularly.','아래 두 메뉴는 상시 메뉴입니다.'],'炒め料理・揚げ物・丼物・餃子など':['Stir-fries, fried dishes, rice bowls, dumplings, and more','볶음 요리, 튀김, 덮밥, 만두 등'],'炒飯・麺類':['Fried Rice & Noodles','볶음밥・면류'],'炒飯・焼きそば・ラーメン・追加ミニメニュー':['Fried rice, yakisoba, ramen, and mini sides','볶음밥, 야키소바, 라멘 및 추가 미니 메뉴'],
-'週替わりおすすめメニュー':['Weekly Specials','주간 추천 메뉴'],'週2回更新・1回につき6品。写真と料理名で、今週のおすすめをご紹介します。':['Updated twice a week, with six dishes each time. Explore this week’s recommendations through photos and dish names.','주 2회 업데이트되며 한 번에 6가지 메뉴를 소개합니다. 사진과 요리명으로 이번 주 추천 메뉴를 확인하세요.'],
+'おすすめメニュー':['Weekly Specials','주간 추천 메뉴'],'おすすめ料理3品。写真・料理名・価格をご紹介します。':['Updated twice a week, with six dishes each time. Explore this week’s recommendations through photos and dish names.','주 2회 업데이트되며 한 번에 6가지 메뉴를 소개합니다. 사진과 요리명으로 이번 주 추천 메뉴를 확인하세요.'],
 '店主用：週替わりメニューを編集する':['Owner: Edit Weekly Specials','점주용: 주간 추천 메뉴 편집'],'6品分の写真・日本語の料理名・価格を登録してください。写真は料理だけが写った画像を使用してください。メニュー表の写真しかない場合は、元画像を送っていただければ料理写真だけに切り抜き、料理名も画像に合わせて整えます。保存内容はこの端末・ブラウザに記憶されます。':['Enter a photo, Japanese dish name, and price for each of the six items. Use photos showing the dish only. Saved data is stored in this device and browser.','6개 메뉴의 사진, 일본어 요리명, 가격을 등록해 주세요. 음식만 나온 사진을 사용해 주세요. 저장된 내용은 이 기기와 브라우저에 보관됩니다.'],
-'毎日11:00〜15:00限定。定番メニューと週替わりのおすすめ6品をご用意しています。':['Daily, 11:00–15:00. Regular items plus six weekly specials.','매일 11:00~15:00. 기본 메뉴와 주간 추천 메뉴 6가지를 준비합니다.'],'固定メニュー・週替わり6品を見る →':['View regular menu & six weekly specials →','기본 메뉴 및 주간 추천 6종 보기 →'],
+'毎日11:00〜15:00限定。定番ランチメニューと日替わりメニューをご用意しています。':['Daily, 11:00–15:00. Regular items plus six weekly specials.','매일 11:00~15:00. 기본 메뉴와 주간 추천 메뉴 6가지를 준비합니다.'],'日替わりメニュー・固定メニューを見る →':['View regular menu & six weekly specials →','기본 메뉴 및 주간 추천 6종 보기 →'],
 'お好みのカテゴリーをお選びください。画像を押すと、関連するメニュー全体をご覧いただけます。':['Choose a category. Select an image to view the full menu for that category.','원하는 카테고리를 선택하세요. 이미지를 누르면 해당 메뉴 전체를 볼 수 있습니다.'],
 '前菜メニューを見る →':['View Appetizers →','전채 메뉴 보기 →'],'一品料理メニューを見る →':['View Main Dishes →','일품요리 메뉴 보기 →'],'冷菜メニューを見る →':['View Cold Dishes →','냉채 메뉴 보기 →'],'肉料理メニューを見る →':['View Meat Dishes →','육류 메뉴 보기 →'],'海鮮メニューを見る →':['View Seafood →','해산물 메뉴 보기 →'],'おこげメニューを見る →':['View Crispy Rice Dishes →','누룽지 메뉴 보기 →'],'揚げ物メニューを見る →':['View Fried Dishes →','튀김 메뉴 보기 →'],'ご飯類メニューを見る →':['View Rice Dishes →','밥류 메뉴 보기 →'],'麺類メニューを見る →':['View Noodles →','면류 메뉴 보기 →'],
 '飲み放題付き 中華コース':['Chinese Courses with Free-Flow Drinks','음료 무제한 포함 중화 코스'],'お料理は同じ内容。飲み放題の時間でお選びいただけます。':['The food menu is the same. Choose your preferred free-flow drink duration.','요리 구성은 동일하며 음료 무제한 시간을 선택하실 수 있습니다.'],
@@ -810,6 +1289,7 @@ const extra={
 const originalTextNodes=new WeakMap();
 function setLang(lang){
  currentLang=lang;window.currentLang=lang;
+ try{localStorage.setItem('hiryukaku_site_language',lang);}catch(e){}
  document.documentElement.lang=({ja:'ja',zh:'zh-CN',en:'en'})[lang];
  document.querySelectorAll('[data-ja]').forEach(el=>{const ja=el.dataset.ja; if(lang==='ja')el.innerHTML=ja;else if(lang==='zh')el.innerHTML=el.dataset.zh||ja;else if(el.dataset.en)el.innerHTML=el.dataset.en;else {const v=extra[ja];if(v)el.innerHTML=v[0];}});
  const replacements={'前菜':lang==='en'?'Appetizers':'前菜','一品料理':lang==='en'?'Main Dishes':'单点料理','冷菜':lang==='en'?'Cold Dishes':'凉菜','肉類':lang==='en'?'Meat':'肉类','海鮮類':lang==='en'?'Seafood':'海鲜类','おこげ':lang==='en'?'Crispy Rice':'锅巴','揚げ物':lang==='en'?'Fried Dishes':'炸物','ご飯類':lang==='en'?'Rice Dishes':'米饭类','麵類':lang==='en'?'Noodles':'面类','スープ・お粥':lang==='en'?'Soups & Congee':'汤・粥','点心・デザート':lang==='en'?'Dim Sum & Desserts':'点心・甜品','ドリンクメニュー':lang==='en'?'Drinks Menu':'饮品菜单','メニュー一覧を見る →':lang==='en'?'View Menu →':'查看菜单 →','閉じる ✕':lang==='en'?'Close ✕':'关闭 ✕','閉じる':lang==='en'?'Close':'关闭','料理内容を見る　＋':lang==='en'?'View Course Menu +':'查看套餐内容 +'};
@@ -819,6 +1299,7 @@ function setLang(lang){
  if(window.refreshDrinkMenuLanguage)window.refreshDrinkMenuLanguage();
 }
 Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setLang(k)));
+try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh','en'].includes(savedLang))setLang(savedLang);}catch(e){}
 </script>
 
 <script>
@@ -1055,21 +1536,28 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
  };
  const drinkTranslations = {"ドリンクメニュー": ["饮品菜单", "Drinks Menu"], "ビール": ["啤酒", "Beer"], "サワー・お茶割り": ["沙瓦・茶饮", "Sours & Tea Highballs"], "カクテル": ["鸡尾酒", "Cocktails"], "ウイスキー・ハイボール": ["威士忌・高球", "Whisky & Highballs"], "果実酒": ["果实酒", "Fruit Liqueurs"], "ワイン": ["葡萄酒", "Wine"], "日本酒": ["日本酒", "Japanese Sake"], "焼酎": ["烧酒", "Shochu"], "紹興酒": ["绍兴酒", "Shaoxing Wine"], "中国酒": ["中国酒", "Chinese Liquor"], "ソフトドリンク": ["软饮料", "Soft Drinks"], "ホットドリンク・その他": ["热饮・其他", "Hot Drinks & Others"], "通常サイズ ／ メガサイズ": ["普通杯 ／ Mega杯", "Regular ／ Mega Size"], "生ビール（中）": ["生啤酒（中）", "Draft Beer (Medium)"], "生ビール（大）": ["生啤酒（大）", "Draft Beer (Large)"], "青島ビール": ["青岛啤酒", "Tsingtao Beer"], "ノンアルコールビール": ["无酒精啤酒", "Non-alcoholic Beer"], "アサヒスーパードライ": ["朝日超爽啤酒", "Asahi Super Dry"], "こだわりレモンサワー": ["特制柠檬沙瓦", "Special Lemon Sour"], "レモンサワー": ["柠檬沙瓦", "Lemon Sour"], "カルピスサワー": ["可尔必思沙瓦", "Calpis Sour"], "青りんごサワー": ["青苹果沙瓦", "Green Apple Sour"], "梅サワー": ["梅子沙瓦", "Plum Sour"], "ゆずサワー": ["柚子沙瓦", "Yuzu Sour"], "巨峰サワー": ["巨峰葡萄沙瓦", "Kyoho Grape Sour"], "酎ハイ": ["烧酒嗨棒", "Shochu Highball"], "ウーロンハイ": ["乌龙茶嗨棒", "Oolong Tea Highball"], "緑茶ハイ": ["绿茶嗨棒", "Green Tea Highball"], "ジャスミンハイ": ["茉莉花茶嗨棒", "Jasmine Tea Highball"], "トマトハイ": ["番茄嗨棒", "Tomato Highball"], "カシスオレンジ": ["黑加仑橙汁", "Cassis Orange"], "カシスソーダ": ["黑加仑苏打", "Cassis Soda"], "カシスウーロン": ["黑加仑乌龙", "Cassis Oolong"], "カシスグレープフルーツ": ["黑加仑西柚", "Cassis Grapefruit"], "ピーチオレンジ": ["蜜桃橙汁", "Peach Orange"], "ピーチソーダ": ["蜜桃苏打", "Peach Soda"], "ピーチウーロン": ["蜜桃乌龙", "Peach Oolong"], "ピーチグレープフルーツ": ["蜜桃西柚", "Peach Grapefruit"], "シャンディガフ": ["香蒂格夫啤酒鸡尾酒", "Shandy Gaff"], "角ハイボール": ["角瓶威士忌高球", "Kaku Whisky Highball"], "ハイボール": ["威士忌高球", "Whisky Highball"], "コーラハイボール": ["可乐威士忌高球", "Coke Highball"], "ジンジャーハイボール": ["姜汁威士忌高球", "Ginger Highball"], "ライチ酒": ["荔枝酒", "Lychee Liqueur"], "梅酒": ["梅酒", "Plum Wine"], "山楂酒": ["山楂酒", "Hawthorn Liqueur"], "林檎酒": ["苹果酒", "Apple Liqueur"], "杏露酒": ["杏露酒", "Apricot Liqueur"], "白ワイン（グラス）": ["白葡萄酒（杯）", "White Wine (Glass)"], "白ワイン（ボトル）": ["白葡萄酒（瓶）", "White Wine (Bottle)"], "赤ワイン（グラス）": ["红葡萄酒（杯）", "Red Wine (Glass)"], "赤ワイン（ボトル）": ["红葡萄酒（瓶）", "Red Wine (Bottle)"], "月桂冠（グラス）": ["月桂冠（杯）", "Gekkeikan (Glass)"], "月桂冠（1.8Lボトル）": ["月桂冠（1.8L瓶）", "Gekkeikan (1.8L Bottle)"], "菊正宗（グラス）": ["菊正宗（杯）", "Kiku-Masamune (Glass)"], "菊正宗（1.8Lボトル）": ["菊正宗（1.8L瓶）", "Kiku-Masamune (1.8L Bottle)"], "八海山（グラス）": ["八海山（杯）", "Hakkaisan (Glass)"], "八海山（1.8Lボトル）": ["八海山（1.8L瓶）", "Hakkaisan (1.8L Bottle)"], "松竹梅（グラス）": ["松竹梅（杯）", "Sho Chiku Bai (Glass)"], "松竹梅（1.8Lボトル）": ["松竹梅（1.8L瓶）", "Sho Chiku Bai (1.8L Bottle)"], "中身": ["烧酒续杯", "Shochu Refill"], "ホッピーセット": ["Hoppy套餐", "Hoppy Set"], "黒霧島（グラス）": ["黑雾岛（杯）", "Kurokirishima (Glass)"], "黒霧島（900mlボトル）": ["黑雾岛（900ml瓶）", "Kurokirishima (900ml Bottle)"], "黒霧島（1800mlボトル）": ["黑雾岛（1800ml瓶）", "Kurokirishima (1800ml Bottle)"], "鏡月（グラス）": ["镜月（杯）", "Kyogetsu (Glass)"], "鏡月（700mlボトル）": ["镜月（700ml瓶）", "Kyogetsu (700ml Bottle)"], "かのか麦（グラス）": ["Kのか麦烧酒（杯）", "Kanoka Barley Shochu (Glass)"], "かのか麦（700mlボトル）": ["Kのか麦烧酒（700ml瓶）", "Kanoka Barley Shochu (700ml Bottle)"], "真露（グラス）": ["真露（杯）", "Jinro (Glass)"], "真露（700mlボトル）": ["真露（700ml瓶）", "Jinro (700ml Bottle)"], "紹興酒5年（グラス）": ["绍兴酒5年（杯）", "Shaoxing Wine 5 Years (Glass)"], "紹興酒5年（640mlボトル）": ["绍兴酒5年（640ml瓶）", "Shaoxing Wine 5 Years (640ml Bottle)"], "紹興酒10年（グラス）": ["绍兴酒10年（杯）", "Shaoxing Wine 10 Years (Glass)"], "紹興酒10年（640mlボトル）": ["绍兴酒10年（640ml瓶）", "Shaoxing Wine 10 Years (640ml Bottle)"], "紹興酒18年（グラス）": ["绍兴酒18年（杯）", "Shaoxing Wine 18 Years (Glass)"], "紹興酒18年（500mlボトル）": ["绍兴酒18年（500ml瓶）", "Shaoxing Wine 18 Years (500ml Bottle)"], "かめだし紹興酒10年（グラス）": ["坛装绍兴酒10年（杯）", "Aged Shaoxing Wine 10 Years (Glass)"], "かめだし紹興酒10年（700mlボトル）": ["坛装绍兴酒10年（700ml瓶）", "Aged Shaoxing Wine 10 Years (700ml Bottle)"], "北京二鍋頭（56℃・グラス）": ["北京二锅头（56度・杯）", "Beijing Erguotou (56%, Glass)"], "北京二鍋頭（ボトル）": ["北京二锅头（瓶）", "Beijing Erguotou (Bottle)"], "老龍口（40℃・グラス）": ["老龙口（40度・杯）", "Laolongkou (40%, Glass)"], "老龍口（ボトル）": ["老龙口（瓶）", "Laolongkou (Bottle)"], "ジンジャーエール": ["姜汁汽水", "Ginger Ale"], "コカ・コーラ": ["可口可乐", "Coca-Cola"], "100％オレンジジュース": ["100%橙汁", "100% Orange Juice"], "100％グレープフルーツジュース": ["100%西柚汁", "100% Grapefruit Juice"], "カルピスソーダ": ["可尔必思苏打", "Calpis Soda"], "カルピスウォーター": ["可尔必思水饮", "Calpis Water"], "メロンソーダ": ["哈密瓜苏打", "Melon Soda"], "アップルジュース": ["苹果汁", "Apple Juice"], "トマトジュース": ["番茄汁", "Tomato Juice"], "ジャスミンティー": ["茉莉花茶", "Jasmine Tea"], "ウーロン茶": ["乌龙茶", "Oolong Tea"], "ポット入り烏龍茶（ホット）": ["壶装乌龙茶（热）", "Pot of Hot Oolong Tea"], "ポット入り龍井茶（ホット）": ["壶装龙井茶（热）", "Pot of Hot Longjing Tea"], "ポット入りジャスミン茶（ホット）": ["壶装茉莉花茶（热）", "Pot of Hot Jasmine Tea"], "氷（缶）": ["冰块（罐）", "Ice (Can)"], "干し梅": ["干梅", "Dried Plum"]};
  function translateDrink(text){if(currentLang==='ja')return text;const t=drinkTranslations[text];return t?t[currentLang==='zh'?0:1]:text;}
+ let remoteMenuReady=fetch('/menu-data.json?v='+Date.now()).then(r=>r.ok?r.json():null).then(remote=>{if(remote)Object.assign(data,remote);const cards=[...document.querySelectorAll('.category-card[data-gallery]')];cards.forEach(card=>{const key=card.dataset.gallery,cat=data[key];if(!cat)return;card.hidden=cat.visible===false;const h=card.querySelector('h3');if(h)h.textContent=(currentLang==='zh'&&cat.titleZh)||(currentLang==='en'&&cat.titleEn)||cat.title||h.textContent;
+  // Category cover is derived only from a real image belonging to that category. Legacy hard-coded CSS covers are deliberately disabled.
+  let cover='';if(key==='drinks'){const section=(cat.sections||[]).filter(x=>x.visible!==false&&x.image).slice().sort((a,b)=>(Number(a.sort)||0)-(Number(b.sort)||0))[0];if(section)cover='assets/'+String(section.image).replace(/^\/+|^assets\//g,'');}
+  else{const item=(cat.items||[]).filter(x=>x&&x[5]!==false&&typeof x[1]==='string'&&x[1].trim()).slice().sort((a,b)=>(Number(a[6])||0)-(Number(b[6])||0))[0];if(item)cover='assets/dishes/'+item[1].replace(/^\/+|^assets\/dishes\//g,'');}
+  const overlay='linear-gradient(180deg,transparent 0%,rgba(250,247,239,.02) 34%,#faf7ef 70%)';card.style.backgroundImage=cover?overlay+',url("/'+cover+'")':'linear-gradient(145deg,rgba(255,253,248,.98),rgba(239,242,234,.88))';card.dataset.cover=cover?'auto':'none';if(cover){const probe=new Image();probe.onerror=()=>{card.style.backgroundImage='linear-gradient(145deg,rgba(255,253,248,.98),rgba(239,242,234,.88))';card.dataset.cover='none'};probe.src='/'+cover;}
+ });const groups=new Map();cards.forEach(card=>{const parent=card.parentElement;if(!groups.has(parent))groups.set(parent,[]);groups.get(parent).push(card)});groups.forEach(list=>list.sort((a,b)=>(Number(data[a.dataset.gallery]?.sort)||999)-(Number(data[b.dataset.gallery]?.sort)||999)).forEach(card=>card.parentElement.appendChild(card)));}).catch(()=>{});
  function open(key){
   const d=data[key];if(!d)return;
-  title.textContent=(key==='drinks'?translateDrink(d.title):translateDish(d.title)) || (currentLang==='zh'?({'前菜':'前菜','一品料理':'单点料理','冷菜':'凉菜','肉類':'肉类','海鮮類':'海鲜类','おこげ':'锅巴','揚げ物':'炸物','ご飯類':'米饭类','麺類':'面类','スープ・お粥':'汤・粥'}[d.title]||d.title):(currentLang==='en'?({'前菜':'Appetizers','一品料理':'Main Dishes','冷菜':'Cold Dishes','肉類':'Meat','海鮮類':'Seafood','おこげ':'Crispy Rice','揚げ物':'Fried Dishes','ご飯類':'Rice Dishes','麺類':'Noodles','スープ・お粥':'Soups & Congee'}[d.title]||d.title):d.title));
+  title.textContent=(currentLang==='zh'&&d.titleZh)?d.titleZh:(currentLang==='en'&&d.titleEn)?d.titleEn:((key==='drinks'?translateDrink(d.title):translateDish(d.title)) || (currentLang==='zh'?({'前菜':'前菜','一品料理':'单点料理','冷菜':'凉菜','肉類':'肉类','海鮮類':'海鲜类','おこげ':'锅巴','揚げ物':'炸物','ご飯類':'米饭类','麺類':'面类','スープ・お粥':'汤・粥'}[d.title]||d.title):(currentLang==='en'?({'前菜':'Appetizers','一品料理':'Main Dishes','冷菜':'Cold Dishes','肉類':'Meat','海鮮類':'Seafood','おこげ':'Crispy Rice','揚げ物':'Fried Dishes','ご飯類':'Rice Dishes','麺類':'Noodles','スープ・お粥':'Soups & Congee'}[d.title]||d.title):d.title)));
   itemList.innerHTML='';itemList.classList.remove('drink-menu-sections');
   if(key==='drinks' && d.sections){
    itemList.classList.add('drink-menu-sections');
-   d.sections.forEach((section,idx)=>{
+   d.sections.filter(section=>section.visible!==false).slice().sort((a,b)=>(Number(a.sort)||0)-(Number(b.sort)||0)).forEach((section,idx)=>{
     const panel=document.createElement('section');panel.className='drink-menu-section';
     const head=document.createElement('div');head.className='drink-section-head';
-    head.innerHTML='<div class="drink-section-title">'+(section.image?'<img class="drink-section-thumb" src="assets/'+section.image+'" alt="'+section.title+'">':'')+'<div class="drink-section-title-copy"><h3>'+translateDrink(section.title)+'</h3><span>'+section.en+'</span></div></div>'+(section.note?'<small>'+translateDrink(section.note)+'</small>':'');
+    const sectionTitle=(currentLang==='zh'&&section.titleZh)?section.titleZh:(currentLang==='en'&&section.titleEn)?section.titleEn:translateDrink(section.title);
+    head.innerHTML='<div class="drink-section-title">'+(section.image?'<img class="drink-section-thumb" src="assets/'+section.image+'" alt="'+section.title+'">':'')+'<div class="drink-section-title-copy"><h3>'+sectionTitle+'</h3><span>'+section.en+'</span></div></div>'+(section.note?'<small>'+translateDrink(section.note)+'</small>':'');
     panel.appendChild(head);
     const grid=document.createElement('div');grid.className='drink-items-grid';
-    section.items.forEach(([name,price,mega])=>{
+    section.items.filter(it=>it[5]!==false).slice().sort((a,b)=>(Number(a[6])||0)-(Number(b[6])||0)).forEach(([name,price,mega,nameZh,nameEn])=>{
      const row=document.createElement('div');row.className='drink-item';
-     row.innerHTML='<span class="drink-item-name">'+translateDrink(name)+'</span>'; 
+     row.innerHTML='<span class="drink-item-name">'+((currentLang==='zh'&&nameZh)?nameZh:(currentLang==='en'&&nameEn)?nameEn:translateDrink(name))+'</span>'; 
      grid.appendChild(row);
     });
     panel.appendChild(grid);itemList.appendChild(panel);
@@ -1077,11 +1565,11 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
   }else if(!d.items.length){
    itemList.innerHTML='<p class="menu-empty">メニュー画像の準備ができ次第、掲載します。</p>';
   }else{
-   d.items.forEach(([name,file,price])=>{
+   d.items.filter(it=>it[5]!==false).slice().sort((a,b)=>(Number(a[6])||0)-(Number(b[6])||0)).forEach(([name,file,price,nameZh,nameEn])=>{
     const card=document.createElement('article');card.className='menu-photo-card';
-    const img=document.createElement('img');img.src='assets/dishes/'+file;img.alt=translateDish(name);img.loading='lazy';
-    const caption=document.createElement('h3');caption.textContent=translateDish(name);
-    card.append(img,caption);
+    const img=document.createElement('img');img.src=String(file||'').startsWith('assets/')?file:('assets/dishes/'+file);img.alt=translateDish(name);img.loading='lazy';
+    const caption=document.createElement('h3');caption.textContent=(currentLang==='zh'&&nameZh)?nameZh:(currentLang==='en'&&nameEn)?nameEn:translateDish(name);
+    card.append(img,caption);if(price){const p=document.createElement('p');p.className='menu-item-price';p.textContent=price;card.appendChild(p);}
     itemList.appendChild(card);
    });
   }
@@ -1115,40 +1603,7 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
 })();
 </script>
 
-<script>
-(function(){
- const panel=document.getElementById('lunch');
- if(!panel)return;
- const openers=document.querySelectorAll('[data-lunch-open]');
- const closer=document.getElementById('closeLunch');
- const entry=document.getElementById('lunch-entry');
- const navLinks=document.querySelectorAll('.nav a[href="#lunch-entry"]');
- // 表示時間は日本時間（JST）の毎日 00:00〜14:30。14:30ちょうどを含みます。
- function isLunchMenuVisible(){
-  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-  const hour=Number(parts.find(p=>p.type==='hour').value);
-  const minute=Number(parts.find(p=>p.type==='minute').value);
-  const total=hour*60+minute;
-  return total>=0 && total<=14*60+30;
- }
- function syncLunchVisibility(){
-  const visible=isLunchMenuVisible();
-  if(entry)entry.hidden=!visible;
-  navLinks.forEach(link=>{link.hidden=!visible;});
-  if(!visible && panel.classList.contains('open'))closeLunch();
- }
- function openLunch(){if(!isLunchMenuVisible())return;panel.classList.add('open');document.body.style.overflow='hidden';}
- function closeLunch(){panel.classList.remove('open');document.body.style.overflow='';}
- openers.forEach(el=>el.addEventListener('click',openLunch));
- closer.addEventListener('click',closeLunch);
- panel.addEventListener('click',e=>{if(e.target===panel)closeLunch();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeLunch();});
- syncLunchVisibility();
- // 页面跨过 14:30 时自动隐藏，无需重新加载。
- window.setInterval(syncLunchVisibility,15000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncLunchVisibility();});
-})();
-</script>
+
 
 
 <script>
@@ -1224,4 +1679,213 @@ Object.entries(langButtons).forEach(([k,b])=>b.addEventListener('click',()=>setL
   <a href="https://r.gnavi.co.jp/8wj22w2u0000/" target="_blank" rel="noopener noreferrer"><strong>ぐるなび</strong><span data-ja="予約する →" data-zh="立即预约 →" data-en="Book now →">予約する →</span></a>
  </div>
 </details>
+
+<style>
+/* 店主編集機能は独立管理画面へ移行 */
+#fixedLunchEditor, #lunch details.owner-panel { display:none !important; }
+</style>
+
+
+
+<script>
+(async function(){
+ const getLang=()=>document.querySelector('.lang button.active')?.id==='zhBtn'?'zh':document.querySelector('.lang button.active')?.id==='enBtn'?'en':'ja';
+ const text=(x,k)=>x?.[k]||x?.nameJa||'';
+ try{
+  const lunch=await fetch('/lunch-data.json?v='+Date.now()).then(r=>r.json());
+  const fixed=lunch.fixedImages||[];
+  fixed.forEach((src,i)=>{const im=document.getElementById('fixedLunchDisplay'+(i+1));if(im&&typeof src==='string')im.src='/'+src.replace(/^\/+/,'')});
+  const renderLunch=(id,items)=>{const root=document.getElementById(id);if(!root)return;root.innerHTML='';(items||[]).filter(x=>x&&x.visible!==false&&String(x.nameJa||'').trim()&&typeof x.image==='string'&&x.image.trim()).sort((a,b)=>(a.sort||0)-(b.sort||0)).forEach((x,i)=>{const c=document.createElement('article');c.className='rotation-card';if(x.image){const im=document.createElement('img');im.src='/'+String(x.image).replace(/^\/+/,'');im.alt=text(x,'nameJa');c.appendChild(im)}else{const ph=document.createElement('div');ph.className='rotation-placeholder';ph.textContent='おすすめ料理';c.appendChild(ph)}const h=document.createElement('h4');h.textContent=text(x,'name'+({ja:'Ja',zh:'Zh',en:'En'}[getLang()]));c.appendChild(h);if(x.price){const p=document.createElement('div');p.className='rotation-price';p.textContent=x.price+'円';c.appendChild(p)}root.appendChild(c)})};
+  renderLunch('rotationCards',lunch.recommended);renderLunch('dailyCards',lunch.daily);document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{renderLunch('rotationCards',lunch.recommended);renderLunch('dailyCards',lunch.daily)},0)));
+ }catch(e){console.warn('Lunch JSON could not be loaded',e)}
+ try{
+  const menu=await fetch('/menu-data.json?v='+Date.now()).then(r=>r.json());
+  document.querySelectorAll('.category-card[data-gallery]').forEach(card=>{const k=card.dataset.gallery,d=menu[k];if(d?.visible===false)card.hidden=true;else card.hidden=false;if(d?.title){const h=card.querySelector('h3');if(h)h.textContent=getLang()==='zh'?(d.titleZh||d.title):getLang()==='en'?(d.titleEn||d.title):d.title}if(d?.cover)card.style.backgroundImage='linear-gradient(180deg,transparent 0%,rgba(250,247,239,.02) 34%,#faf7ef 70%),url(\"/'+d.cover.replace(/^\/+/,'')+'\")'});
+ }catch(e){}
+ let courses;
+ async function applyCourses(){if(!courses)return;const lang=getLang(),field=(x,base)=>x[base+({ja:'Ja',zh:'Zh',en:'En'}[lang])]||x[base+'Ja']||'';const main=courses.items.find(x=>x.id==='main'),cho=courses.items.find(x=>x.id==='choinomi'),tabe=courses.items.find(x=>x.id==='tabe');
+  const limitedRoot=document.getElementById('limitedCourses');
+  if(limitedRoot){
+   limitedRoot.innerHTML='';
+   const now=new Date();
+   const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+   const active=(courses.items||[]).filter(x=>(x.type==='limited'||String(x.id||'').startsWith('limited-'))&&x.visible!==false&&x.periodStart&&x.periodEnd&&x.periodStart<=today&&today<=x.periodEnd).sort((a,b)=>(Number(a.sort)||0)-(Number(b.sort)||0));
+   if(active.length){
+    const heading=document.createElement('h3');heading.className='limited-course-heading';heading.textContent=lang==='zh'?'期间限定套餐':lang==='en'?'LIMITED-TIME COURSES':'期間限定コース';limitedRoot.append(heading);
+    active.forEach(x=>{
+     const card=document.createElement('article');card.className='limited-course-card';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-haspopup','dialog');card.dataset.limitedCourseId=String(x.id||'');
+     if(x.detailImage){const im=document.createElement('img');im.src='/'+String(x.detailImage).replace(/^\/+/, '');im.alt=field(x,'name');im.loading='lazy';im.onerror=()=>{im.remove()};card.append(im)}
+     const body=document.createElement('div');const tag=document.createElement('span');tag.className='limited-tag';tag.textContent=lang==='zh'?'期间限定':lang==='en'?'LIMITED TIME':'期間限定';body.append(tag);
+     const h=document.createElement('h3');h.textContent=field(x,'name');body.append(h);
+     const desc=document.createElement('p');desc.textContent=field(x,'description');if(desc.textContent)body.append(desc);
+     if(x.price){const price=document.createElement('div');price.className='limited-price';price.textContent=x.price;body.append(price)}
+     if(x.drinkIncluded){const drink=document.createElement('p');drink.textContent=lang==='zh'?'包含饮料／畅饮':lang==='en'?'Drinks included':'ドリンク付き';body.append(drink)}
+     const note=field(x,'note');if(note){const n=document.createElement('p');n.textContent=note;body.append(n)}
+     const formatDate=(value)=>{const parts=String(value||'').split('-').map(Number);if(parts.length!==3||parts.some(n=>!Number.isFinite(n)))return value||'';const [y,m,d]=parts;if(lang==='en')return new Date(y,m-1,d).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});if(lang==='zh')return `${y}年${m}月${d}日`;return `${y}年${m}月${d}日`};
+     const period=document.createElement('div');period.className='limited-period';period.textContent=(lang==='zh'?'活动期间：':lang==='en'?'Available: ':'開催期間：')+formatDate(x.periodStart)+' ～ '+formatDate(x.periodEnd);body.append(period);
+     card.append(body);limitedRoot.append(card);
+    });
+   }
+   // 期间限定套餐卡片可点击进入详情，交互方式与其他宴会套餐一致。
+   let limitedModal=document.getElementById('limitedCourseDetailsModal');
+   if(!limitedModal){
+    limitedModal=document.createElement('div');limitedModal.id='limitedCourseDetailsModal';limitedModal.className='limited-course-modal';limitedModal.setAttribute('role','dialog');limitedModal.setAttribute('aria-modal','true');limitedModal.setAttribute('aria-labelledby','limitedCourseModalTitle');
+    limitedModal.innerHTML='<div class="limited-course-modal-panel"><div class="limited-course-modal-head"><div><span class="kicker">LIMITED-TIME COURSE</span><h3 id="limitedCourseModalTitle"></h3></div><button type="button" class="limited-course-modal-close" aria-label="Close">閉じる ✕</button></div><div class="limited-course-modal-body"><div class="limited-course-modal-copy"><p class="limited-course-modal-description"></p><strong class="limited-course-modal-price"></strong><p class="limited-course-modal-drink"></p><p class="limited-course-modal-note"></p><p class="limited-course-modal-period"></p></div><img class="limited-course-modal-image" alt=""></div></div>';
+    document.body.append(limitedModal);
+   }
+   const closeLimitedModal=()=>{limitedModal.classList.remove('open');document.body.style.overflow='';};
+   const openLimitedModal=(x)=>{
+    const title=field(x,'name'),description=field(x,'description'),note=field(x,'note');
+    limitedModal.querySelector('#limitedCourseModalTitle').textContent=title;
+    limitedModal.querySelector('.limited-course-modal-description').textContent=description;
+    limitedModal.querySelector('.limited-course-modal-price').textContent=x.price||'';
+    limitedModal.querySelector('.limited-course-modal-drink').textContent=x.drinkIncluded?(lang==='zh'?'包含饮料／畅饮':lang==='en'?'Drinks included':'ドリンク付き'):'';
+    limitedModal.querySelector('.limited-course-modal-note').textContent=note;
+    const fmt=(v)=>{const a=String(v||'').split('-').map(Number);if(a.length!==3||a.some(n=>!Number.isFinite(n)))return v||'';if(lang==='en')return new Date(a[0],a[1]-1,a[2]).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});return lang==='zh'?`${a[0]}年${a[1]}月${a[2]}日`:`${a[0]}年${a[1]}月${a[2]}日`};
+    limitedModal.querySelector('.limited-course-modal-period').textContent=(lang==='zh'?'活动期间：':lang==='en'?'Available: ':'開催期間：')+fmt(x.periodStart)+' ～ '+fmt(x.periodEnd);
+    const detailImg=limitedModal.querySelector('.limited-course-modal-image');const imagePath=x.contentImage||x.detailImage||'';
+    if(imagePath){detailImg.src='/'+String(imagePath).replace(/^\/+/, '');detailImg.hidden=false;detailImg.alt=title;}else{detailImg.removeAttribute('src');detailImg.hidden=true;}
+    limitedModal.classList.add('open');document.body.style.overflow='hidden';
+   };
+   limitedRoot.onclick=(event)=>{const card=event.target.closest('.limited-course-card');if(!card)return;const x=active.find(item=>String(item.id||'')===card.dataset.limitedCourseId);if(x)openLimitedModal(x);};
+   limitedRoot.onkeydown=(event)=>{if((event.key==='Enter'||event.key===' ')&&event.target.closest('.limited-course-card')){event.preventDefault();const card=event.target.closest('.limited-course-card');const x=active.find(item=>String(item.id||'')===card.dataset.limitedCourseId);if(x)openLimitedModal(x);}};
+   limitedModal.querySelector('.limited-course-modal-close').onclick=closeLimitedModal;
+   limitedModal.onclick=(event)=>{if(event.target===limitedModal)closeLimitedModal();};
+   limitedModal.onkeydown=(event)=>{if(event.key==='Escape')closeLimitedModal();};
+   if(!window.__limitedCourseEscBound){document.addEventListener('keydown',(event)=>{const modal=document.getElementById('limitedCourseDetailsModal');if(event.key==='Escape'&&modal?.classList.contains('open')){modal.classList.remove('open');document.body.style.overflow='';}});window.__limitedCourseEscBound=true;}
+  }
+
+  if(main){const b=document.getElementById('openCourseDetails'),m=document.getElementById('courseDetailsModal');if(b){b.hidden=main.visible===false;b.querySelector('.course-feature-title').textContent=field(main,'name');b.querySelector('.course-feature-sub').textContent=field(main,'description');const plans=b.querySelectorAll('.course-plan');main.plans?.forEach((p,i)=>{if(plans[i]){plans[i].querySelector('.course-duration').textContent=field(p,'label');plans[i].querySelector('strong').innerHTML=(p.price||'').replace('円','<small>円</small>')}});const modalPlans=document.querySelectorAll('#courseDetailsModal .course-modal-plans>div');main.plans?.forEach((p,i)=>{if(modalPlans[i]){modalPlans[i].querySelector('b').textContent=field(p,'label');modalPlans[i].querySelector('strong').textContent=p.price||''}})}if(m){const h=m.querySelector('#courseModalTitle');if(h)h.textContent=field(main,'name');const im=m.querySelector('.course-detail-poster');if(im&&main.detailImage)im.src='/'+main.detailImage.replace(/^\/+/,'');const note=m.querySelector('.course-last-order');if(note)note.textContent=field(main,'note')}}
+  if(cho){const b=document.getElementById('openChoinomiDetails'),m=document.getElementById('choinomiDetailsModal');if(b){b.hidden=cho.visible===false;b.querySelector('strong').textContent=field(cho,'name');b.querySelector('.choinomi-description').textContent=field(cho,'description');b.querySelector('.choinomi-price').textContent=cho.price||'';const n=b.querySelector('.choinomi-note');if(n)n.textContent=field(cho,'note')}if(m){const h=m.querySelector('#choinomiModalTitle');if(h)h.textContent=field(cho,'name');m.querySelectorAll('.choinomi-posters img').forEach((im,i)=>{if(cho.detailImages?.[i])im.src='/'+cho.detailImages[i].replace(/^\/+/,'')})}}
+  if(tabe){const b=document.getElementById('openTabeNomihodaiDetails'),m=document.getElementById('tabeNomihodaiDetailsModal');if(b){b.hidden=tabe.visible===false;b.querySelector('strong').textContent=field(tabe,'name');b.querySelector('.all-you-can-stats').textContent=field(tabe,'description');b.querySelector('.all-you-can-price').textContent=tabe.price||'';const n=b.querySelector('.all-you-can-sub');if(n)n.textContent=field(tabe,'note')}if(m){const h=m.querySelector('#tabeNomihodaiModalTitle');if(h)h.textContent=field(tabe,'name');m.querySelectorAll('.tabe-nomihodai-posters img').forEach((im,i)=>{if(tabe.detailImages?.[i])im.src='/'+tabe.detailImages[i].replace(/^\/+/,'')})}}
+ }
+ try{courses=await fetch('/course-data.json?v='+Date.now()).then(r=>r.json());applyCourses();document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(applyCourses,0)))}catch(e){console.warn('Course JSON could not be loaded',e)}
+})();
+</script>
+
+
+<script>
+/* Homepage highlights are independently managed through home-data.json. */
+(function(){
+ const grid=document.querySelector('.home-popular-grid');if(!grid)return;
+ const lang=()=>document.querySelector('.lang button.active')?.id==='zhBtn'?'zh':document.querySelector('.lang button.active')?.id==='enBtn'?'en':'ja';
+ let data=null;
+ function render(){
+  if(!data)return;
+  grid.querySelectorAll('.featured:not(.featured-gyoza)').forEach(el=>el.remove());
+  (data.items||[]).filter(x=>x&&x.visible!==false&&x.nameJa&&x.image).slice().sort((a,b)=>(Number(a.sort)||0)-(Number(b.sort)||0)).forEach(x=>{
+   const a=document.createElement('a');a.className='featured';a.href='#menu';
+   const im=document.createElement('img');im.src='/'+String(x.image).replace(/^\/+/,'');im.alt=x.nameJa;a.append(im);
+   const body=document.createElement('div'),badge=document.createElement('span');badge.textContent='HIGHLIGHT';body.append(badge);
+   const suffix={ja:'Ja',zh:'Zh',en:'En'}[lang()];
+   const h=document.createElement('h3');h.textContent=x['name'+suffix]||x.nameJa;body.append(h);
+   const p=document.createElement('p');p.textContent=x['description'+suffix]||x.descriptionJa||'';body.append(p);
+   a.append(body);grid.append(a);
+  });
+ }
+ fetch('/home-data.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('not found');return r.json()}).then(v=>{data=v;render()}).catch(e=>console.warn('Homepage highlights use built-in fallback',e));
+ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(render,0)));
+})();
+</script>
+
+
+<script id="hiryukaku-header-scroll-state-v6">
+(()=>{const header=document.querySelector('body.home-page header');if(!header)return;const update=()=>header.classList.toggle('is-scrolled',window.scrollY>48);update();window.addEventListener('scroll',update,{passive:true});})();
+</script>
+
+
+
+
+<script id="hiryukaku-lunch-controller-final">
+(function () {
+  'use strict';
+  var panel = document.getElementById('lunch');
+  if (!panel) {
+    console.error('[Hiryukaku] Lunch panel #lunch was not found.');
+    return;
+  }
+  var testMode = new URLSearchParams(window.location.search).get('lunch-test') === '1';
+  var navLinks = document.querySelectorAll('.nav a[href="#lunch-entry"]');
+  var entry = document.getElementById('lunch-entry');
+  var openerButtons = document.querySelectorAll('[data-lunch-open]');
+  var closeButton = document.getElementById('closeLunch');
+  var previousOverflow = '';
+
+  function jstMinutes() {
+    var parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(new Date());
+    var h = Number(parts.find(function (p) { return p.type === 'hour'; }).value);
+    var m = Number(parts.find(function (p) { return p.type === 'minute'; }).value);
+    return h * 60 + m;
+  }
+  function isVisibleByTime() {
+    return testMode || jstMinutes() <= 14 * 60 + 30;
+  }
+  function openPanel() {
+    previousOverflow = document.body.style.overflow;
+    panel.classList.add('open');
+    panel.setAttribute('aria-hidden', 'false');
+    // Inline !important is intentional: it overrides legacy section/display rules.
+    panel.style.setProperty('display', 'block', 'important');
+    panel.style.setProperty('position', 'fixed', 'important');
+    panel.style.setProperty('inset', '0', 'important');
+    panel.style.setProperty('z-index', '2147483000', 'important');
+    panel.style.setProperty('visibility', 'visible', 'important');
+    panel.style.setProperty('opacity', '1', 'important');
+    panel.style.setProperty('pointer-events', 'auto', 'important');
+    panel.style.setProperty('overflow-y', 'auto', 'important');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePanel() {
+    panel.classList.remove('open');
+    panel.setAttribute('aria-hidden', 'true');
+    ['display','position','inset','z-index','visibility','opacity','pointer-events','overflow-y']
+      .forEach(function (name) { panel.style.removeProperty(name); });
+    document.body.style.overflow = previousOverflow;
+  }
+  function updateVisibility() {
+    var visible = isVisibleByTime();
+    if (entry) entry.hidden = !visible;
+    navLinks.forEach(function (a) { a.hidden = !visible; });
+    if (!visible && panel.classList.contains('open')) closePanel();
+  }
+
+  navLinks.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!isVisibleByTime()) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openPanel();
+    }, true);
+  });
+  openerButtons.forEach(function (button) {
+    button.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (isVisibleByTime()) openPanel();
+    }, true);
+  });
+  if (closeButton) closeButton.addEventListener('click', closePanel, true);
+  panel.addEventListener('click', function (e) {
+    if (e.target === panel) closePanel();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+  });
+
+  updateVisibility();
+  if (testMode) {
+    openPanel();
+    var badge = document.createElement('div');
+    badge.id = 'hiryukaku-lunch-test-badge';
+    badge.textContent = '午餐菜单测试模式 · 弹窗已强制打开';
+    badge.style.cssText = 'position:fixed!important;right:14px!important;bottom:14px!important;z-index:2147483647!important;padding:10px 15px!important;background:#263d32!important;color:#fff!important;border:2px solid #e2c58d!important;font: bold 13px/1.5 sans-serif!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;';
+    document.body.appendChild(badge);
+  }
+  window.setInterval(updateVisibility, 15000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) updateVisibility();
+  });
+})();
+</script>
 </body></html>

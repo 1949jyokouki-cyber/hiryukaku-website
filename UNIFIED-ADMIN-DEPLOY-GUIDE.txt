@@ -1,0 +1,38 @@
+飛龍閣｜统一管理后台升级包
+================================
+
+本次升级包含：
+1. 午餐菜单：固定图片2张、每周推荐3道、日替菜6道。推荐菜和日替菜独立管理。
+2. お品書き：保留原有12个分类和现有菜品数据；支持分类名称、封面、显示/隐藏，菜品名称（日/中/英）、图片路径/上传、价格、添加和删除。饮料保留分组结构。
+3. コース：管理官网现有的中华畅饮套餐、ちょい飲みセット、食べ饮み放题三个展示模块，支持三语名称/介绍、价格、详情图片、显示/隐藏。
+4. 单一登录入口、单一管理员密码；各模块分别读取和发布。
+5. 顾客端午餐菜单仍按日本时间 Asia/Tokyo 每天 00:00–14:30 显示。
+
+需要复制/新增的文件（覆盖同名文件）：
+- index.html
+- admin/index.html
+- netlify/functions/lunch-admin.js
+- lunch-data.json
+- 新增 menu-data.json
+- 新增 course-data.json
+
+netlify.toml 不需要改动。assets 原有图片全部保留。
+
+重要部署步骤：
+A. 先确认 GitHub Desktop 当前分支是 admin-test。不要切换到 main。
+B. 把上面六个文件复制到本地 hiryukaku-website 对应位置。
+C. 检查 GitHub Desktop 的 Changes，只确认变更文件后再填写摘要并 Commit to admin-test。
+D. Push origin 后等待 Netlify 的 admin-test Branch deploy 完成。
+E. 先访问 https://admin-test--majestic-conkies-33c66e.netlify.app/admin/ 测试登录、读取三个模块、图片上传、单模块发布和顾客端显示。
+F. 通过测试前，不要把 admin-test 合并或复制到 main，不要在正式站发布。
+
+Netlify 环境变量：
+必须保留 ADMIN_PASSWORD、SESSION_SECRET、GITHUB_TOKEN。
+还应确认 GITHUB_OWNER=1949jyokouki-cyber、GITHUB_REPO=hiryukaku-website、GITHUB_BRANCH=admin-test（若 GITHUB_BRANCH 未设置，函数会尝试使用 Netlify 的 BRANCH 环境变量）。
+请勿把任何密钥发给他人或放入网页代码。
+
+注意：
+- 本升级包没有修改 Netlify 环境变量，也没有访问或发布你的 Netlify 项目。
+- 本地语法检查已通过，但仍需在 admin-test 进行真实登录、GitHub API 写入和 Netlify 部署测试。
+- 每个模块发布会向当前配置的 GitHub 分支提交该模块 JSON 文件及本次上传图片。
+- 本次先保留官网原有静态菜单结构和样式；后台数据发布后，顾客端从 lunch-data.json、menu-data.json、course-data.json 读取管理内容。

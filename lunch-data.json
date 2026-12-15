@@ -1,0 +1,92 @@
+{
+  "fixedImages": [
+    "assets/lunch-fixed-set-meals.webp",
+    "assets/lunch-fixed-noodles-friedrice.webp"
+  ],
+  "recommended": [
+    {
+      "nameJa": "テスト料理",
+      "nameZh": "测试菜品",
+      "nameEn": "Test Dish",
+      "price": "100",
+      "image": "assets/admin-managed/lunch/1796731549753-1.jpg",
+      "visible": false,
+      "sort": 1
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": false,
+      "sort": 2
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": false,
+      "sort": 3
+    }
+  ],
+  "daily": [
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": false,
+      "sort": 1
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": false,
+      "sort": 2
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": false,
+      "sort": 3
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": false,
+      "sort": 4
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": false,
+      "sort": 5
+    },
+    {
+      "nameJa": "",
+      "nameZh": "",
+      "nameEn": "",
+      "price": "",
+      "image": "",
+      "visible": false,
+      "sort": 6
+    }
+  ],
+  "updatedAt": "2026-12-08T12:05:49.753Z"
+}
