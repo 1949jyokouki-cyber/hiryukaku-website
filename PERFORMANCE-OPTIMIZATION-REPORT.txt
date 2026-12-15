@@ -1,0 +1,29 @@
+飛龍閣 Website – PageSpeed Performance Optimization
+Version: V2.5 Performance Optimization
+
+Scope
+- Optimized static JPG/WebP image compression while keeping original file paths and dimensions wherever practical.
+- Optimized the small header seal logo while preserving transparency and PNG path.
+- Added WebP version of the Chinese garden background and updated the CSS references in index.html, menu.html and course.html.
+- Added native lazy loading and asynchronous image decoding to static content images. The brand seal remains eager-loaded.
+- Preserved the existing hero video and its playback behavior.
+- Included the previously issued V2.4 security headers/dependency patch and V2.4.1 login recovery function patch.
+
+Largest PageSpeed image items (before → after)
+- assets/popular-yaki-gyoza.jpg: about 2,642 KiB → 324 KiB
+- assets/ebi-chili.jpg: about 2,319 KiB → 261 KiB
+- assets/hiryukaku-seal-logo.png: about 445 KiB → 21 KiB
+- assets/dishes/meat-75.jpg: about 535 KiB → 289 KiB
+- assets/chinese-garden-eave.png is no longer requested by pages; the pages use assets/chinese-garden-eave.webp (about 101 KiB).
+
+Validation performed
+- All 202 static raster images passed image integrity verification.
+- All six JSON files parsed successfully.
+- Local HTML resource references checked successfully for index.html, menu.html, course.html, lunch.html and admin/index.html.
+- Netlify Function JavaScript syntax check passed.
+- admin/index.html, menu-data.json, home-data.json, course-data.json, lunch-data.json, announcements.json and netlify.toml were not changed from the supplied project baseline.
+
+Deployment / retest
+- Deploy this project to the existing admin-test branch/site first; do not change Netlify environment variables.
+- After deployment, rerun PageSpeed Insights for the mobile URLs of the home page, /menu.html and /course.html. Lab scores vary by run and cannot be guaranteed from local checks alone.
+- Confirm admin login, menu editing, image uploads, lunch publishing, course data and reservation links on the deployed preview before merging to main.
