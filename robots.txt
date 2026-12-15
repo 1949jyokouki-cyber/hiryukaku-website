@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
+Disallow: /.netlify/functions/
+
 Sitemap: https://majestic-conkies-33c66e.netlify.app/sitemap.xml
