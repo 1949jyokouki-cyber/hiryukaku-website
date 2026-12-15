@@ -724,26 +724,8 @@ body.course-page .lang button.active{background:#65796d;color:#fff;}
 <div class="topline"></div>
 <header><div class="wrap head">
 <a class="brand" href="index.html" aria-label="餃子の市 飛龍閣 ホーム"><img class="seal-logo" src="assets/hiryukaku-seal-logo.png" alt="餃子の市 飛龍閣の印章ロゴ"><span>餃子の市 飛龍閣<small>AUTHENTIC CHINESE DINING</small></span></a>
-<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="course.html" aria-current="page" data-ja="宴会・コース" data-zh="宴会・套餐" data-en="Courses &amp; Parties">宴会・コース</a><a href="index.html?open-lunch=1" data-lunch-nav data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="index.html#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
-<script id="lunch-nav-time-guard">
-(function(){
-  // どのページでも日本時間 00:00〜14:30 の間だけランチ入口を表示します。
-  var links=document.querySelectorAll('[data-lunch-nav]');
-  if(!links.length)return;
-  var testMode=new URLSearchParams(location.search).get('lunch-test')==='1';
-  function sync(){
-    var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-    var hour=Number(parts.find(function(x){return x.type==='hour';}).value);
-    var minute=Number(parts.find(function(x){return x.type==='minute';}).value);
-    var total=hour*60+minute;
-    var visible=testMode||(total>=0&&total<=14*60+30);
-    links.forEach(function(link){link.hidden=!visible;});
-  }
-  sync();
-  window.setInterval(sync,15000);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});
-})();
-</script>
+<nav class="nav" aria-label="Main navigation"><a href="index.html" data-ja="ホーム" data-zh="首页" data-en="Home">ホーム</a><a href="menu.html" data-ja="お品書き" data-zh="菜单" data-en="Menu">お品書き</a><a href="course.html" aria-current="page" data-ja="宴会・コース" data-zh="宴会・套餐" data-en="Courses &amp; Parties">宴会・コース</a><a href="lunch.html" data-lunch-nav data-ja="ランチメニュー" data-zh="午餐菜单" data-en="Lunch Menu">ランチメニュー</a><a href="index.html#reservation-actions" data-ja="ご予約" data-zh="预约" data-en="Reservations">ご予約</a></nav>
+
 <div class="lang" role="group" aria-label="Language selection"><button class="active" id="jaBtn" type="button" aria-label="日本語" aria-pressed="true">日本語</button><button id="zhBtn" type="button" aria-label="中文" aria-pressed="false">中文</button><button id="enBtn" type="button" aria-label="English" aria-pressed="false">EN</button></div>
 </div></header>
 <main>
@@ -761,41 +743,6 @@ body.course-page .lang button.active{background:#65796d;color:#fff;}
 
 <section class="section" id="concept"><div class="wrap concept"><div class="concept-art" role="img" aria-label="蒸籠の小籠包、焼き餃子、海老料理などを並べた中華料理のイメージ写真"></div><div><div class="kicker">OUR STORY</div><h3 data-ja="中国の食文化を、<br>気軽に楽しめる一軒へ。" data-zh="让中华饮食文化，<br>成为日常的美好享受。">中国の食文化を、<br>気軽に楽しめる一軒へ。</h3><p data-ja="餃子の市 飛龍閣は、親しみやすい定番料理から本格的な中華の味わいまで、幅広いお料理を楽しめる中華料理店です。ご家族とのお食事にも、お仕事帰りのお集まりにも。皆さまのご来店を心よりお待ちしております。" data-zh="饺子之市 飞龙阁是一家提供丰富中华料理的餐厅，从亲切的经典菜品到地道风味一应俱全。无论家庭聚餐，还是下班后的朋友小聚，都欢迎光临。">餃子の市 飛龍閣は、親しみやすい定番料理から本格的な中華の味わいまで、幅広いお料理を楽しめる中華料理店です。ご家族とのお食事にも、お仕事帰りのお集まりにも。皆さまのご来店を心よりお待ちしております。</p></div></div></section>
 
-
-<section class="section lunch-overlay" id="lunch" aria-label="ランチメニュー"><div class="wrap"><button type="button" class="lunch-overlay-close" id="closeLunch">閉じる ✕</button>
-<div class="section-head"><div class="kicker">LUNCH TIME</div><h2 data-ja="ランチ定食" data-zh="午餐定食">ランチ定食</h2>
-<p data-ja="定番のランチ定食に加え、日替わりメニューもお楽しみいただけます。" data-zh="除固定午餐定食外，还可享受每日更换的菜品。">定番のランチ定食に加え、日替わりメニューもお楽しみいただけます。</p></div>
-<div class="lunch-banner">
-<div class="lunch-label" data-ja="毎日・ランチタイム限定" data-zh="每日・午餐时段限定">毎日・ランチタイム限定</div>
-<strong data-ja="定食は 11:00〜15:00" data-zh="定食供应时间 11:00〜15:00">定食は 11:00〜15:00</strong>
-<div class="lunch-hours">11:00 – 15:00</div>
-<p data-ja="定食のご提供は毎日11:00〜15:00のみです。15:00以降は定食のご提供はございません。" data-zh="定食仅每日11:00至15:00供应。15:00以后不提供定食。">定食のご提供は毎日11:00〜15:00のみです。15:00以降は定食のご提供はございません。</p>
-</div>
-<div class="rotation-heading"><h3 data-ja="定番ランチメニュー" data-zh="固定午餐菜单">定番ランチメニュー</h3>
-<p data-ja="こちらの2種類は固定メニューです。" data-zh="以下两张为固定菜单。">こちらの2種類は固定メニューです。</p></div>
-<div class="lunch-fixed-grid">
-<article class="lunch-fixed-card"><img id="fixedLunchDisplay1" src="assets/lunch-fixed-set-meals.webp" alt="飛龍閣 ランチ定食 固定メニュー"><h3 data-ja="ランチ定食" data-zh="午餐定食">ランチ定食</h3><p data-ja="炒め料理・揚げ物・丼物・餃子など" data-zh="炒菜、炸物、盖饭、煎饺等">炒め料理・揚げ物・丼物・餃子など</p></article>
-<article class="lunch-fixed-card"><img id="fixedLunchDisplay2" src="assets/lunch-fixed-noodles-friedrice.webp" alt="飛龍閣 炒飯・麺類 固定メニュー"><h3 data-ja="炒飯・麺類" data-zh="炒饭・面类">炒飯・麺類</h3><p data-ja="炒飯・焼きそば・ラーメン・追加ミニメニュー" data-zh="炒饭、炒面、拉面及加点迷你菜单">炒飯・焼きそば・ラーメン・追加ミニメニュー</p></article>
-</div>
-
-<div class="rotation-wrap"><div class="rotation-heading"><h3 data-ja="日替わりメニュー" data-zh="每日更换菜单">日替わりメニュー</h3><p data-ja="その日のメニューを6品ご紹介します。" data-zh="展示6道当日菜品。">その日のメニューを6品ご紹介します。</p></div><div class="rotation-cards" id="dailyCards" aria-live="polite"></div></div>
-</div></section>
-
-<section class="section lunch-entry-section" id="lunch-entry">
-<div class="wrap">
- <div class="section-head">
-  <div class="kicker">LUNCH TIME</div>
-  <h2 data-ja="ランチメニュー" data-zh="午餐菜单">ランチメニュー</h2>
-  <p data-ja="毎日11:00〜15:00限定。定番メニューと日替わりメニューをご用意しています。" data-zh="每日11:00至15:00供应。包含固定菜单及每日更换的6道菜品。">毎日11:00〜15:00限定。定番メニューと日替わりメニューをご用意しています。</p>
- </div>
- <div class="lunch-entry-card-wrap">
-  <button type="button" class="category-card lunch-category-card lunch-entry-card" data-lunch-open>
-   <span class="cat-mark">昼</span><h3>ランチメニュー</h3><p>Lunch Menu</p>
-   <small data-ja="固定メニュー・日替わりを見る →" data-zh="查看固定菜单及每日更换菜单 →">固定メニュー・日替わりを見る →</small>
-  </button>
- </div>
-</div>
-</section>
 
 <section class="section" id="menu"><div class="wrap">
 <div class="section-head"><div class="kicker">MENU CATEGORIES</div>
@@ -1159,40 +1106,7 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
 
 
 
-<script>
-(function(){
- const panel=document.getElementById('lunch');
- if(!panel)return;
- const openers=document.querySelectorAll('[data-lunch-open]');
- const closer=document.getElementById('closeLunch');
- const entry=document.getElementById('lunch-entry');
- const navLinks=document.querySelectorAll('.nav a[href="index.html?open-lunch=1"]');
- // 表示時間は日本時間（JST）の毎日 00:00〜14:30。14:30ちょうどを含みます。
- function isLunchMenuVisible(){
-  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-  const hour=Number(parts.find(p=>p.type==='hour').value);
-  const minute=Number(parts.find(p=>p.type==='minute').value);
-  const total=hour*60+minute;
-  return total>=0 && total<=14*60+30;
- }
- function syncLunchVisibility(){
-  const visible=isLunchMenuVisible();
-  if(entry)entry.hidden=!visible;
-  navLinks.forEach(link=>{link.hidden=!visible;});
-  if(!visible && panel.classList.contains('open'))closeLunch();
- }
- function openLunch(){if(!isLunchMenuVisible())return;panel.classList.add('open');document.body.style.overflow='hidden';}
- function closeLunch(){panel.classList.remove('open');document.body.style.overflow='';}
- openers.forEach(el=>el.addEventListener('click',openLunch));
- closer.addEventListener('click',closeLunch);
- panel.addEventListener('click',e=>{if(e.target===panel)closeLunch();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeLunch();});
- syncLunchVisibility();
- // 页面跨过 14:30 时自动隐藏，无需重新加载。
- window.setInterval(syncLunchVisibility,15000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncLunchVisibility();});
-})();
-</script>
+
 
 
 <script>
@@ -1269,10 +1183,7 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
  </div>
 </details>
 
-<style>
-/* 店主編集機能は独立管理画面へ移行 */
-#fixedLunchEditor, #lunch details.owner-panel { display:none !important; }
-</style>
+
 
 
 
@@ -1280,14 +1191,7 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
 (async function(){
  const getLang=()=>document.querySelector('.lang button.active')?.id==='zhBtn'?'zh':document.querySelector('.lang button.active')?.id==='enBtn'?'en':'ja';
  const text=(x,k)=>x?.[k]||x?.nameJa||'';
- try{
-  const lunch=await fetch('/lunch-data.json?v='+Date.now()).then(r=>r.json());
-  const fixed=lunch.fixedImages||[];
-  fixed.forEach((src,i)=>{const im=document.getElementById('fixedLunchDisplay'+(i+1));if(im&&typeof src==='string')im.src='/'+src.replace(/^\/+/,'')});
-  const renderLunch=(id,items)=>{const root=document.getElementById(id);if(!root)return;root.innerHTML='';(items||[]).filter(x=>x&&x.visible!==false&&String(x.nameJa||'').trim()&&typeof x.image==='string'&&x.image.trim()).sort((a,b)=>(a.sort||0)-(b.sort||0)).forEach((x,i)=>{const c=document.createElement('article');c.className='rotation-card';if(x.image){const im=document.createElement('img');im.src='/'+String(x.image).replace(/^\/+/,'');im.alt=text(x,'nameJa');c.appendChild(im)}else{const ph=document.createElement('div');ph.className='rotation-placeholder';ph.textContent='おすすめ料理';c.appendChild(ph)}const h=document.createElement('h4');h.textContent=text(x,'name'+({ja:'Ja',zh:'Zh',en:'En'}[getLang()]));c.appendChild(h);if(x.price){const p=document.createElement('div');p.className='rotation-price';p.textContent=x.price+'円';c.appendChild(p)}root.appendChild(c)})};
-  renderLunch('dailyCards',lunch.daily);document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>renderLunch('dailyCards',lunch.daily),0)));
- }catch(e){console.warn('Lunch JSON could not be loaded',e)}
- try{
+try{
   const menu=await fetch('/menu-data.json?v='+Date.now()).then(r=>r.json());
   document.querySelectorAll('.category-card[data-gallery]').forEach(card=>{const k=card.dataset.gallery,d=menu[k];if(d?.visible===false)card.hidden=true;else card.hidden=false;if(d?.title){const h=card.querySelector('h3');if(h)h.textContent=getLang()==='zh'?(d.titleZh||d.title):getLang()==='en'?(d.titleEn||d.title):d.title}if(d?.cover)card.style.backgroundImage='linear-gradient(180deg,transparent 0%,rgba(250,247,239,.02) 34%,#faf7ef 70%),url(\"/'+d.cover.replace(/^\/+/,'')+'\")'});
  }catch(e){}
@@ -1353,4 +1257,6 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
 </script>
 
 
+
+<script id="lunch-nav-hours-guard">(()=>{const links=document.querySelectorAll('[data-lunch-nav]');if(!links.length)return;const jstDate=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return p.find(x=>x.type==='year').value+'-'+p.find(x=>x.type==='month').value+'-'+p.find(x=>x.type==='day').value};const mins=()=>{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());return Number(p.find(x=>x.type==='hour').value)*60+Number(p.find(x=>x.type==='minute').value)};fetch('/lunch-data.json?v='+Date.now()).then(r=>r.json()).then(d=>{const s=d.settings||{};const toMin=v=>{const a=String(v||'').split(':').map(Number);return (a[0]||0)*60+(a[1]||0)};const check=()=>{const n=mins(),closed=(s.closedDates||[]).includes(jstDate()),visible=s.enabled!==false&&!closed&&n>=toMin(s.startTime||'11:00')&&n<=toMin(s.endTime||'14:30');links.forEach(a=>a.hidden=!visible)};check();setInterval(check,30000)}).catch(()=>links.forEach(a=>a.hidden=true))})();</script>
 </body></html>
