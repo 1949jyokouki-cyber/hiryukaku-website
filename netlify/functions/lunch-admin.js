@@ -15,7 +15,25 @@ const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':
 const reply=(statusCode,body,extra={})=>({statusCode,headers:{...headers,...extra},body:JSON.stringify(body)});
 async function gh(path,options={}){const token=process.env.GITHUB_TOKEN;if(!token)throw Error('GITHUB_TOKEN 未设置');const r=await fetch(`${GH}/repos/${owner()}/${repo()}/${path}`,{...options,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json',...(options.headers||{})}});const t=await r.text();let j={};try{j=JSON.parse(t)}catch{}if(!r.ok){const e=Error(j.message||`GitHub API ${r.status}`);e.status=r.status;e.path=path;throw e}return j}
 async function readFile(module){const path=files[module];if(!path)throw Error('未知管理模块');const d=await gh(`contents/${path}?ref=${encodeURIComponent(branchName())}`);return JSON.parse(Buffer.from(d.content.replace(/\n/g,''),'base64').toString('utf8'))}
-async function uploadImages(value,module,counter={n:0},entries=[]){if(Array.isArray(value)){for(let i=0;i<value.length;i++)value[i]=await uploadImages(value[i],module,counter,entries);return value}if(value&&typeof value==='object'){if(typeof value.base64==='string'){counter.n++;const ext=String(value.ext||'jpg').replace(/[^a-z0-9]/gi,'')||'jpg';const blob=await gh('git/blobs',{method:'POST',body:JSON.stringify({content:value.base64,encoding:'base64'})});const path=`assets/admin-managed/${module}/${Date.now()}-${counter.n}.${ext}`;entries.push({path,mode:'100644',type:'blob',sha:blob.sha});return path}for(const k of Object.keys(value))value[k]=await uploadImages(value[k],module,counter,entries)}return value}
+async function uploadImages(value,module,counter={n:0},entries=[]){
+ if(Array.isArray(value)){for(let i=0;i<value.length;i++)value[i]=await uploadImages(value[i],module,counter,entries);return value}
+ if(value&&typeof value==='object'){
+  if(typeof value.base64==='string'){
+   counter.n++;if(counter.n>30)throw Error('单次最多上传30张图片，请分批发布');
+   const raw=Buffer.from(value.base64,'base64');if(!raw.length||raw.length>3_500_000)throw Error('图片文件大小不符合限制');
+   let ext='';
+   if(raw.subarray(0,3).equals(Buffer.from([0xff,0xd8,0xff])))ext='jpg';
+   else if(raw.subarray(0,8).equals(Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a])))ext='png';
+   else if(raw.toString('ascii',0,4)==='RIFF'&&raw.toString('ascii',8,12)==='WEBP')ext='webp';
+   else throw Error('只允许有效的 JPG、PNG 或 WebP 图片');
+   const blob=await gh('git/blobs',{method:'POST',body:JSON.stringify({content:raw.toString('base64'),encoding:'base64'})});
+   const path=`assets/admin-managed/${module}/${Date.now()}-${crypto.randomBytes(4).toString('hex')}-${counter.n}.${ext}`;
+   entries.push({path,mode:'100644',type:'blob',sha:blob.sha});return path;
+  }
+  for(const k of Object.keys(value))value[k]=await uploadImages(value[k],module,counter,entries)
+ }
+ return value
+}
 exports.handler=async(event)=>{
  const method=event.httpMethod;
  if(method==='OPTIONS')return {statusCode:204,headers:{'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'GET,POST'}};
