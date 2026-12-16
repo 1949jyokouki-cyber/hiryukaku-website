@@ -700,6 +700,25 @@ body.menu-page .menu-lightbox-toolbar button{background:#873b35;border-color:#c8
 @media(prefers-reduced-motion:reduce){body.menu-page .category-card,body.menu-page .nav a{transition:none;}}
 </style>
   <link rel="stylesheet" href="global-design-system.css?v=1">
+
+<style>
+/* V2.5.4 お品書き検索：既存データ・管理画面には影響しない前台専用UI */
+body.menu-page .menu-search{max-width:760px;margin:26px auto 30px;padding:20px 22px;background:rgba(255,253,248,.92);border:1px solid rgba(190,164,125,.52);box-shadow:0 10px 28px rgba(48,38,26,.06)}
+body.menu-page .menu-search-label{display:block;margin-bottom:9px;color:#35433c;font-size:13px;font-weight:700;letter-spacing:.08em}
+body.menu-page .menu-search-row{display:flex;gap:9px}
+body.menu-page .menu-search-row input{min-width:0;flex:1;height:48px;padding:0 15px;border:1px solid #c9b894;background:#fffefa;color:#29352f;font:inherit;font-size:14px;outline:none;border-radius:2px}
+body.menu-page .menu-search-row input:focus{border-color:#52665a;box-shadow:0 0 0 3px rgba(82,102,90,.12)}
+body.menu-page .menu-search-row button{min-width:76px;border:1px solid #52665a;background:#52665a;color:#fff;padding:0 15px;cursor:pointer;font:inherit;font-size:12px}
+body.menu-page .menu-search-hint{margin:10px 0 0;color:#817866;font-size:11px;line-height:1.7}
+body.menu-page .menu-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+body.menu-page .menu-search-result{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:11px 13px;border:1px solid #e4dac8;background:#fff;color:#344139;cursor:pointer;min-width:0}
+body.menu-page .menu-search-result:hover{border-color:#9c865d;background:#faf6ed}
+body.menu-page .menu-search-result span{min-width:0;overflow-wrap:anywhere;font-size:13px}
+body.menu-page .menu-search-result small{flex:0 0 auto;color:#8a785d;font-size:10px}
+body.menu-page .menu-search-empty{grid-column:1/-1;padding:16px;text-align:center;color:#756b5b;background:#f8f4eb;font-size:13px}
+@media(max-width:600px){body.menu-page .menu-search{margin:20px auto 24px;padding:16px 13px}body.menu-page .menu-search-results{grid-template-columns:1fr}body.menu-page .menu-search-row input{height:46px;font-size:13px}}
+</style>
+
 </head>
 <body class="menu-page">
 <div class="topline"></div>
@@ -821,7 +840,13 @@ body.menu-page .menu-lightbox-toolbar button{background:#873b35;border-color:#c8
 <section class="section" id="menu"><div class="wrap">
 <div class="section-head"><div class="kicker">MENU CATEGORIES</div>
 <h2 data-ja="お品書き" data-zh="菜单分类">お品書き</h2>
-<p data-ja="お好みのカテゴリーをお選びください。画像を押すと、関連するメニュー全体をご覧いただけます。" data-zh="请选择想查看的菜品类别。点击图片可查看相关完整菜单。">お好みのカテゴリーをお選びください。画像を押すと、関連するメニュー全体をご覧いただけます。</p></div>
+<p data-ja="カテゴリーから選ぶことも、料理名から探すこともできます。" data-zh="您可以按分类浏览，也可以直接搜索菜名。" data-en="Browse by category or search for a dish by name.">カテゴリーから選ぶことも、料理名から探すこともできます。</p>
+<div class="menu-search" role="search">
+ <label class="menu-search-label" for="menuDishSearch" data-ja="料理名から探す" data-zh="搜索菜品" data-en="Search dishes">料理名から探す</label>
+ <div class="menu-search-row"><input id="menuDishSearch" type="search" autocomplete="off" placeholder="例：餃子、麻婆豆腐、担々麺" aria-label="料理名を検索"><button type="button" id="menuSearchClear" data-ja="クリア" data-zh="清除" data-en="Clear">クリア</button></div>
+ <p class="menu-search-hint" id="menuSearchHint" aria-live="polite" data-ja="料理名を入力すると、該当するメニューを表示します。" data-zh="输入菜名即可查找相关菜单。" data-en="Type a dish name to find matching menu items.">料理名を入力すると、該当するメニューを表示します。</p>
+ <div class="menu-search-results" id="menuSearchResults" hidden aria-live="polite"></div>
+</div></div>
 <div class="category-grid">
 
 <a class="category-card" href="assets/sheet-appetizers.jpg" data-gallery="appetizers"><span class="cat-mark">前</span><h3>前菜</h3><p>Appetizers</p><small data-ja="前菜メニューを見る →" data-zh="查看前菜菜单 →">前菜メニューを見る →</small></a>
@@ -1549,6 +1574,55 @@ body.menu-page .category-card[data-gallery="drinks"]{background-image:linear-gra
  }
  fetch('/home-data.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('not found');return r.json()}).then(v=>{data=v;render()}).catch(e=>console.warn('Homepage highlights use built-in fallback',e));
  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(render,0)));
+})();
+</script>
+
+
+<script>
+/* V2.5.4: lightweight catalogue search. Reads the same menu-data.json as the existing menu dialog. */
+(function(){
+ const input=document.getElementById('menuDishSearch');
+ const results=document.getElementById('menuSearchResults');
+ const hint=document.getElementById('menuSearchHint');
+ const clear=document.getElementById('menuSearchClear');
+ if(!input||!results)return;
+ let catalogue={};
+ const lang=()=>document.querySelector('.lang button.active')?.id==='zhBtn'?'zh':document.querySelector('.lang button.active')?.id==='enBtn'?'en':'ja';
+ const label=(key)=>{const a=document.querySelector('.category-card[data-gallery="'+CSS.escape(key)+'"] h3');return a?.textContent||catalogue[key]?.title||key};
+ const norm=s=>String(s||'').toLocaleLowerCase().normalize('NFKC').replace(/[\s　・･ー\-‐–—]/g,'');
+ function render(){
+  const q=norm(input.value);results.innerHTML='';
+  if(!q){results.hidden=true;hint.hidden=false;return;}
+  hint.hidden=true;results.hidden=false;
+  const found=[];
+  Object.entries(catalogue).forEach(([key,cat])=>{
+   if(cat.visible===false)return;
+   if(key==='drinks'){
+    (cat.sections||[]).filter(s=>s.visible!==false).forEach(section=>(section.items||[]).filter(it=>it&&it[5]!==false).forEach(it=>{
+     const name=it[0]||'';const extra=[it[3],it[4],section.title].filter(Boolean).join(' ');
+     if(norm(name+' '+extra).includes(q))found.push({key,name,group:section.title,price:it[1]||''});
+    }));
+   }else{
+    (cat.items||[]).filter(it=>it&&it[5]!==false).forEach(it=>{
+     const name=it[0]||'';const extra=[it[3],it[4],cat.title,cat.titleZh,cat.titleEn].filter(Boolean).join(' ');
+     if(norm(name+' '+extra).includes(q))found.push({key,name,group:cat.title||key,price:it[2]||''});
+    });
+   }
+  });
+  if(!found.length){const empty=document.createElement('div');empty.className='menu-search-empty';empty.textContent=lang()==='zh'?'没有找到匹配的菜品，请尝试其他关键词。':lang()==='en'?'No matching items. Try another keyword.':'該当するメニューが見つかりません。別のキーワードをお試しください。';results.appendChild(empty);return;}
+  found.slice(0,16).forEach(item=>{
+   const b=document.createElement('button');b.type='button';b.className='menu-search-result';
+   const name=document.createElement('span');name.textContent=item.name;
+   const meta=document.createElement('small');meta.textContent=item.group+(item.price?' ・ '+item.price:'');
+   b.append(name,meta);b.addEventListener('click',()=>{const card=document.querySelector('.category-card[data-gallery="'+CSS.escape(item.key)+'"]');if(card)card.click();});results.appendChild(b);
+  });
+  if(found.length>16){const more=document.createElement('div');more.className='menu-search-empty';more.textContent=lang()==='zh'?`找到 ${found.length} 项，显示前16项。`:lang()==='en'?`${found.length} matches. Showing the first 16.`:`${found.length}件見つかりました（先頭16件を表示）。`;results.appendChild(more);}
+ }
+ fetch('/menu-data.json?v='+Date.now()).then(r=>r.ok?r.json():{}).then(d=>{catalogue=d||{};}).catch(()=>{});
+ input.addEventListener('input',render);
+ clear.addEventListener('click',()=>{input.value='';render();input.focus();});
+ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(render,0)));
+ input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';render();}});
 })();
 </script>
 
