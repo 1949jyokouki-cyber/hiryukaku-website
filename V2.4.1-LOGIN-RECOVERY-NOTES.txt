@@ -1,0 +1,11 @@
+飛龍閣 V2.4.1 登录恢复补丁
+
+用途：修复 V2.4 在 Netlify Blobs 初始化/访问失败时导致管理员无法登录的问题。
+
+仅替换：netlify/functions/lunch-admin.js
+
+行为：优先使用 Netlify Blobs 共享登录限制；当 Blobs 不可用时，记录服务器日志并临时回退到 Function 实例内的登录失败限制，避免正确密码也被拒绝。
+
+注意：回退模式的失败次数限制是每个 Function 实例独立的，不具备跨实例共享效果。部署后应检查 Netlify Function 日志，确认 Blobs 失败原因，再恢复完整共享限制。
+
+不修改 ADMIN_PASSWORD、SESSION_SECRET、GITHUB_TOKEN，也不修改任何 JSON 菜单数据。
