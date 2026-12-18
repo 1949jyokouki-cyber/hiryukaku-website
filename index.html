@@ -414,12 +414,6 @@ img{height:auto}
 @media(max-width:650px){.announcement-section{padding:8px 0 18px}.announcement-box{grid-template-columns:1fr;gap:10px;padding:20px 18px}.announcement-label strong{font-size:22px}.announcement-content{border-left:0;border-top:1px solid #ffffff66;padding:12px 0 0}.announcement-title{font-size:20px}.announcement-message{font-size:13px}}
 
 
-.home-highlights{padding:34px 0 58px;background:linear-gradient(180deg,#f5ecdf,#fbf6ec);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.home-highlight-block{padding:22px 0 30px}.home-highlight-block+.home-highlight-block{border-top:1px solid var(--line);margin-top:12px;padding-top:38px}
-.home-highlight-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:20px}.home-highlight-heading h2{font-size:27px;letter-spacing:.12em;margin:6px 0}.home-highlight-heading p{font-size:13px;color:var(--muted);margin:0;line-height:1.8}.highlight-more{font-size:12px;color:var(--red);white-space:nowrap;border-bottom:1px solid var(--gold);padding-bottom:5px}
-.home-weekly-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.home-weekly-card{display:grid;grid-template-columns:105px 1fr;gap:14px;align-items:center;background:#fffdf8;border:1px solid var(--line);padding:10px}.home-weekly-card img{width:105px;height:82px;object-fit:cover}.home-weekly-card h3{font-size:15px;margin:0 0 5px}.home-weekly-card p{font-size:12px;color:var(--red);margin:0}.home-weekly-empty{grid-column:1/-1;text-align:center;padding:20px;background:#fffdf8;border:1px dashed var(--gold);color:var(--muted);font-size:13px}
-@media(max-width:760px){.home-highlight-heading{align-items:flex-start;flex-direction:column}.home-highlight-heading h2{font-size:23px}.home-weekly-cards{grid-template-columns:repeat(2,1fr)}.home-weekly-card{grid-template-columns:85px 1fr;gap:10px}.home-weekly-card img{width:85px;height:75px}.home-popular-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:430px){.home-weekly-cards,.home-popular-grid{grid-template-columns:1fr}.home-weekly-card{grid-template-columns:100px 1fr}.home-weekly-card img{width:100px;height:80px}}
 
 
 /* Compact floating reservation launcher: visible but stays out of the main content */
@@ -573,22 +567,6 @@ footer:before{content:"飛";position:absolute;right:5%;top:-60px;font-size:250px
 }
 
 /* V67: make the house-signature six-piece pan-fried gyoza the first, most visible home highlight */
-.home-popular-grid .featured-gyoza{
- grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(280px,.78fr);
- align-items:stretch;min-height:300px;border:1px solid rgba(174,126,63,.55);
- background:linear-gradient(120deg,#fffdf8 0%,#f5ecdd 100%);
- box-shadow:0 14px 34px rgba(83,53,28,.14);position:relative;
-}
-.home-popular-grid .featured-gyoza img{width:100%;height:100%;min-height:300px;object-fit:cover;object-position:center 53%;}
-.home-popular-grid .featured-gyoza .featured-gyoza-copy{padding:clamp(24px,3.2vw,42px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.featured-gyoza .gyoza-special-label{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid #c7a46b;background:#f7edda;color:#8a2b25;border-radius:2px;font-size:10px;letter-spacing:.16em;font-weight:700}
-.featured-gyoza h3{font-size:clamp(24px,3vw,34px);line-height:1.45;margin:15px 0 10px;color:#35251d}
-.featured-gyoza p{font-size:14px;line-height:2;color:#78695b;margin:0 0 20px;max-width:38em}
-.featured-gyoza .gyoza-cta{display:inline-block;color:#8f2b25;font-size:13px;letter-spacing:.05em;border-bottom:1px solid #c7a46b;padding-bottom:5px}
-@media(max-width:760px){
- .home-popular-grid .featured-gyoza{grid-column:1/-1;grid-template-columns:1fr;min-height:0}
- .home-popular-grid .featured-gyoza img{height:clamp(220px,58vw,320px);min-height:0}
- .home-popular-grid .featured-gyoza .featured-gyoza-copy{padding:20px 22px 23px}
  .featured-gyoza h3{font-size:23px;margin:11px 0 7px}
  .featured-gyoza p{font-size:13px;margin-bottom:13px}
 }
@@ -1025,26 +1003,7 @@ body.home-page footer .copyright{color:#87928a}
  <div class="announcement-content"><div class="announcement-date" id="announcementDate"></div><h2 class="announcement-title" id="announcementTitle">最新のお知らせ</h2><p class="announcement-message" id="announcementMessage">キャンペーン・季節限定メニュー・営業時間変更など、最新情報はこちらでご案内します。</p><a class="announcement-link" id="announcementLink" href="#" hidden></a></div>
 </div></div></section>
 
-<section class="home-highlights" aria-label="おすすめ情報">
- <div class="wrap">
-  <div class="home-highlight-block popular-highlight">
-   <div class="home-highlight-heading"><div><span class="kicker">GUEST FAVORITES</span><h2 data-ja="人気メニュー" data-zh="人气菜品" data-en="Popular Dishes">人気メニュー</h2><p data-ja="飛龍閣のおすすめ料理をピックアップしました。" data-zh="为您精选飞龙阁推荐料理。" data-en="A selection of dishes to try at Hiryukaku.">飛龍閣のおすすめ料理をピックアップしました。</p></div><a class="highlight-more" href="menu.html" data-ja="お品書きを見る →" data-zh="查看完整菜单 →" data-en="View full menu →">お品書きを見る →</a></div>
-   <div class="featured-grid home-popular-grid">
-    <a class="featured featured-gyoza" href="menu.html" aria-label="焼き餃子 六個入り・お品書きを見る">
-     <img src="assets/popular-yaki-gyoza.jpg" alt="香ばしい焼き目と手作りのひだが特徴の焼き餃子6個を一皿に盛り付けた写真" loading="lazy" decoding="async">
-     <div class="featured-gyoza-copy"><span class="gyoza-special-label" data-ja="HOUSE SPECIAL · 6 PIECES" data-zh="招牌推荐 · 一盘六只" data-en="HOUSE SPECIAL · 6 PIECES">HOUSE SPECIAL · 6 PIECES</span>
-      <h3 data-ja="飛龍閣自慢の焼き餃子" data-zh="飞龙阁招牌煎饺" data-en="Hiryukaku Signature Gyoza">飛龍閣自慢の焼き餃子</h3>
-      <p data-ja="香ばしい焼き目、もっちりした皮、ひとつひとつ丁寧に仕上げた当店自慢の味。6個一皿でご提供します。" data-zh="金黄酥香的煎面、柔韧饺子皮，每一只都用心制作。每盘六只。" data-en="Golden, crisp bottoms and tender wrappers, carefully prepared one by one. Served six to a plate.">香ばしい焼き目、もっちりした皮、ひとつひとつ丁寧に仕上げた当店自慢の味。6個一皿でご提供します。</p>
-      <strong class="gyoza-cta" data-ja="餃子のこだわりを味わう →" data-zh="品尝招牌煎饺 →" data-en="Discover our signature gyoza →">餃子のこだわりを味わう →</strong>
-     </div>
-    </a>
-    <a class="featured" href="menu.html"><img src="assets/chinjao-rosu.jpg" alt="青椒肉絲" loading="lazy" decoding="async"><div><span>HIGHLIGHT</span><h3 data-ja="青椒肉絲" data-zh="青椒肉丝" data-en="Pepper Steak">青椒肉絲</h3><p data-ja="野菜の食感と香ばしい味わい。" data-zh="蔬菜爽脆，香气浓郁。" data-en="Crisp vegetables with a savory stir-fry flavor.">野菜の食感と香ばしい味わい。</p></div></a>
-    <a class="featured" href="menu.html"><img src="assets/yodare-chicken.jpg" alt="よだれ鶏" loading="lazy" decoding="async"><div><span>HIGHLIGHT</span><h3 data-ja="よだれ鶏" data-zh="口水鸡" data-en="Sichuan Spicy Chicken">よだれ鶏</h3><p data-ja="香り豊かな特製だれで楽しむ一品。" data-zh="搭配香气浓郁特制酱汁的经典菜品。" data-en="A classic dish with our fragrant house sauce.">香り豊かな特製だれで楽しむ一品。</p></div></a>
-    <a class="featured" href="menu.html"><img src="assets/ebi-chili.jpg" alt="エビチリ" loading="lazy" decoding="async"><div><span>HIGHLIGHT</span><h3 data-ja="エビチリ" data-zh="干烧虾仁" data-en="Chili Shrimp">エビチリ</h3><p data-ja="ぷりぷりの海老を甘辛ソースで。" data-zh="弹嫩虾仁搭配酸甜微辣酱汁。" data-en="Juicy shrimp in a sweet and spicy sauce.">ぷりぷりの海老を甘辛ソースで。</p></div></a>
-   </div>
-  </div>
- </div>
-</section>
+
 
 
 
@@ -1727,29 +1686,7 @@ try{const savedLang=localStorage.getItem('hiryukaku_site_language');if(['ja','zh
 </script>
 
 
-<script>
-/* Homepage highlights are independently managed through home-data.json. */
-(function(){
- const grid=document.querySelector('.home-popular-grid');if(!grid)return;
- const lang=()=>document.querySelector('.lang button.active')?.id==='zhBtn'?'zh':document.querySelector('.lang button.active')?.id==='enBtn'?'en':'ja';
- let data=null;
- function render(){
-  if(!data)return;
-  grid.querySelectorAll('.featured:not(.featured-gyoza)').forEach(el=>el.remove());
-  (data.items||[]).filter(x=>x&&x.visible!==false&&x.nameJa&&x.image).slice().sort((a,b)=>(Number(a.sort)||0)-(Number(b.sort)||0)).forEach(x=>{
-   const a=document.createElement('a');a.className='featured';a.href='#menu';
-   const im=document.createElement('img');im.src='/'+String(x.image).replace(/^\/+/,'');im.alt=x.nameJa;a.append(im);
-   const body=document.createElement('div'),badge=document.createElement('span');badge.textContent='HIGHLIGHT';body.append(badge);
-   const suffix={ja:'Ja',zh:'Zh',en:'En'}[lang()];
-   const h=document.createElement('h3');h.textContent=x['name'+suffix]||x.nameJa;body.append(h);
-   const p=document.createElement('p');p.textContent=x['description'+suffix]||x.descriptionJa||'';body.append(p);
-   a.append(body);grid.append(a);
-  });
- }
- fetch('/home-data.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('not found');return r.json()}).then(v=>{data=v;render()}).catch(e=>console.warn('Homepage highlights use built-in fallback',e));
- document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(render,0)));
-})();
-</script>
+
 
 
 <script id="hiryukaku-header-scroll-state-v6">
