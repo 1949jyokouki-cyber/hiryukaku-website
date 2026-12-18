@@ -1660,3 +1660,50 @@ body.menu-page .category-card[data-gallery="drinks"]{background-image:linear-gra
 </script>
 
 </body></html>
+
+<style id="v2-7-0-menu-visual-refinement">
+/* V2.7.0 — customer-facing menu polish only; preserves catalogue data and behavior. */
+body.menu-page #menu.section{padding-top:58px;padding-bottom:76px;background:linear-gradient(180deg,#dce3df 0%,#e6ebe7 52%,#dce3df 100%);}
+body.menu-page #menu .section-head{margin-bottom:34px;}
+body.menu-page #menu .section-head .kicker{font-size:10px;letter-spacing:.24em;color:#8b6e4b;}
+body.menu-page #menu .section-head h2{font-size:clamp(28px,3vw,36px);letter-spacing:.18em;color:#293a32;}
+body.menu-page #menu .section-head p{max-width:620px;font-size:13px;line-height:2;color:#64736a;}
+body.menu-page .menu-search{max-width:700px;margin:24px auto 0;padding:18px 20px;background:rgba(250,252,249,.94);border:1px solid #c5d1c9;border-radius:4px 18px 4px 4px;box-shadow:0 12px 30px rgba(37,54,44,.07);}
+body.menu-page .menu-search-label{color:#34483d;font-size:12px;letter-spacing:.12em;}
+body.menu-page .menu-search-row input{border-color:#c8d2cb;border-radius:2px;background:#fff;}
+body.menu-page .menu-search-row input:focus{border-color:#6b8273;box-shadow:0 0 0 3px rgba(82,112,92,.14);}
+body.menu-page .menu-search-row button{border-radius:2px;background:#40584b;border-color:#40584b;transition:background .2s ease,transform .2s ease;}
+body.menu-page .menu-search-row button:hover{background:#2f4539;}
+body.menu-page .menu-search-result{border-radius:3px 10px 3px 3px;border-color:#d6dfd8;background:#fff;min-height:46px;}
+body.menu-page .menu-search-result:focus-visible,body.menu-page .menu-search-row button:focus-visible,body.menu-page .category-card:focus-visible{outline:3px solid #b99a66;outline-offset:3px;}
+body.menu-page .menu-category-grid{gap:30px;}
+body.menu-page .menu-category-group{padding:18px 18px 20px;background:rgba(248,250,247,.54);border:1px solid rgba(164,181,169,.48);border-radius:3px 20px 3px 3px;box-shadow:0 8px 22px rgba(39,57,46,.045);}
+body.menu-page .menu-category-group .menu-category-heading{padding:0 2px 11px;margin-bottom:2px;border-bottom:1px solid #c7d2ca;}
+body.menu-page .menu-category-heading span{color:#8b7757;font-size:9px;letter-spacing:.2em;}
+body.menu-page .menu-category-heading h3{color:#304238;font-size:18px;letter-spacing:.1em;}
+body.menu-page .category-card{border:1px solid rgba(154,174,160,.8);border-radius:3px 18px 3px 3px;box-shadow:0 9px 22px rgba(24,41,31,.14);}
+body.menu-page .category-card:hover{transform:translateY(-3px);box-shadow:0 15px 28px rgba(24,41,31,.2);}
+body.menu-page .category-card h3{letter-spacing:.1em;}
+body.menu-page .category-card small{font-size:10px;letter-spacing:.06em;}
+body.menu-page .menu-list-inner{border-radius:4px 18px 4px 4px;box-shadow:0 24px 70px rgba(12,24,17,.28);}
+body.menu-page .menu-list-inner .menu-lightbox-toolbar{padding:12px 0;border-bottom-color:#cbd6ce;}
+body.menu-page .menu-photo-card{border-radius:3px 14px 3px 3px;box-shadow:0 7px 18px rgba(34,50,40,.08);}
+body.menu-page .menu-photo-card img{background:#e8ede9;}
+@media(max-width:850px){body.menu-page #menu.section{padding-top:44px;}body.menu-page .menu-category-group{padding:15px 14px 17px;}}
+@media(max-width:650px){
+ body.menu-page #menu.section{padding-top:34px;padding-bottom:56px;}
+ body.menu-page #menu .section-head{margin-bottom:26px;}
+ body.menu-page #menu .section-head h2{font-size:27px;}
+ body.menu-page .menu-search{margin-top:19px;padding:15px 13px;border-radius:3px 14px 3px 3px;}
+ body.menu-page .menu-category-grid{gap:20px;}
+ body.menu-page .menu-category-group{padding:12px 10px 13px;gap:10px;border-radius:3px 14px 3px 3px;}
+ body.menu-page .menu-category-group .menu-category-heading{padding-bottom:8px;}
+ body.menu-page .menu-category-heading h3{font-size:15px;}
+ body.menu-page .category-card{min-height:210px;padding:124px 8px 13px;}
+ body.menu-page .category-card h3{font-size:14px;}
+ body.menu-page .category-card small{font-size:9px;}
+}
+@media(max-width:380px){body.menu-page .menu-category-group{padding-left:8px;padding-right:8px;}body.menu-page .menu-category-group{gap:8px;}body.menu-page .category-card{min-height:194px;padding-top:112px;}}
+@media(hover:none){body.menu-page .category-card:hover{transform:none;}}
+@media(prefers-reduced-motion:reduce){body.menu-page .category-card,body.menu-page .menu-search-row button{transition:none!important;}}
+</style>
