@@ -973,6 +973,26 @@ body.home-page footer .copyright{color:#87928a}
 </style>
 
   <link rel="stylesheet" href="global-design-system.css?v=1">
+
+<style id="mobile-header-usability-v1">
+/* Mobile-only usability: desktop layout is intentionally unchanged. */
+@media (max-width:650px){
+ body.home-page header{background:#263a32 !important;background-image:none !important;border-bottom:1px solid rgba(226,201,155,.55);box-shadow:0 5px 18px rgba(0,0,0,.18);}
+ body.home-page header .head{min-height:0;height:auto;padding:10px 12px 8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;}
+ body.home-page header .brand{flex:1 1 175px;min-width:0;gap:8px;color:#fffaf0;font-size:clamp(15px,4vw,18px);line-height:1.35;white-space:normal;letter-spacing:.04em;}
+ body.home-page header .brand span{min-width:0;}
+ body.home-page header .brand small{color:#d8e0d9;font-size:9px;letter-spacing:.14em;line-height:1.45;}
+ body.home-page header .seal-logo{width:46px;height:46px;flex:0 0 46px;}
+ body.home-page header .lang{flex:0 0 auto;border:1px solid rgba(245,237,218,.65);background:#344b40;border-radius:28px;}
+ body.home-page header .lang button{min-width:40px;min-height:40px;padding:7px 9px;color:#fffaf0;font-size:11px;font-weight:600;}
+ body.home-page header .lang button.active{background:#e4d1a8;color:#263a32;border-radius:24px;}
+ body.home-page header .nav{order:3;display:flex;flex:1 0 calc(100% + 24px);width:calc(100% + 24px);margin:0 -12px;padding:7px 12px 9px;gap:7px;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#9c895f #344b40;}
+ body.home-page header .nav a{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;border:1px solid rgba(229,218,191,.48);border-radius:4px;background:#344b40;color:#fffaf0;font-size:12px;font-weight:600;line-height:1.25;scroll-snap-align:start;}
+ body.home-page header .nav a[href="index.html"]{background:#e4d1a8;border-color:#e4d1a8;color:#263a32;}
+ body.home-page header .nav a:focus-visible{outline:2px solid #f1dba9;outline-offset:2px;}
+ body.home-page .hero-copy{padding-top:145px;}
+}
+</style>
 </head>
 <body class="home-page">
 <div class="topline"></div>
