@@ -1,0 +1,59 @@
+/* V2.9 Mobile-first app experience — additive; desktop layout remains unchanged. */
+:root{--mapp-green:#263b33;--mapp-red:#8e3028;--mapp-gold:#b59a62;--mapp-paper:#fbf8f1;--mapp-ink:#24352f}
+@media(max-width:760px){
+ html{scroll-padding-top:82px}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
+ header,.lunch-head{position:sticky;top:0;z-index:100}
+ header .head,.head-inner{min-height:64px;height:auto;padding-top:7px;padding-bottom:7px;gap:8px;flex-wrap:nowrap}
+ .brand{font-size:clamp(17px,4.7vw,21px)!important;gap:7px!important;letter-spacing:.04em!important;white-space:nowrap}
+ .brand .seal-logo{width:44px!important;height:44px!important;flex-basis:44px!important}
+ .brand small{font-size:8px!important;letter-spacing:.13em!important}
+ header .nav,.lunch-head .nav{display:none!important}
+ .lang{display:flex!important;gap:3px!important;flex:0 0 auto}
+ .lang button{min-width:40px!important;min-height:38px!important;padding:7px 8px!important;font-size:12px!important}
+ .wrap{width:min(100% - 32px,680px)!important}
+ main>h1,main .hero h1,.hero h1{font-size:clamp(34px,9vw,48px)!important;line-height:1.28!important}
+ .hero{min-height:0!important;padding-top:26px!important;padding-bottom:30px!important}
+ .hero-copy{max-width:100%!important}
+ .hero p,.section-head p{font-size:15px!important;line-height:1.9!important}
+ .section-head{margin-bottom:22px!important}
+ .section-head h2,body.menu-page #menu .section-head h2,body.course-page main>h1{font-size:clamp(27px,7vw,35px)!important;line-height:1.35!important}
+ .kicker,.eyebrow{font-size:11px!important;letter-spacing:.16em!important}
+ body.menu-page main>#menu{padding-top:30px!important}
+ body.menu-page .menu-search{margin:18px auto 22px!important;padding:17px 14px!important;border-radius:8px!important}
+ body.menu-page .menu-search-label{font-size:16px!important;margin-bottom:10px!important}
+ body.menu-page .menu-search-row{gap:8px!important}
+ body.menu-page .menu-search-row input{height:54px!important;min-width:0!important;font-size:16px!important;padding:0 13px!important;border-radius:7px!important}
+ body.menu-page .menu-search-row button{min-width:72px!important;min-height:54px!important;font-size:14px!important;border-radius:7px!important}
+ body.menu-page .menu-search-hint{font-size:12px!important}
+ body.menu-page .category-card,body.menu-page .menu-category-card{min-height:120px}
+ body.menu-page .category-card h3,body.menu-page .menu-category-card h3{font-size:18px!important;line-height:1.5!important}
+ body.menu-page .category-card p,body.menu-page .menu-category-card p{font-size:13px!important}
+ body.menu-page .category-grid,body.menu-page .menu-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ body.menu-page .section{padding-left:0!important;padding-right:0!important}
+ body.menu-page .menu-search-results{font-size:14px!important}
+ .section h2,.section-head h2{line-height:1.4}
+ button,a{ -webkit-tap-highlight-color:transparent}
+ a,button{touch-action:manipulation}
+ input,select,textarea{font-size:16px!important}
+ .lunch-head .brand{font-size:18px!important}
+ .lunch-head .lang button{color:#fff}
+ .lunch-head .lang{border:0}
+ .lunch-head .lang button.active{background:rgba(255,255,255,.18)}
+ .mobile-app-nav{position:fixed;z-index:9999;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px 7px calc(7px + env(safe-area-inset-bottom,0px));background:rgba(250,248,241,.97);border-top:1px solid rgba(38,59,51,.18);box-shadow:0 -5px 22px rgba(30,40,34,.10);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ .mobile-app-nav a{min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#58635b;text-decoration:none;font-family:system-ui,"Noto Sans JP",sans-serif;font-size:10px;font-weight:650;letter-spacing:.01em;border-radius:8px}
+ .mobile-app-nav a .nav-icon{font-size:19px;line-height:1.1}
+ .mobile-app-nav a[aria-current="page"]{color:#fff;background:var(--mapp-green)}
+ .mobile-app-nav a:focus-visible{outline:3px solid var(--mapp-gold);outline-offset:-3px}
+ .mobile-app-nav a span:last-child{white-space:nowrap}
+ body.menu-page #menu .section-head{margin-bottom:18px!important}
+ body.menu-page #menu .section-head p{font-size:14px!important}
+ body.home-page .hero-video{max-height:58vh}
+}
+@media(max-width:380px){
+ .mobile-app-nav a{font-size:9px}
+ .mobile-app-nav a .nav-icon{font-size:17px}
+ .lang button{min-width:34px!important;padding:6px!important}
+ .brand{font-size:16px!important}
+}
+@media(min-width:761px){.mobile-app-nav{display:none!important}}
