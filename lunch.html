@@ -28,11 +28,12 @@
   .fixed-card .image-zoom-note{display:block;}
   .fixed-card img{width:100%;height:auto;max-width:100%;display:block;cursor:zoom-in;-webkit-tap-highlight-color:transparent;}
   .fixed-card .image-zoom-note{margin:8px 0 0;text-align:center;color:#8a7654;font-size:11px;letter-spacing:.04em;}
-  .lunch-image-viewer{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:56px 10px 24px;background:rgba(12,18,15,.96);touch-action:none;}
+  .lunch-image-viewer{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:9999;display:none;align-items:center;justify-content:center;padding:0;background:rgba(0,0,0,.98);overflow:hidden;touch-action:none;}
   .lunch-image-viewer.is-open{display:flex;}
-  .lunch-image-viewer img{display:block;max-width:100%;max-height:calc(100dvh - 92px);width:auto;height:auto;object-fit:contain;transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none;touch-action:none;}
-  .lunch-image-viewer .viewer-close{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:14px;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:27px;line-height:1;z-index:2;}
-  .lunch-image-viewer .viewer-hint{position:absolute;top:calc(env(safe-area-inset-top) + 18px);left:14px;color:#fff;font-size:12px;opacity:.82;}
+  /* The image canvas now uses the entire viewport. The menu itself is never cropped or stretched. */
+  .lunch-image-viewer img{display:block;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;object-fit:contain;transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none;touch-action:none;}
+  .lunch-image-viewer .viewer-close{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:14px;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:27px;line-height:1;z-index:2;}
+  .lunch-image-viewer .viewer-hint{position:absolute;top:calc(env(safe-area-inset-top) + 20px);left:14px;color:#fff;font-size:12px;opacity:.82;}
 }
 </style>
 </head><body>
