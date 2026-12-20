@@ -642,6 +642,23 @@ body.menu-page .menu-category-group .category-card{min-width:0;}
 @media(max-width:850px){body.menu-page .menu-category-group{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}}
 @media(max-width:650px){body.menu-page .menu-category-grid{gap:27px;}body.menu-page .menu-category-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}body.menu-page .menu-category-group .menu-category-heading{gap:9px;}body.menu-page .menu-category-group .menu-category-heading h3{font-size:15px;}body.menu-page .menu-category-group .menu-category-heading span{font-size:9px;}}
 
+
+/* V2.8.2 — mobile dish photo full-screen viewer */
+.dish-photo-viewer{position:fixed;inset:0;z-index:12000;display:none;background:rgba(5,9,7,.98);color:#fff;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.dish-photo-viewer.is-open{display:flex}
+.dish-photo-viewer__stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.dish-photo-viewer__image{display:block;width:auto;height:auto;max-width:100vw;max-height:100dvh;object-fit:contain;transform:translate3d(0,0,0) scale(1);transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.dish-photo-viewer__top{position:absolute;z-index:3;top:calc(env(safe-area-inset-top,0px) + 10px);left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.dish-photo-viewer__count,.dish-photo-viewer__close,.dish-photo-viewer__nav{pointer-events:auto;background:rgba(22,31,26,.78);border:1px solid rgba(255,255,255,.36);color:#fff;border-radius:999px;min-width:44px;min-height:44px;display:grid;place-items:center;font:14px/1.2 sans-serif;backdrop-filter:blur(8px)}
+.dish-photo-viewer__count{padding:0 15px;min-width:70px}
+.dish-photo-viewer__close{font-size:25px;cursor:pointer}
+.dish-photo-viewer__nav{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:48px;height:58px;font-size:25px;cursor:pointer}
+.dish-photo-viewer__prev{left:12px}.dish-photo-viewer__next{right:12px}
+.dish-photo-viewer__hint{position:absolute;z-index:3;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);left:12px;right:12px;text-align:center;color:rgba(255,255,255,.78);font:12px/1.5 sans-serif;letter-spacing:.04em;pointer-events:none;text-shadow:0 1px 3px #000}
+.dish-photo-viewer__nav:disabled{opacity:.28;cursor:default}
+@media(max-width:700px){.dish-photo-viewer__nav{width:42px;height:52px;background:rgba(22,31,26,.48)}.dish-photo-viewer__image{max-width:100vw;max-height:100dvh}}
+@media(orientation:landscape) and (max-height:500px){.dish-photo-viewer__hint{display:none}.dish-photo-viewer__nav{width:40px;height:48px}}
+
 </style>
 
 <style id="compact-access-refinement">
@@ -1677,6 +1694,43 @@ body.menu-page .category-card[data-gallery="drinks"]{background-image:linear-gra
  clear.addEventListener('click',()=>{input.value='';render();input.focus();});
  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setTimeout(render,0)));
  input.addEventListener('keydown',e=>{if(e.key==='Escape'){input.value='';render();}});
+})();
+</script>
+
+
+<div class="dish-photo-viewer" id="dishPhotoViewer" role="dialog" aria-modal="true" aria-label="料理写真を拡大表示">
+ <div class="dish-photo-viewer__stage" id="dishPhotoStage"><img class="dish-photo-viewer__image" id="dishPhotoImage" alt=""></div>
+ <div class="dish-photo-viewer__top"><span class="dish-photo-viewer__count" id="dishPhotoCount">1 / 1</span><button class="dish-photo-viewer__close" id="dishPhotoClose" type="button" aria-label="閉じる">×</button></div>
+ <button class="dish-photo-viewer__nav dish-photo-viewer__prev" id="dishPhotoPrev" type="button" aria-label="前の料理">‹</button>
+ <button class="dish-photo-viewer__nav dish-photo-viewer__next" id="dishPhotoNext" type="button" aria-label="次の料理">›</button>
+ <div class="dish-photo-viewer__hint">ピンチで拡大・縮小 ／ ダブルタップでも拡大できます</div>
+</div>
+<script>
+(function(){
+ const viewer=document.getElementById('dishPhotoViewer');if(!viewer)return;
+ const stage=document.getElementById('dishPhotoStage'),img=document.getElementById('dishPhotoImage'),count=document.getElementById('dishPhotoCount'),gallery=document.getElementById('menuItemList');
+ const closeBtn=document.getElementById('dishPhotoClose'),prevBtn=document.getElementById('dishPhotoPrev'),nextBtn=document.getElementById('dishPhotoNext');
+ let photos=[],index=0,scale=1,tx=0,ty=0,pointers=new Map(),pinchStart=0,pinchScale=1,lastTap=0,startX=0,startY=0,lastX=0,lastY=0,dragging=false,oldOverflow='';
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ function paint(){img.style.transform=`translate3d(${tx}px,${ty}px,0) scale(${scale})`;}
+ function resetZoom(){scale=1;tx=0;ty=0;paint();}
+ function update(){const item=photos[index];if(!item)return;img.src=item.src;img.alt=item.alt||'';count.textContent=(index+1)+' / '+photos.length;prevBtn.disabled=index===0;nextBtn.disabled=index===photos.length-1;resetZoom();}
+ function openFrom(image){photos=[...gallery.querySelectorAll('.menu-photo-card img')].map(el=>({src:el.currentSrc||el.src,alt:el.alt}));index=photos.findIndex(x=>x.src=== (image.currentSrc||image.src));if(index<0)index=0;oldOverflow=document.body.style.overflow;viewer.classList.add('is-open');document.body.style.overflow='hidden';update();closeBtn.focus();}
+ function close(){viewer.classList.remove('is-open');document.body.style.overflow=oldOverflow;img.removeAttribute('src');photos=[];pointers.clear();resetZoom();}
+ function move(delta){const n=index+delta;if(n<0||n>=photos.length)return;index=n;update();}
+ function bounds(){const r=img.getBoundingClientRect();return r;}
+ function clampPan(){const r=bounds(),vw=window.innerWidth,vh=window.innerHeight;const maxX=Math.max(0,(r.width-vw)/2),maxY=Math.max(0,(r.height-vh)/2);tx=clamp(tx,-maxX,maxX);ty=clamp(ty,-maxY,maxY);}
+ gallery.addEventListener('click',e=>{const target=e.target.closest('.menu-photo-card img');if(target){e.preventDefault();openFrom(target);}});
+ closeBtn.addEventListener('click',close);prevBtn.addEventListener('click',()=>move(-1));nextBtn.addEventListener('click',()=>move(1));
+ viewer.addEventListener('click',e=>{if(e.target===viewer)close();});
+ stage.addEventListener('pointerdown',e=>{e.preventDefault();stage.setPointerCapture?.(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1){startX=lastX=e.clientX;startY=lastY=e.clientY;dragging=true;}else if(pointers.size===2){const a=[...pointers.values()];pinchStart=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);pinchScale=scale;dragging=false;}});
+ stage.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const old=pointers.get(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const a=[...pointers.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinchStart>0){scale=clamp(pinchScale*d/pinchStart,1,5);if(scale===1){tx=0;ty=0;}paint();}return;}if(pointers.size===1&&dragging){const dx=e.clientX-old.x,dy=e.clientY-old.y;if(scale>1){tx+=dx;ty+=dy;clampPan();paint();}lastX=e.clientX;lastY=e.clientY;}});
+ function pointerEnd(e){pointers.delete(e.pointerId);if(pointers.size<2)pinchStart=0;if(pointers.size===0){const dx=e.clientX-startX,dy=e.clientY-startY;if(scale===1&&Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.25)move(dx<0?1:-1);dragging=false;}}
+ stage.addEventListener('pointerup',pointerEnd);stage.addEventListener('pointercancel',pointerEnd);
+ stage.addEventListener('dblclick',e=>{e.preventDefault();if(scale===1){scale=2.4;}else resetZoom();paint();});
+ stage.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTap<300&&e.changedTouches.length===1){if(scale===1)scale=2.4;else resetZoom();paint();}lastTap=now;},{passive:true});
+ document.addEventListener('keydown',e=>{if(!viewer.classList.contains('is-open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);});
+ window.addEventListener('resize',()=>{if(viewer.classList.contains('is-open')){clampPan();paint();}});
 })();
 </script>
 
