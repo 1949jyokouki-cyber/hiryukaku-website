@@ -57,3 +57,9 @@
  .brand{font-size:16px!important}
 }
 @media(min-width:761px){.mobile-app-nav{display:none!important}}
+
+/* V4.0: discreet, multilingual offline status notice */
+@media(max-width:760px){
+ .mobile-offline-notice{position:fixed;z-index:10000;top:calc(8px + env(safe-area-inset-top,0px));left:12px;right:12px;margin:0 auto;max-width:680px;padding:11px 14px;border:1px solid rgba(181,154,98,.55);border-radius:8px;background:rgba(38,59,51,.96);color:#fffaf0;box-shadow:0 6px 22px rgba(20,30,25,.18);font:500 12px/1.6 system-ui,"Noto Sans JP",sans-serif;text-align:center;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ .mobile-offline-notice[hidden]{display:none!important}
+}

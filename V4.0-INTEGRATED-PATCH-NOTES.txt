@@ -1,0 +1,29 @@
+餃子の市 飛龍閣 — V4.0 整合升级包（独立补丁）
+
+本包整合此前各阶段的改动，尚未部署。
+
+包含文件：
+- index.html / menu.html / course.html：清理首页推荐菜、重复热门展示、午餐每周推荐及旧版本地编辑器；保留固定午餐菜单与每日6道日替。
+- lunch-data.json：移除旧 recommended 字段；原有2张 fixedImages 和6道 daily 数据保持不变。
+- admin/index.html：增加期间限定套餐日期、三语内容及疑似测试文案检查；保留日替资源库、排期、图片与发布功能；提示正式发布使用 main 分支。
+- sw.js：V4.0 缓存策略，网络优先，JSON和后台接口不缓存，只清理飞龙阁自身旧缓存。
+- mobile-app.js / mobile-app.css：增加手机端离线提示（日/中/英），保留底部五栏导航。
+
+保护范围：
+- 官网食べ飲み放題价格保持3,880円（税込）。
+- 午餐固定图片2张、每日6道日替、资源库及日期排期管理保留。
+- 后台登录、Netlify Functions、GitHub发布接口、预约链接不修改。
+- 不修改 Netlify 环境变量、netlify.toml、manifest.webmanifest 或桌面端设计。
+
+安装建议：
+1. 先备份完整项目文件夹。
+2. 将本包文件覆盖到项目同名路径（admin/index.html 放入 admin 文件夹）。
+3. 检查 GitHub Desktop 的 main 分支变更列表，再进行 Commit / Push。
+4. 本包尚需在真实浏览器和 Netlify 环境进行最终验收；不要在未验收前部署。
+
+
+本轮最终审查修正：
+- 移除首页、菜单页、套餐页中旧版固定午餐图片 localStorage 编辑器；固定午餐图片仍由后台管理并从 lunch-data.json 读取。
+- lunch-data.json 基于原项目数据生成，仅删除已取消的 recommended 字段，保留其余字段及更新时间。
+- 修正日替菜品无图片时的占位文字，不再显示“推荐料理”。
+- 移除误加的空翻译键。

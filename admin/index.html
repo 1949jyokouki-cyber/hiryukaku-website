@@ -36,7 +36,7 @@ button{border:1px solid var(--gold);background:#fffaf0;color:var(--ink);padding:
 <div class="menu-live-preview"><div class="section-head"><div><h2>顾客端菜单实时预览</h2><div class="muted">仅供后台检查；跟随当前分类、语言、图片、名称、价格和显示状态变化，不会自动发布。</div></div><select id="menuPreviewLang" aria-label="预览语言" style="max-width:180px"><option value="ja">日本語</option><option value="zh">中文</option><option value="en">English</option></select></div><div id="menuPreviewCategories" class="menu-preview-categories" aria-label="顾客端菜单分类导航"></div><div id="menuPreview" class="menu-preview-stage"></div></div></div>
 </section>
 <section id="coursePane" class="pane hidden"><div class="panel"><h2>コース・套餐管理</h2><div class="muted">管理现有套餐，并可新增期间限定套餐。限时套餐可设置活动起止日期，到期后自动从顾客端隐藏；不会覆盖原有套餐。</div><div class="actions"><button type="button" id="addLimitedCourse">＋ 新增期间限定套餐</button></div><div id="courses"></div></div></section>
-<div class="panel"><div class="actions"><button class="primary" id="publishBtn">发布当前模块到官网</button><button id="reloadBtn">重新读取服务器数据</button><button id="previewBtn">检查当前数据</button></div><div id="status" class="status" aria-live="polite"></div><div class="small">安全提示：发布前会再次确认。每次只提交当前选中的模块数据文件及该模块新上传的图片，不会覆盖其他模块；提交后会触发 Netlify 自动部署。建议先在 admin-test 测试。</div></div>
+<div class="panel"><div class="actions"><button class="primary" id="publishBtn">发布当前模块到官网</button><button id="reloadBtn">重新读取服务器数据</button><button id="previewBtn">检查当前数据</button></div><div id="status" class="status" aria-live="polite"></div><div class="small">安全提示：发布前会再次确认。每次只提交当前选中的模块数据文件及该模块新上传的图片，不会覆盖其他模块；提交后会触发 Netlify 自动部署。正式网站使用 main 分支自动部署；发布前请确认当前配置的发布分支为 main。</div></div>
 </section></main>
 <div id="libraryModal" class="library-modal hidden" role="dialog" aria-modal="true" aria-labelledby="libraryModalTitle">
  <div class="library-modal-backdrop" data-library-close="true"></div>
@@ -311,6 +311,23 @@ function drawCourse(){
   const isLimited=x.type==='limited'||String(x.id||'').startsWith('limited-');
   const c=card((isLimited?'期間限定コース：':'')+(x.nameJa||'套餐 '+(displayIndex+1)));
   c.append(checkbox('在官网显示',x.visible,v=>x.visible=v));
+  if(isLimited){
+   const status=document.createElement('div');status.className='small';status.style.cssText='margin:8px 0;padding:9px 11px;border-left:3px solid #b69a68;background:#f8f5ee;line-height:1.6';
+   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+   const today=parts.find(v=>v.type==='year').value+'-'+parts.find(v=>v.type==='month').value+'-'+parts.find(v=>v.type==='day').value;
+   const validDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v||''));
+   const problems=[];
+   if(!validDate(x.periodStart)||!validDate(x.periodEnd))problems.push('活动日期未填写完整');
+   else if(x.periodStart>x.periodEnd)problems.push('开始日期晚于结束日期');
+   else if(today<x.periodStart)problems.push('活动尚未开始');
+   else if(today>x.periodEnd)problems.push('活动已过期（前台不会显示）');
+   else problems.push('活动日期有效');
+   const suspicious=v=>/(确认|测试|test|placeholder|lorem|ewrwer)/i.test(String(v||''));
+   if(['nameJa','nameZh','nameEn','descriptionJa','descriptionZh','descriptionEn'].some(k=>suspicious(x[k])))problems.push('发现疑似测试文字，请正式发布前检查');
+   if(['nameJa','nameZh','nameEn','descriptionJa','descriptionZh','descriptionEn'].some(k=>!String(x[k]||'').trim()))problems.push('三语名称或介绍存在空缺');
+   status.textContent='发布检查：'+problems.join('；');
+   c.append(status);
+  }
   const g=document.createElement('div');g.className='fieldgrid';
   g.append(field('日文名称',x.nameJa||'',v=>x.nameJa=v),field('中文名称',x.nameZh||'',v=>x.nameZh=v),field('英文名称',x.nameEn||'',v=>x.nameEn=v),field('日文介绍',x.descriptionJa||'',v=>x.descriptionJa=v,'textarea'),field('中文介绍',x.descriptionZh||'',v=>x.descriptionZh=v,'textarea'),field('英文介绍',x.descriptionEn||'',v=>x.descriptionEn=v,'textarea'));
   if(isLimited){

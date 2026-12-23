@@ -17,14 +17,32 @@
     return '<a href="'+x.href+'"'+current+'><span class="nav-icon" aria-hidden="true">'+x.icon+'</span><span data-ja="'+x.ja+'" data-zh="'+x.zh+'" data-en="'+x.en+'">'+x.ja+'</span></a>';
   }).join('');
   document.body.appendChild(nav);
+  // Show a restrained offline notice; never imply that reservations or orders were submitted.
+  var offlineNotice=document.createElement('div');
+  offlineNotice.className='mobile-offline-notice';
+  offlineNotice.setAttribute('role','status');
+  offlineNotice.setAttribute('aria-live','polite');
+  offlineNotice.hidden=true;
+  offlineNotice.innerHTML='<span data-ja="オフラインです。表示内容は最新でない場合があります。" data-zh="当前处于离线状态，页面内容可能不是最新版本。" data-en="You are offline. The information shown may not be up to date.">オフラインです。表示内容は最新でない場合があります。</span>';
+  document.body.appendChild(offlineNotice);
+  function syncOfflineNotice(){
+    offlineNotice.hidden=!!navigator.onLine;
+    var label=offlineNotice.querySelector('[data-ja]');
+    var lang=document.documentElement.lang||'ja';
+    if(label){var value=label.getAttribute('data-'+lang)||label.getAttribute('data-ja');if(value)label.textContent=value;}
+  }
+  window.addEventListener('offline',syncOfflineNotice);
+  window.addEventListener('online',syncOfflineNotice);
   function syncLanguage(){
     var lang=document.documentElement.lang||'ja';
+    syncOfflineNotice();
     nav.querySelectorAll('[data-ja]').forEach(function(el){
       var val=el.getAttribute('data-'+lang)||el.getAttribute('data-ja');
       if(val)el.textContent=val;
     });
   }
   syncLanguage();
+  syncOfflineNotice();
   document.querySelectorAll('.lang button,[data-lang]').forEach(function(btn){
     btn.addEventListener('click',function(){setTimeout(syncLanguage,0);setTimeout(syncLanguage,100);});
   });
